@@ -206,6 +206,30 @@
     color: #c43b3b;
     border: 1px solid #f5baba;
 }
+.logout-form {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f3dce5;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #fff0f5;
+    color: #d63370;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: #ec407a;
+    color: white;
+}
     </style>
 </head>
 
@@ -217,11 +241,18 @@
     <nav class="menu">
         <a href="{{ route('admin.dashboard') }}">🏠 Dashboard</a>
         <a href="{{ route('admin.registrations.index') }}" class="active">📝 Pendaftaran Toko</a>
-        <a href="#">👥 Akun Pemilik Toko</a>
-        <a href="#">🏪 Data Toko</a>
-        <a href="#">📦 Seluruh Pesanan</a>
-        <a href="#">👤 Profil Admin</a>
+        <a href="{{ route('admin.owners.index') }}">👥 Akun Pemilik Toko</a>
+        <a href="{{ route('admin.stores.index') }}">🏪 Data Toko</a>
+        <a href="{{ route('admin.orders.index') }}">📦 Seluruh Pesanan</a>
+        <a href="{{ route('admin.profile.index') }}">👤 Profil Admin</a>
     </nav>
+    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+    @csrf
+
+    <button type="submit" class="logout-button">
+        🚪 Logout
+    </button>
+</form>
 </aside>
 
 <main class="main">
@@ -244,7 +275,9 @@
             <p>Kelola permohonan pendaftaran toko dessert.</p>
         </div>
 
-        <div class="admin">👑 Admin Utama</div>
+        <div class="admin-badge">
+    👤 {{ auth()->user()->name }}
+</div>
     </header>
 
     <section class="welcome">

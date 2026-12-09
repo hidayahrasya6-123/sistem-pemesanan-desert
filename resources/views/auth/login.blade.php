@@ -63,7 +63,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 10px;
         }
 
         .role-option input {
@@ -93,6 +93,11 @@
             color: #ec407a;
         }
 
+        .role-option input:focus-visible + .role-card {
+            outline: 2px solid #ec407a;
+            outline-offset: 3px;
+        }
+
         .form-group {
             margin-bottom: 18px;
         }
@@ -118,6 +123,31 @@
             border-color: #ec407a;
         }
 
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #9b7a85;
+            font-size: 19px;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        .toggle-password:hover {
+            color: #ec407a;
+        }
+
         .error {
             color: #d32f2f;
             font-size: 13px;
@@ -131,6 +161,21 @@
             border-radius: 10px;
             font-size: 13px;
             margin-bottom: 18px;
+        }
+
+        .role-error {
+            display: none;
+            background: #fff0f0;
+            color: #c62828;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin: 10px 0 18px;
+            border: 1px solid #ffcdd2;
+        }
+
+        .role-error.show {
+            display: block;
         }
 
         .btn-login {
@@ -156,6 +201,12 @@
             font-size: 12px;
             margin-top: 25px;
         }
+
+        @media (max-width: 400px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+        }
     </style>
 </head>
 
@@ -175,7 +226,7 @@
             </div>
         @endif
 
-        <form action="{{ route('login.process') }}" method="POST">
+        <form action="{{ route('login.process') }}" method="POST" id="loginForm">
             @csrf
 
             <div class="role-options">
@@ -186,7 +237,6 @@
                         name="role"
                         value="admin"
                         {{ old('role') == 'admin' ? 'checked' : '' }}
-                        required
                     >
                     <span class="role-card">
                         <span class="icon">👑</span>
@@ -200,7 +250,6 @@
                         name="role"
                         value="pemilik_toko"
                         {{ old('role') == 'pemilik_toko' ? 'checked' : '' }}
-                        required
                     >
                     <span class="role-card">
                         <span class="icon">🏪</span>
@@ -208,6 +257,10 @@
                     </span>
                 </label>
 
+            </div>
+
+            <div class="role-error" id="roleError" role="alert">
+                ⚠️ Silakan pilih jenis akun terlebih dahulu sebelum masuk.
             </div>
 
             @error('role')
@@ -232,13 +285,26 @@
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                        onclick="togglePasswordVisibility()"
+                        aria-label="Tampilkan password"
+                    >
+                        👁
+                    </button>
+                </div>
 
                 @error('password')
                     <p class="error">{{ $message }}</p>
@@ -256,6 +322,52 @@
         </div>
 
     </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const roleError = document.getElementById('roleError');
+        const roleInputs = document.querySelectorAll('input[name="role"]');
+
+        loginForm.addEventListener('submit', function(event) {
+            const selectedRole = document.querySelector('input[name="role"]:checked');
+
+            if (!selectedRole) {
+                event.preventDefault();
+
+                roleError.classList.add('show');
+
+                document.querySelector('.role-options').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+                return;
+            }
+
+            roleError.classList.remove('show');
+        });
+
+        roleInputs.forEach(function(input) {
+            input.addEventListener('change', function() {
+                roleError.classList.remove('show');
+            });
+        });
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleButton = document.getElementById('togglePassword');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleButton.textContent = '🙈';
+                toggleButton.setAttribute('aria-label', 'Sembunyikan password');
+            } else {
+                passwordInput.type = 'password';
+                toggleButton.textContent = '👁';
+                toggleButton.setAttribute('aria-label', 'Tampilkan password');
+            }
+        }
+    </script>
 
 </body>
 </html>
