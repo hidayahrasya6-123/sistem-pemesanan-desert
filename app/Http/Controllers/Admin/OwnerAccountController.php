@@ -8,26 +8,31 @@ use Illuminate\Http\Request;
 
 class OwnerAccountController extends Controller
 {
-    // Menampilkan daftar akun pemilik toko
+    // Menampilkan daftar akun pemilik toko dan fitur pencarian
     public function index(Request $request)
     {
+        // Ambil kata kunci pencarian dan hilangkan spasi di awal/akhir
+        $search = trim($request->input('search', ''));
+
+        // Ambil hanya akun dengan role pemilik toko
         $query = User::where('role', 'pemilik_toko');
 
-        // Pencarian berdasarkan nama atau email
-        if ($request->filled('search')) {
-            $search = $request->search;
-
+        // Jika kolom pencarian tidak kosong
+        if ($search !== '') {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                $keyword = '%' . mb_strtolower($search) . '%';
+
+                $q->whereRaw('LOWER(name) LIKE ?', [$keyword])
+                  ->orWhereRaw('LOWER(email) LIKE ?', [$keyword]);
             });
         }
 
+        // Urutkan data terbaru dan tampilkan 10 data per halaman
         $owners = $query->latest()
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.owners.index', compact('owners'));
+        return view('admin.owners.index', compact('owners', 'search'));
     }
 
     // Menampilkan detail akun pemilik toko
@@ -39,7 +44,7 @@ class OwnerAccountController extends Controller
         return view('admin.owners.show', compact('owner'));
     }
 
-    // Mengaktifkan atau menonaktifkan akun
+    // Mengaktifkan atau menonaktifkan akun pemilik toko
     public function toggleStatus($id)
     {
         $owner = User::where('role', 'pemilik_toko')

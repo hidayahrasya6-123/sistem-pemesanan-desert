@@ -20,19 +20,24 @@ class StoreController extends Controller
         // Menghitung toko yang masih menunggu
         $pendingStores = Store::where('status', 'pending')->count();
 
-        // Mengambil data toko
+        // Mengambil kata kunci pencarian
+        $search = trim($request->input('search', ''));
+
+        // Mengambil data toko beserta pemiliknya
         $query = Store::with('user');
 
-        if ($request->filled('search')) {
-            $search = $request->search;
+        // Pencarian berdasarkan nama toko, nama pemilik, atau nomor telepon
+        if ($search !== '') {
+            $keyword = '%' . mb_strtolower($search) . '%';
 
-            $query->where(function ($q) use ($search) {
-                $q->where('store_name', 'like', "%{$search}%")
-                  ->orWhere('owner_name', 'like', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%");
+            $query->where(function ($q) use ($keyword) {
+                $q->whereRaw('LOWER(store_name) LIKE ?', [$keyword])
+                    ->orWhereRaw('LOWER(owner_name) LIKE ?', [$keyword])
+                    ->orWhereRaw('LOWER(phone) LIKE ?', [$keyword]);
             });
         }
 
+        // Mengurutkan dan membatasi 10 data per halaman
         $stores = $query->latest()
             ->paginate(10)
             ->withQueryString();
@@ -41,7 +46,8 @@ class StoreController extends Controller
             'stores',
             'totalStores',
             'approvedStores',
-            'pendingStores'
+            'pendingStores',
+            'search'
         ));
     }
 

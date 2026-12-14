@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - DessertBloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
@@ -37,20 +38,36 @@
         }
 
         .menu a {
-            display: block;
-            text-decoration: none;
-            color: #765b64;
-            padding: 14px 16px;
-            margin-bottom: 9px;
-            border-radius: 12px;
-            transition: 0.3s;
-        }
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #765b64;
+    padding: 14px 16px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+}
 
-        .menu a:hover,
-        .menu a.active {
-            background: #fce0eb;
-            color: #d63370;
-        }
+.menu a i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+    color: #d889a6;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #fce0eb;
+    color: #d63370;
+}
+
+.menu a:hover i,
+.menu a.active i {
+    color: #ec407a;
+}
 
         .main {
             margin-left: 250px;
@@ -79,6 +96,104 @@
             border-radius: 14px;
             box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
         }
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-button {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    color: #ec407a;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+}
+
+.notification-button:hover {
+    background: #fff0f5;
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #ec407a;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 58px;
+    right: 0;
+    width: 340px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(180, 90, 120, 0.15);
+    z-index: 1000;
+}
+
+.notification-dropdown.show {
+    display: block;
+}
+
+.notification-heading {
+    padding: 18px;
+    border-bottom: 1px solid #f3dce5;
+    font-weight: bold;
+    color: #593b45;
+}
+
+.notification-item {
+    display: block;
+    padding: 15px 18px;
+    text-decoration: none;
+    color: #593b45;
+    border-bottom: 1px solid #fff0f5;
+    transition: 0.2s;
+}
+
+.notification-item:hover {
+    background: #fff5f8;
+}
+
+.notification-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.notification-item small {
+    color: #a17c89;
+}
+
+.notification-empty {
+    padding: 25px 18px;
+    text-align: center;
+    color: #a17c89;
+}
 
         .welcome {
             background: linear-gradient(120deg, #f48fb1, #ec407a);
@@ -201,49 +316,106 @@
     <aside class="sidebar">
         <div class="logo">🍰 DessertBloom</div>
 
-        <nav class="menu">
-            <a href="{{ route('admin.dashboard') }}" class="active">
-                🏠 Dashboard
-            </a>
+        
+<nav class="menu">
+    <a href="{{ route('admin.dashboard') }}" class="active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
 
-            <a href="{{ route('admin.registrations.index') }}">
-                📝 Pendaftaran Toko
-            </a>
+    <a href="{{ route('admin.registrations.index') }}">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <span>Pendaftaran Toko</span>
+    </a>
 
-            <a href="{{ route('admin.owners.index') }}">
-                👥 Akun Pemilik Toko
-            </a>
+    <a href="{{ route('admin.owners.index') }}">
+        <i class="fa-solid fa-users"></i>
+        <span>Akun Pemilik Toko</span>
+    </a>
 
-            <a href="{{ route('admin.stores.index') }}">
-                🏪 Data Toko
-            </a>
+    <a href="{{ route('admin.stores.index') }}">
+        <i class="fa-solid fa-store"></i>
+        <span>Data Toko</span>
+    </a>
 
-            <a href="{{ route('admin.profile.index') }}">
-                👤 Profil Admin
-            </a>
-        </nav>
+    <a href="{{ route('admin.profile.index') }}">
+        <i class="fa-solid fa-user-circle"></i>
+        <span>Profil Admin</span>
+    </a>
+</nav>
+
 
         <form action="{{ route('logout') }}" method="POST" class="logout-form">
             @csrf
 
             <button type="submit" class="logout-button">
-                🚪 Logout
-            </button>
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
         </form>
     </aside>
 
     <main class="main">
 
-        <header class="header">
-            <div>
-                <h1>Dashboard Admin</h1>
-                <p>Selamat datang di halaman pengelolaan DessertBloom.</p>
-            </div>
+        
+<header class="header">
+    <div>
+        <h1>Dashboard Admin</h1>
+        <p>Selamat datang di halaman pengelolaan DessertBloom.</p>
+    </div>
 
-            <div class="admin-badge">
-                👤 {{ auth()->user()->name }}
+    <div class="header-right">
+
+        <div class="notification-wrapper">
+            <button type="button"
+                    class="notification-button"
+                    onclick="toggleNotifications()"
+                    aria-label="Notifikasi pendaftaran toko">
+
+                <i class="fa-solid fa-bell"></i>
+
+                @if($pendingRegistrations > 0)
+                    <span class="notification-count">
+                        {{ $pendingRegistrations }}
+                    </span>
+                @endif
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+
+                <div class="notification-heading">
+                    <i class="fa-solid fa-bell"></i>
+                    Notifikasi Pendaftaran
+                </div>
+
+                @forelse($notifications as $notification)
+                    <a href="{{ route('admin.registrations.show', $notification->id) }}"
+                       class="notification-item">
+
+                        <strong>
+                            {{ $notification->store_name }}
+                        </strong>
+
+                        <small>
+                            Menunggu persetujuan Admin
+                        </small>
+                    </a>
+                @empty
+                    <div class="notification-empty">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <p>Tidak ada pendaftaran yang menunggu.</p>
+                    </div>
+                @endforelse
+
             </div>
-        </header>
+        </div>
+
+        <div class="admin-badge">
+            👤 {{ auth()->user()->name }}
+        </div>
+
+    </div>
+</header>
 
         <section class="welcome">
             <h2>Halo, Admin! 👋</h2>
@@ -282,6 +454,23 @@
         </section>
 
     </main>
+
+<script>
+    function toggleNotifications() {
+        const dropdown = document.getElementById('notificationDropdown');
+
+        dropdown.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function(event) {
+        const wrapper = document.querySelector('.notification-wrapper');
+        const dropdown = document.getElementById('notificationDropdown');
+
+        if (!wrapper.contains(event.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+</script>
 
 </body>
 </html>

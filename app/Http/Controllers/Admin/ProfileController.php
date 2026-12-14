@@ -38,15 +38,18 @@ class ProfileController extends Controller
             'password' => 'nullable|string|min:8',
         ]);
 
+        // Perbarui nama dan email admin.
         $admin->name = $validated['name'];
         $admin->email = $validated['email'];
 
+        // Password hanya diperbarui jika kolom diisi.
         if (!empty($validated['password'])) {
             $admin->password = Hash::make($validated['password']);
         }
 
         $admin->save();
 
+        // Kembali ke halaman profil dengan pesan sukses.
         return redirect()
             ->route('admin.profile.index')
             ->with('success', 'Profil admin berhasil diperbarui.');

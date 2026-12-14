@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Data Toko - DessertBloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
@@ -37,19 +38,36 @@
         }
 
         .menu a {
-            display: block;
-            text-decoration: none;
-            color: #765b64;
-            padding: 14px;
-            border-radius: 12px;
-            margin-bottom: 9px;
-        }
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #765b64;
+    padding: 14px 16px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+}
 
-        .menu a:hover,
-        .menu a.active {
-            background: #fce0eb;
-            color: #d63370;
-        }
+.menu a i {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+    color: #d889a6;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #fce0eb;
+    color: #d63370;
+}
+
+.menu a:hover i,
+.menu a.active i {
+    color: #ec407a;
+}
 
         .main {
             margin-left: 250px;
@@ -68,10 +86,13 @@
         }
 
         .admin-badge {
-            background: white;
-            padding: 13px 20px;
-            border-radius: 14px;
-        }
+    background: white;
+    padding: 12px 20px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+    font-weight: bold;
+    color: #593b45;
+}
 
         .content {
             background: white;
@@ -272,23 +293,41 @@
 <aside class="sidebar">
     <div class="logo">🍰 DessertBloom</div>
 
-    <nav class="menu">
-    <a href="{{ route('admin.dashboard') }}">🏠 Dashboard</a>
+    
+<nav class="menu">
+    <a href="{{ route('admin.dashboard') }}">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
 
-    <a href="{{ route('admin.registrations.index') }}">📝 Pendaftaran Toko</a>
+    <a href="{{ route('admin.registrations.index') }}">
+        <i class="fa-solid fa-file-circle-check"></i>
+        <span>Pendaftaran Toko</span>
+    </a>
 
-    <a href="{{ route('admin.owners.index') }}">👥 Akun Pemilik Toko</a>
+    <a href="{{ route('admin.owners.index') }}">
+        <i class="fa-solid fa-users"></i>
+        <span>Akun Pemilik Toko</span>
+    </a>
 
-    <a href="{{ route('admin.stores.index') }}" class="active">🏪 Data Toko</a>
+    <a href="{{ route('admin.stores.index') }}" class="active">
+        <i class="fa-solid fa-store"></i>
+        <span>Data Toko</span>
+    </a>
 
-    <a href="{{ route('admin.profile.index') }}">👤 Profil Admin</a>
+    <a href="{{ route('admin.profile.index') }}">
+        <i class="fa-solid fa-user-circle"></i>
+        <span>Profil Admin</span>
+    </a>
 </nav>
+
 <form action="{{ route('logout') }}" method="POST" class="logout-form">
     @csrf
 
     <button type="submit" class="logout-button">
-        🚪 Logout
-    </button>
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
 </form>
 </aside>
 

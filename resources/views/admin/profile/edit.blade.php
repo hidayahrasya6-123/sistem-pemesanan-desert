@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profil Admin - DessertBloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
@@ -37,18 +39,35 @@
         }
 
         .menu a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 14px;
             text-decoration: none;
             color: #765b64;
-            padding: 14px;
-            border-radius: 12px;
+            padding: 14px 16px;
             margin-bottom: 9px;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+            color: #d889a6;
         }
 
         .menu a:hover,
         .menu a.active {
             background: #fce0eb;
             color: #d63370;
+        }
+
+        .menu a:hover i,
+        .menu a.active i {
+            color: #ec407a;
         }
 
         .main {
@@ -135,11 +154,29 @@
             right: 13px;
             top: 50%;
             transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border: none;
             background: transparent;
             cursor: pointer;
-            font-size: 19px;
+            padding: 0;
             color: #987b85;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .toggle-password i {
+            font-size: 16px;
+            width: 18px;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .toggle-password:hover {
+            color: #ec407a;
         }
 
         .password-info {
@@ -195,6 +232,99 @@
             margin-top: 7px;
         }
 
+        .logout-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f3dce5;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #d63370;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #ec407a;
+            color: white;
+        }
+
+        /* POPUP BERHASIL */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(60, 30, 42, 0.40);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .success-popup {
+            width: 100%;
+            max-width: 380px;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: popupShow 0.3s ease;
+        }
+
+        .success-icon {
+            font-size: 55px;
+            color: #ec407a;
+            margin-bottom: 20px;
+        }
+
+        .success-popup h3 {
+            color: #593b45;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .success-popup p {
+            color: #987b85;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .success-popup button {
+            margin-top: 22px;
+            background: #ec407a;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .success-popup button:hover {
+            background: #d63370;
+        }
+
+        @keyframes popupShow {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
         @media (max-width: 800px) {
             .sidebar {
                 width: 200px;
@@ -205,51 +335,86 @@
                 padding: 20px;
             }
         }
-        .logout-form {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #f3dce5;
-}
 
-.logout-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #fff0f5;
-    color: #d63370;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
 
-.logout-button:hover {
-    background: #ec407a;
-    color: white;
-}
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+{{-- POPUP SUKSES --}}
+@if(session('success'))
+    <div class="success-overlay" id="successPopup">
+        <div class="success-popup">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3>{{ session('success') }}</h3>
+
+            <p>Data profil admin kamu berhasil disimpan.</p>
+
+            <button type="button" onclick="closeSuccessPopup()">
+                OK
+            </button>
+        </div>
+    </div>
+@endif
 
 <aside class="sidebar">
     <div class="logo">🍰 DessertBloom</div>
 
     <nav class="menu">
-        <a href="{{ route('admin.dashboard') }}">🏠 Dashboard</a>
-        <a href="{{ route('admin.registrations.index') }}">📝 Pendaftaran Toko</a>
-        <a href="{{ route('admin.owners.index') }}">👥 Akun Pemilik Toko</a>
-        <a href="{{ route('admin.stores.index') }}">🏪 Data Toko</a>
-        <a href="{{ route('admin.profile.index') }}" class="active">👤 Profil Admin</a>
-    </nav>
-    <form action="{{ route('logout') }}" method="POST" class="logout-form">
-    @csrf
+        <a href="{{ route('admin.dashboard') }}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
 
-    <button type="submit" class="logout-button">
-        🚪 Logout
-    </button>
-</form>
+        <a href="{{ route('admin.registrations.index') }}">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Pendaftaran Toko</span>
+        </a>
+
+        <a href="{{ route('admin.owners.index') }}">
+            <i class="fa-solid fa-users"></i>
+            <span>Akun Pemilik Toko</span>
+        </a>
+
+        <a href="{{ route('admin.stores.index') }}">
+            <i class="fa-solid fa-store"></i>
+            <span>Data Toko</span>
+        </a>
+
+        <a href="{{ route('admin.profile.index') }}" class="active">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>Profil Admin</span>
+        </a>
+    </nav>
+
+    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+        @csrf
+
+        <button type="submit" class="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </form>
 </aside>
 
 <main class="main">
@@ -326,7 +491,9 @@
                         class="toggle-password"
                         onclick="togglePassword('password', this)"
                         aria-label="Tampilkan password"
-                    >👁</button>
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                 </div>
 
                 <small>Kosongkan jika tidak ingin mengganti password.</small>
@@ -353,12 +520,20 @@
 
         if (input.type === 'password') {
             input.type = 'text';
-            button.textContent = '🙈';
+            button.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
             button.setAttribute('aria-label', 'Sembunyikan password');
         } else {
             input.type = 'password';
-            button.textContent = '👁';
+            button.innerHTML = '<i class="fa-solid fa-eye"></i>';
             button.setAttribute('aria-label', 'Tampilkan password');
+        }
+    }
+
+    function closeSuccessPopup() {
+        const popup = document.getElementById('successPopup');
+
+        if (popup) {
+            popup.remove();
         }
     }
 </script>

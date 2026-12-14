@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Data Toko - DessertBloom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
@@ -36,18 +37,35 @@
         }
 
         .menu a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 14px;
             text-decoration: none;
             color: #765b64;
-            padding: 14px;
-            border-radius: 12px;
+            padding: 14px 16px;
             margin-bottom: 9px;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+            color: #d889a6;
         }
 
         .menu a:hover,
         .menu a.active {
             background: #fce0eb;
             color: #d63370;
+        }
+
+        .menu a:hover i,
+        .menu a.active i {
+            color: #ec407a;
         }
 
         .main {
@@ -67,10 +85,13 @@
             margin-top: 8px;
         }
 
-        .admin {
+        .admin-badge {
             background: white;
-            padding: 13px 20px;
+            padding: 12px 20px;
             border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(180,90,120,.07);
+            font-weight: bold;
+            color: #593b45;
         }
 
         .welcome {
@@ -262,6 +283,64 @@
             color: #a17c89;
         }
 
+        /* Pesan ketika pencarian tidak menemukan data */
+        .no-results {
+            text-align: center;
+            padding: 55px 20px;
+            background: #fffafd;
+            border: 1px dashed #f0b8cd;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        .no-results-icon {
+            width: 75px;
+            height: 75px;
+            background: #fce0eb;
+            color: #ec407a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .no-results h3 {
+            color: #593b45;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #a17c89;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .search-keyword {
+            color: #ec407a;
+            font-weight: bold;
+        }
+
+        .btn-reset {
+            display: inline-block;
+            background: #ec407a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #d63370;
+            transform: translateY(-2px);
+        }
+
         .pagination {
             margin-top: 20px;
         }
@@ -276,6 +355,31 @@
         .alert-success {
             background: #e1f5e8;
             color: #26834a;
+        }
+
+        .logout-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f3dce5;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #d63370;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #ec407a;
+            color: white;
         }
 
         @media(max-width: 900px) {
@@ -315,30 +419,6 @@
                 width: 100%;
             }
         }
-        .logout-form {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #f3dce5;
-}
-
-.logout-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #fff0f5;
-    color: #d63370;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.logout-button:hover {
-    background: #ec407a;
-    color: white;
-}
     </style>
 </head>
 
@@ -348,19 +428,40 @@
     <div class="logo">🍰 DessertBloom</div>
 
     <nav class="menu">
-        <a href="{{ route('admin.dashboard') }}">🏠 Dashboard</a>
-        <a href="{{ route('admin.registrations.index') }}">📝 Pendaftaran Toko</a>
-        <a href="{{ route('admin.owners.index') }}">👥 Akun Pemilik Toko</a>
-        <a href="{{ route('admin.stores.index') }}" class="active">🏪 Data Toko</a>
-        <a href="{{ route('admin.profile.index') }}">👤 Profil Admin</a>
-    </nav>
-    <form action="{{ route('logout') }}" method="POST" class="logout-form">
-    @csrf
+        <a href="{{ route('admin.dashboard') }}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
 
-    <button type="submit" class="logout-button">
-        🚪 Logout
-    </button>
-</form>
+        <a href="{{ route('admin.registrations.index') }}">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Pendaftaran Toko</span>
+        </a>
+
+        <a href="{{ route('admin.owners.index') }}">
+            <i class="fa-solid fa-users"></i>
+            <span>Akun Pemilik Toko</span>
+        </a>
+
+        <a href="{{ route('admin.stores.index') }}" class="active">
+            <i class="fa-solid fa-store"></i>
+            <span>Data Toko</span>
+        </a>
+
+        <a href="{{ route('admin.profile.index') }}">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>Profil Admin</span>
+        </a>
+    </nav>
+
+    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+        @csrf
+
+        <button type="submit" class="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </form>
 </aside>
 
 <main class="main">
@@ -372,8 +473,8 @@
         </div>
 
         <div class="admin-badge">
-    👤 {{ auth()->user()->name }}
-</div>
+            👤 {{ auth()->user()->name }}
+        </div>
     </header>
 
     @if(session('success'))
@@ -418,7 +519,14 @@
         <div class="top-content">
             <div>
                 <h3>Daftar Seluruh Toko</h3>
-                <p>Total toko: {{ $stores->total() }}</p>
+
+                <p>
+                    @if($search !== '')
+                        Hasil pencarian: {{ $stores->total() }} toko
+                    @else
+                        Total toko: {{ $stores->total() }}
+                    @endif
+                </p>
             </div>
 
             <form action="{{ route('admin.stores.index') }}"
@@ -429,82 +537,110 @@
                     type="text"
                     name="search"
                     placeholder="Cari nama toko atau pemilik..."
-                    value="{{ request('search') }}"
+                    value="{{ $search }}"
                 >
 
                 <button type="submit" class="btn btn-search">
-                    🔍 Cari
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Cari
                 </button>
             </form>
         </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Informasi Toko</th>
-                        <th>Nama Pemilik</th>
-                        <th>Telepon</th>
-                        <th>Status</th>
-                        <th>Tanggal Daftar</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+        @if($stores->count() > 0)
 
-                <tbody>
-                    @forelse($stores as $index => $store)
+            <div class="table-wrapper">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{{ $stores->firstItem() + $index }}</td>
-
-                            <td>
-                                <div class="store-name">
-                                    {{ $store->store_name }}
-                                </div>
-
-                                <div class="store-address">
-                                    {{ $store->address }}
-                                </div>
-                            </td>
-
-                            <td>{{ $store->owner_name }}</td>
-
-                            <td>{{ $store->phone }}</td>
-
-                            <td>
-                                @if($store->status === 'approved')
-                                    <span class="status approved">Disetujui</span>
-                                @elseif($store->status === 'pending')
-                                    <span class="status pending">Menunggu</span>
-                                @else
-                                    <span class="status rejected">Ditolak</span>
-                                @endif
-                            </td>
-
-                            <td>{{ $store->created_at->format('d-m-Y') }}</td>
-
-                            <td>
-                                <a href="{{ route('admin.stores.show', $store->id) }}"
-                                   class="btn btn-detail">
-                                    Detail
-                                </a>
-                            </td>
+                            <th>No.</th>
+                            <th>Informasi Toko</th>
+                            <th>Nama Pemilik</th>
+                            <th>Telepon</th>
+                            <th>Status</th>
+                            <th>Tanggal Daftar</th>
+                            <th>Aksi</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="empty">
-                                🍰<br><br>
-                                Belum ada data toko yang terdaftar.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                    </thead>
 
-        <div class="pagination">
-            {{ $stores->links() }}
-        </div>
+                    <tbody>
+                        @foreach($stores as $index => $store)
+                            <tr>
+                                <td>{{ $stores->firstItem() + $index }}</td>
+
+                                <td>
+                                    <div class="store-name">
+                                        {{ $store->store_name }}
+                                    </div>
+
+                                    <div class="store-address">
+                                        {{ $store->address }}
+                                    </div>
+                                </td>
+
+                                <td>{{ $store->owner_name }}</td>
+
+                                <td>{{ $store->phone }}</td>
+
+                                <td>
+                                    @if($store->status === 'approved')
+                                        <span class="status approved">Disetujui</span>
+                                    @elseif($store->status === 'pending')
+                                        <span class="status pending">Menunggu</span>
+                                    @else
+                                        <span class="status rejected">Ditolak</span>
+                                    @endif
+                                </td>
+
+                                <td>{{ $store->created_at->format('d-m-Y') }}</td>
+
+                                <td>
+                                    <a href="{{ route('admin.stores.show', $store->id) }}"
+                                       class="btn btn-detail">
+                                        Detail
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                {{ $stores->links() }}
+            </div>
+
+        @elseif($search !== '')
+
+            <div class="no-results">
+                <div class="no-results-icon">
+                    <i class="fa-solid fa-store-slash"></i>
+                </div>
+
+                <h3>Data Tidak Ditemukan</h3>
+
+                <p>
+                    Maaf, toko dengan kata kunci
+                    <span class="search-keyword">"{{ $search }}"</span>
+                    tidak ditemukan.<br>
+                    Silakan periksa kembali kata kunci pencarian kamu.
+                </p>
+
+                <a href="{{ route('admin.stores.index') }}" class="btn-reset">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Tampilkan Semua Toko
+                </a>
+            </div>
+
+        @else
+
+            <div class="empty">
+                <i class="fa-solid fa-store" style="font-size: 35px; margin-bottom: 15px;"></i>
+                <br>
+                Belum ada data toko yang terdaftar.
+            </div>
+
+        @endif
 
     </section>
 
