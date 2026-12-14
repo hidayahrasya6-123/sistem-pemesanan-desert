@@ -6,203 +6,264 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Produk | DessertBloom</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
         }
 
         body {
-            background: #FFF5F8;
-            color: #6D3B48;
-        }
-
-        .sidebar {
-            position: fixed;
-            width: 250px;
-            height: 100vh;
-            background: white;
-            padding: 30px 20px;
-            box-shadow: 4px 0 20px rgba(236,64,122,.08);
-        }
-
-        .brand {
-            color: #EC407A;
-            font-size: 23px;
-            font-weight: bold;
-            margin-bottom: 40px;
-        }
-
-        .menu a {
-            display: block;
-            text-decoration: none;
-            color: #805967;
-            padding: 14px 15px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            transition: .3s;
-        }
-
-        .menu a:hover,
-        .menu .active {
-            background: #FCE4EC;
-            color: #EC407A;
+            font-family: 'Poppins', sans-serif;
+            background: #fff7fa;
+            color: #6d3b48;
         }
 
         .main {
-            margin-left: 250px;
-            padding: 35px;
+            margin-left: 255px;
+            padding: 35px 40px;
+            min-height: 100vh;
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
-            gap: 15px;
+            gap: 20px;
+            margin-bottom: 28px;
         }
 
         .topbar h1 {
-            font-size: 27px;
-            color: #6D3B48;
+            font-size: 25px;
+            font-weight: 700;
+            color: #ec407a;
         }
 
         .subtitle {
-            color: #A17E89;
+            color: #ad8995;
+            font-size: 12px;
             margin-top: 7px;
         }
 
         .btn-add {
-            background: #EC407A;
+            background: #ec407a;
             color: white;
             padding: 13px 20px;
-            border-radius: 11px;
+            border-radius: 12px;
             text-decoration: none;
+            font-size: 12px;
             font-weight: 600;
-            box-shadow: 0 5px 15px rgba(236,64,122,.2);
+            white-space: nowrap;
+            box-shadow: 0 5px 15px #ec407a25;
+            transition: .2s;
         }
 
         .btn-add:hover {
-            background: #D81B60;
+            background: #d92e69;
+            transform: translateY(-2px);
         }
 
         .alert {
-            padding: 15px;
-            background: #E8F5E9;
-            color: #2E7D32;
-            border-radius: 10px;
+            padding: 15px 18px;
+            background: #e8f8ed;
+            color: #287b45;
+            border-radius: 12px;
             margin-bottom: 20px;
+            font-size: 12px;
         }
 
         .product-card {
             background: white;
-            border-radius: 17px;
-            padding: 20px;
-            box-shadow: 0 5px 20px rgba(109,59,72,.06);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 7px 25px #e9b8ca20;
+        }
+
+        .card-heading {
+            margin-bottom: 22px;
+        }
+
+        .card-heading h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6d3b48;
+        }
+
+        .card-heading p {
+            font-size: 11px;
+            color: #ad8995;
+            margin-top: 5px;
         }
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 700px;
+            min-width: 760px;
         }
 
         th {
             text-align: left;
-            padding: 16px 12px;
-            background: #FFF0F5;
-            color: #EC407A;
+            padding: 15px 12px;
+            background: #fff0f5;
+            color: #ec407a;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 10px 0;
         }
 
         td {
             padding: 15px 12px;
-            border-bottom: 1px solid #F9E4EC;
+            border-bottom: 1px solid #f9e8ee;
+            font-size: 11px;
+            color: #76515e;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fffafd;
         }
 
         .product-image {
-            width: 65px;
-            height: 65px;
+            width: 62px;
+            height: 62px;
             object-fit: cover;
             border-radius: 12px;
-            background: #FFF0F5;
+            background: #fff0f5;
+            display: block;
+        }
+
+        .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #6d3b48;
+        }
+
+        .price {
+            color: #ec407a;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .badge {
+            display: inline-block;
             padding: 6px 11px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .available {
-            background: #E8F5E9;
-            color: #2E7D32;
+            background: #e8f8ed;
+            color: #287b45;
         }
 
         .unavailable {
-            background: #FFEBEE;
-            color: #C62828;
+            background: #fff0f0;
+            color: #c03939;
         }
 
         .actions {
             display: flex;
-            gap: 8px;
+            align-items: center;
+            gap: 7px;
         }
 
-        .btn-edit, .btn-delete {
+        .actions form {
+            margin: 0;
+        }
+
+        .btn-edit,
+        .btn-delete {
             padding: 8px 12px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             text-decoration: none;
             cursor: pointer;
-            font-size: 12px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            transition: .2s;
         }
 
         .btn-edit {
-            background: #FFF0F5;
-            color: #EC407A;
+            background: #fff0f5;
+            color: #ec407a;
+        }
+
+        .btn-edit:hover {
+            background: #fce0eb;
         }
 
         .btn-delete {
-            background: #FFEBEE;
-            color: #C62828;
+            background: #fff0f0;
+            color: #c03939;
+        }
+
+        .btn-delete:hover {
+            background: #ffdede;
         }
 
         .empty {
             text-align: center;
-            padding: 55px 20px;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
         }
 
         .empty h3 {
-            color: #EC407A;
-            margin-bottom: 10px;
+            color: #ec407a;
+            font-size: 17px;
+            margin-bottom: 9px;
         }
 
-        @media(max-width: 850px) {
-            .sidebar {
-                position: static;
-                width: 100%;
-                height: auto;
-            }
+        .empty p {
+            color: #ad8995;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
 
-            .brand {
-                margin-bottom: 15px;
-            }
-
+        @media(max-width: 700px) {
             .main {
-                margin-left: 0;
-                padding: 20px;
+                margin-left: 75px;
+                padding: 22px 15px;
             }
 
             .topbar {
-                align-items: flex-start;
                 flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .product-card {
+                padding: 17px;
             }
         }
     </style>
@@ -210,129 +271,147 @@
 
 <body>
 
-<aside class="sidebar">
-    <div class="brand">🍰 DessertBloom</div>
+    {{-- SIDEBAR BERSAMA --}}
+    @include('layouts.pemilik-sidebar')
 
-    <nav class="menu">
-        <a href="#">🏠 Dashboard</a>
-        <a href="#">🏪 Informasi Toko</a>
-        <a href="#" class="active">🧁 Kelola Produk</a>
-        <a href="#">📦 Pesanan Masuk</a>
-        <a href="#">👤 Profil Saya</a>
-    </nav>
-</aside>
+    <main class="main">
 
-<main class="main">
-
-    <div class="topbar">
-        <div>
-            <h1>Kelola Produk Dessert</h1>
-            <p class="subtitle">Atur dan kelola semua produk toko dessert kamu.</p>
-        </div>
-
-        <a href="{{ route('pemilik.produk.create') }}" class="btn-add">
-            + Tambah Produk
-        </a>
-    </div>
-
-    @if(session('success'))
-        <div class="alert">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <div class="product-card">
-
-        @if($products->count() > 0)
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Foto</th>
-                            <th>Nama Produk</th>
-                            <th>Harga</th>
-                            <th>Stok</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @foreach($products as $product)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-
-                                <td>
-                                    @if($product->image)
-                                        <img
-                                            src="{{ asset('storage/'.$product->image) }}"
-                                            class="product-image"
-                                            alt="{{ $product->product_name }}"
-                                        >
-                                    @else
-                                        <div class="product-image"></div>
-                                    @endif
-                                </td>
-
-                                <td>{{ $product->product_name }}</td>
-
-                                <td>
-                                    Rp {{ number_format($product->price, 0, ',', '.') }}
-                                </td>
-
-                                <td>{{ $product->stock }}</td>
-
-                                <td>
-                                    @if($product->is_available)
-                                        <span class="badge available">Tersedia</span>
-                                    @else
-                                        <span class="badge unavailable">Tidak Tersedia</span>
-                                    @endif
-                                </td>
-
-                                <td>
-                                    <div class="actions">
-                                        <a
-                                            href="{{ route('pemilik.produk.edit', $product->id) }}"
-                                            class="btn-edit"
-                                        >
-                                            Edit
-                                        </a>
-
-                                        <form
-                                            action="{{ route('pemilik.produk.destroy', $product->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus produk ini?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" class="btn-delete">
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        <div class="topbar">
+            <div>
+                <h1>🧁 Kelola Produk Dessert</h1>
+                <p class="subtitle">
+                    Atur dan kelola semua produk toko dessert kamu.
+                </p>
             </div>
 
-        @else
+            <a href="{{ route('pemilik.produk.create') }}" class="btn-add">
+                + Tambah Produk
+            </a>
+        </div>
 
-            <div class="empty">
-                <h3>🧁 Belum Ada Produk</h3>
-                <p>Yuk, tambahkan produk dessert pertama dari tokomu!</p>
+        @if(session('success'))
+            <div class="alert">
+                ✓ {{ session('success') }}
             </div>
-
         @endif
 
-    </div>
+        <div class="product-card">
 
-</main>
+            <div class="card-heading">
+                <h2>Daftar Produk</h2>
+                <p>Semua produk yang dikelola oleh tokomu.</p>
+            </div>
+
+            @if($products->count() > 0)
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Foto</th>
+                                <th>Nama Produk</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach($products as $product)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+
+                                    <td>
+                                        @if($product->image)
+                                            <img
+                                                src="{{ asset('storage/'.$product->image) }}"
+                                                class="product-image"
+                                                alt="{{ $product->product_name }}"
+                                            >
+                                        @else
+                                            <div class="product-image no-image">
+                                                🍰
+                                            </div>
+                                        @endif
+                                    </td>
+
+                                    <td class="product-name">
+                                        {{ $product->product_name }}
+                                    </td>
+
+                                    <td class="price">
+                                        Rp {{ number_format($product->price, 0, ',', '.') }}
+                                    </td>
+
+                                    <td>{{ $product->stock }}</td>
+
+                                    <td>
+                                        @if($product->is_available)
+                                            <span class="badge available">
+                                                Tersedia
+                                            </span>
+                                        @else
+                                            <span class="badge unavailable">
+                                                Tidak Tersedia
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <td>
+                                        <div class="actions">
+
+                                            <a
+                                                href="{{ route('pemilik.produk.edit', $product->id) }}"
+                                                class="btn-edit"
+                                            >
+                                                ✏️ Edit
+                                            </a>
+
+                                            <form
+                                                action="{{ route('pemilik.produk.destroy', $product->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus produk ini?')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit" class="btn-delete">
+                                                    🗑 Hapus
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+            @else
+
+                <div class="empty">
+                    <div class="empty-icon">🧁</div>
+                    <h3>Belum Ada Produk</h3>
+                    <p>
+                        Yuk, tambahkan produk dessert pertama dari tokomu!
+                    </p>
+
+                    <a
+                        href="{{ route('pemilik.produk.create') }}"
+                        class="btn-add"
+                    >
+                        + Tambah Produk Pertama
+                    </a>
+                </div>
+
+            @endif
+
+        </div>
+
+    </main>
 
 </body>
 </html>

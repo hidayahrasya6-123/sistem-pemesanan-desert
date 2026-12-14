@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers\PemilikToko;
+
+use App\Http\Controllers\Controller;
+use App\Models\Store;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class StoreController extends Controller
+{
+    private function getStore()
+    {
+        return Store::where('user_id', Auth::id())
+            ->where('status', 'approved')
+            ->firstOrFail();
+    }
+
+    // HALAMAN INFORMASI TOKO
+    public function index()
+    {
+        $store = $this->getStore();
+
+        return view('pemilik.toko.index', compact('store'));
+    }
+
+    // HALAMAN EDIT INFORMASI TOKO
+    public function edit()
+    {
+        $store = $this->getStore();
+
+        return view('pemilik.toko.edit', compact('store'));
+    }
+
+    // SIMPAN PERUBAHAN INFORMASI TOKO
+    public function update(Request $request)
+    {
+        $store = $this->getStore();
+
+        $validated = $request->validate([
+            'store_name' => 'required|string|max:255',
+            'owner_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'address' => 'required|string',
+            'description' => 'nullable|string',
+            'logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'banner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['store_name'])
+            . '-' . $store->id;
+
+        if ($request->hasFile('logo')) {
+            if ($store->logo) {
+                Storage::disk('public')->delete($store->logo);
+            }
+
+            $validated['logo'] = $request->file('logo')
+                ->store('stores/logo', 'public');
+        }
+
+        if ($request->hasFile('banner')) {
+            if ($store->banner) {
+                Storage::disk('public')->delete($store->banner);
+            }
+
+            $validated['banner'] = $request->file('banner')
+                ->store('stores/banner', 'public');
+        }
+
+        $store->update($validated);
+
+        return redirect()
+            ->route('pemilik.toko.index')
+            ->with('success', 'Informasi toko berhasil diperbarui!');
+    }
+}
