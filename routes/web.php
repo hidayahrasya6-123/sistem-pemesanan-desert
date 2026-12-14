@@ -1,9 +1,11 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PelangganController;
 
+// ==========================================
 // CONTROLLER PEMILIK TOKO
+// ==========================================
 use App\Http\Controllers\PemilikToko\StoreRegistrationController as PemilikStoreRegistrationController;
 use App\Http\Controllers\PemilikToko\ProductController;
 use App\Http\Controllers\PemilikToko\CategoryController;
@@ -13,7 +15,9 @@ use App\Http\Controllers\PemilikToko\StoreController as PemilikStoreController;
 use App\Http\Controllers\PemilikToko\OrderController;
 use App\Http\Controllers\PemilikToko\ProfileController as PemilikProfileController;
 
+// ==========================================
 // CONTROLLER ADMIN
+// ==========================================
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\StoreRegistrationController as AdminStoreRegistrationController;
@@ -21,15 +25,58 @@ use App\Http\Controllers\Admin\OwnerAccountController;
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 
-// HALAMAN BERANDA
-Route::get('/', function () {
-    return view('welcome');
-});
+// ==========================================
+// ROUTE BERANDA PELANGGAN
+// ==========================================
+Route::get('/', [PelangganController::class, 'beranda'])
+    ->name('pelanggan.beranda');
+
+Route::get('/beranda', [PelangganController::class, 'beranda'])
+    ->name('pelanggan.beranda-alt');
+
+// TENTANG KAMI
+Route::get('/tentang', [PelangganController::class, 'tentang'])
+    ->name('pelanggan.tentang');
+
+// DAFTAR TOKO
+Route::get('/daftar-toko', [PelangganController::class, 'daftarToko'])
+    ->name('pelanggan.daftar-toko');
+
+// DETAIL TOKO
+Route::get('/detail-toko/{store}', [PelangganController::class, 'detailToko'])
+    ->name('pelanggan.detail-toko');
+
+// DAFTAR PRODUK
+Route::get('/daftar-produk/{store}', [PelangganController::class, 'daftarProduk'])
+    ->name('pelanggan.daftar-produk');
+
+// DETAIL PRODUK
+Route::get('/detail-produk', [PelangganController::class, 'detailProduk'])
+    ->name('pelanggan.detail-produk');
+
+// FORMULIR PEMESANAN
+Route::get('/formulir-pemesanan', [PelangganController::class, 'formulirPemesanan'])
+    ->name('pelanggan.formulir-pemesanan');
+
+// KONFIRMASI PESANAN
+Route::get('/konfirmasi-pesanan', [PelangganController::class, 'konfirmasiPesanan'])
+    ->name('pelanggan.konfirmasi-pesanan');
+
+// CEK STATUS
+Route::get('/cek-status', [PelangganController::class, 'cekStatus'])
+    ->name('pelanggan.cek-status');
+
+// GALERI
+Route::get('/galeri', [PelangganController::class, 'galeri'])
+    ->name('pelanggan.galeri');
+
+// KONTAK
+Route::get('/kontak', [PelangganController::class, 'kontak'])
+    ->name('pelanggan.kontak');
 
 // ==========================================
 // REGISTRASI DAN LOGIN PEMILIK TOKO
 // ==========================================
-
 Route::get('/registrasi-toko', [PemilikStoreRegistrationController::class, 'create'])
     ->name('pemilik.registrasi');
 
@@ -47,9 +94,8 @@ Route::post('/logout-pemilik', [LoginController::class, 'destroy'])
     ->name('pemilik.logout');
 
 // ==========================================
-// ROUTE ADMIN
+// ROUTE LOGIN DAN LOGOUT ADMIN
 // ==========================================
-
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
@@ -59,6 +105,9 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
+// ==========================================
+// ROUTE ADMIN
+// ==========================================
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
@@ -117,7 +166,6 @@ Route::middleware(['auth', 'admin'])
 // ==========================================
 // ROUTE PEMILIK TOKO
 // ==========================================
-
 Route::middleware(['auth'])
     ->prefix('pemilik')
     ->name('pemilik.')
