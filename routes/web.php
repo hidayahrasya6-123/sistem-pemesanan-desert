@@ -16,15 +16,15 @@ Route::get('/tentang', [PelangganController::class, 'tentang'])
     ->name('pelanggan.tentang');
 
 // DAFTAR TOKO
-Route::get('/daftar-produk/{store}', [PelangganController::class, 'daftarProduk'])
-    ->name('pelanggan.daftar-produk');
+Route::get('/daftar-toko', [PelangganController::class, 'daftarToko'])
+    ->name('pelanggan.daftar-toko');
 
 // DETAIL TOKO
-Route::get('/detail-toko', [PelangganController::class, 'detailToko'])
+Route::get('/detail-toko/{store}', [PelangganController::class, 'detailToko'])
     ->name('pelanggan.detail-toko');
 
 // DAFTAR PRODUK
-Route::get('/daftar-produk/{store?}', [PelangganController::class, 'daftarProduk'])
+Route::get('/daftar-produk/{store}', [PelangganController::class, 'daftarProduk'])
     ->name('pelanggan.daftar-produk');
 
 // DETAIL PRODUK
