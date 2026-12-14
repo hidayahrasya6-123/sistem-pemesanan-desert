@@ -239,7 +239,6 @@
         <a href="{{ route('admin.registrations.index') }}">📝 Pendaftaran Toko</a>
         <a href="{{ route('admin.owners.index') }}" class="active">👥 Akun Pemilik Toko</a>
         <a href="{{ route('admin.stores.index') }}">🏪 Data Toko</a>
-        <a href="{{ route('admin.orders.index') }}">📦 Seluruh Pesanan</a>
         <a href="{{ route('admin.profile.index') }}">👤 Profil Admin</a>
     </nav>
     <form action="{{ route('logout') }}" method="POST" class="logout-form">

@@ -22,14 +22,10 @@ class DashboardController extends Controller
             ->where('role', 'pemilik_toko')
             ->count();
 
-        // Menghitung seluruh pesanan pelanggan
-        $totalOrders = DB::table('orders')->count();
-
         return view('admin.dashboard', compact(
             'totalStores',
             'pendingRegistrations',
-            'totalOwners',
-            'totalOrders'
+            'totalOwners'
         ));
     }
 }

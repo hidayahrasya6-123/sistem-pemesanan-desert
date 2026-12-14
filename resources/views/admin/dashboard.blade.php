@@ -73,7 +73,7 @@
             margin-top: 7px;
         }
 
-        .admin {
+        .admin-badge {
             background: white;
             padding: 12px 20px;
             border-radius: 14px;
@@ -95,7 +95,7 @@
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
@@ -140,6 +140,31 @@
             line-height: 1.7;
         }
 
+        .logout-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f3dce5;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #d63370;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #ec407a;
+            color: white;
+        }
+
         @media (max-width: 1000px) {
             .cards {
                 grid-template-columns: repeat(2, 1fr);
@@ -168,61 +193,47 @@
                 flex-direction: column;
             }
         }
-        .logout-form {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #f3dce5;
-}
-
-.logout-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #fff0f5;
-    color: #d63370;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.logout-button:hover {
-    background: #ec407a;
-    color: white;
-}
     </style>
 </head>
+
 <body>
 
     <aside class="sidebar">
         <div class="logo">🍰 DessertBloom</div>
 
         <nav class="menu">
-    <a href="{{ route('admin.dashboard') }}" class="active">
-        🏠 Dashboard
-    </a>
+            <a href="{{ route('admin.dashboard') }}" class="active">
+                🏠 Dashboard
+            </a>
 
-    <a href="{{ route('admin.registrations.index') }}">
-        📝 Pendaftaran Toko
-    </a>
+            <a href="{{ route('admin.registrations.index') }}">
+                📝 Pendaftaran Toko
+            </a>
 
-    <a href="{{ route('admin.owners.index') }}">👥 Akun Pemilik Toko</a>
-    <a href="{{ route('admin.stores.index') }}">🏪 Data Toko</a>
-    <a href="{{ route('admin.orders.index') }}">📦 Seluruh Pesanan</a>
-    <a href="{{ route('admin.profile.index') }}">👤 Profil Admin</a>
-</nav>
-<form action="{{ route('logout') }}" method="POST" class="logout-form">
-    @csrf
+            <a href="{{ route('admin.owners.index') }}">
+                👥 Akun Pemilik Toko
+            </a>
 
-    <button type="submit" class="logout-button">
-        🚪 Logout
-    </button>
-</form>
+            <a href="{{ route('admin.stores.index') }}">
+                🏪 Data Toko
+            </a>
+
+            <a href="{{ route('admin.profile.index') }}">
+                👤 Profil Admin
+            </a>
+        </nav>
+
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
+            @csrf
+
+            <button type="submit" class="logout-button">
+                🚪 Logout
+            </button>
+        </form>
     </aside>
 
     <main class="main">
+
         <header class="header">
             <div>
                 <h1>Dashboard Admin</h1>
@@ -230,8 +241,8 @@
             </div>
 
             <div class="admin-badge">
-    👤 {{ auth()->user()->name }}
-</div>
+                👤 {{ auth()->user()->name }}
+            </div>
         </header>
 
         <section class="welcome">
@@ -240,6 +251,7 @@
         </section>
 
         <section class="cards">
+
             <div class="card">
                 <div class="icon">🏪</div>
                 <h3>Total Toko</h3>
@@ -258,21 +270,17 @@
                 <div class="number">{{ $totalOwners }}</div>
             </div>
 
-            <div class="card">
-                <div class="icon">📦</div>
-                <h3>Total Pesanan</h3>
-                <div class="number">{{ $totalOrders }}</div>
-            </div>
         </section>
 
         <section class="content-box">
             <h2>Informasi Dashboard</h2>
             <p>
                 Melalui dashboard ini, Admin Utama dapat memantau pendaftaran
-                toko dessert, mengelola akun pemilik toko, mengelola data toko,
-                serta melihat seluruh pesanan pelanggan.
+                toko dessert, mengelola akun pemilik toko, serta mengelola
+                data toko yang terdaftar di platform DessertBloom.
             </p>
         </section>
+
     </main>
 
 </body>

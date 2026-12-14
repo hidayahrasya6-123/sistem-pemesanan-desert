@@ -291,11 +291,7 @@
     <a href="{{ route('admin.stores.index') }}">
         🏪 Data Toko
     </a>
-
-    <a href="{{ route('admin.orders.index') }}">
-        📦 Seluruh Pesanan
-    </a>
-
+    
     <a href="{{ route('admin.profile.index') }}">
         👤 Profil Admin
     </a>

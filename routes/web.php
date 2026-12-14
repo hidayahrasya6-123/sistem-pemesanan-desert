@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\StoreRegistrationController;
 use App\Http\Controllers\Admin\OwnerAccountController;
 use App\Http\Controllers\Admin\StoreController;
-use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProfileController;
 
 /*
@@ -78,14 +77,6 @@ Route::put('/data-toko/{id}', [StoreController::class, 'update'])
 
 Route::delete('/data-toko/{id}', [StoreController::class, 'destroy'])
     ->name('stores.destroy');
-
-    // Seluruh Pesanan
-Route::get('/seluruh-pesanan', [OrderController::class, 'index'])
-    ->name('orders.index');
-
-Route::get('/seluruh-pesanan/{id}', [OrderController::class, 'show'])
-    ->name('orders.show');
-
     
 Route::get('/profil', [ProfileController::class, 'index'])
     ->name('profile.index');
