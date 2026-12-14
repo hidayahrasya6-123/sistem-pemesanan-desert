@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Store extends Model
 {
+    protected $table = 'stores';
+
     protected $fillable = [
         'user_id',
         'store_name',
@@ -20,6 +22,7 @@ class Store extends Model
         'status',
     ];
 
+    // Relasi ke User (Pemilik Toko)
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
