@@ -1,4 +1,4 @@
-```blade
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -57,7 +57,6 @@
         }
 
         /* TOP BAR */
-
         .topbar {
             background: var(--brown);
             color: #fff;
@@ -74,7 +73,6 @@
         }
 
         /* NAVIGATION */
-
         .navbar {
             position: sticky;
             top: 0;
@@ -150,7 +148,6 @@
         }
 
         /* PAGE HERO */
-
         .page-hero {
             position: relative;
             overflow: hidden;
@@ -231,7 +228,6 @@
         }
 
         /* BREADCRUMB */
-
         .breadcrumb {
             padding: 18px 8%;
             background: white;
@@ -256,7 +252,6 @@
         }
 
         /* STORE INFORMATION */
-
         .store-section {
             padding: 65px 8% 15px;
             background: var(--cream);
@@ -319,7 +314,6 @@
         }
 
         /* PRODUCTS */
-
         .products-section {
             padding: 85px 8% 100px;
             background:
@@ -368,11 +362,13 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 23px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 360px));
+            justify-content: center;
+            gap: 28px;
         }
 
         .product-card {
+            width: 100%;
             overflow: hidden;
             border: 1px solid rgba(239, 220, 228, .8);
             border-radius: 21px;
@@ -447,7 +443,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
             padding-top: 16px;
             border-top: 1px solid #f4e6ec;
         }
@@ -473,8 +469,49 @@
             color: var(--pink-dark);
         }
 
-        /* EMPTY STATE */
+        .product-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
 
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 115px;
+            padding: 12px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .detail-button {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .detail-button:hover {
+            background: #f7d4e2;
+            transform: translateY(-2px);
+        }
+
+        .order-button {
+            background: var(--pink);
+            color: white;
+            box-shadow: 0 6px 15px rgba(223, 103, 147, .2);
+        }
+
+        .order-button:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
         .empty-state {
             grid-column: 1 / -1;
             padding: 55px 25px;
@@ -531,7 +568,6 @@
         }
 
         /* FOOTER */
-
         footer {
             padding: 65px 8% 22px;
             background: #49323b;
@@ -598,7 +634,6 @@
         }
 
         /* ANIMATIONS */
-
         @keyframes fadeUp {
             from {
                 opacity: 0;
@@ -611,7 +646,6 @@
         }
 
         /* RESPONSIVE */
-
         @media (max-width: 1100px) {
             .navbar {
                 padding-left: 5%;
@@ -626,10 +660,6 @@
             .products-section {
                 padding-left: 6%;
                 padding-right: 6%;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
             }
         }
 
@@ -752,8 +782,7 @@
             }
 
             .product-grid {
-                grid-template-columns: 1fr;
-                gap: 19px;
+                grid-template-columns: minmax(0, 360px);
             }
 
             .product-image-wrap {
@@ -846,7 +875,6 @@
 
     <!-- STORE INFORMATION -->
     <section class="store-section">
-
         <div class="store-card">
 
             @if(!empty($store->image))
@@ -867,7 +895,6 @@
             @endif
 
             <div class="store-info">
-
                 <span class="store-label">
                     ✦ DESSERTBLOOM STORE
                 </span>
@@ -885,18 +912,15 @@
                 @if($store->phone)
                     <p>☎ {{ $store->phone }}</p>
                 @endif
-
             </div>
 
         </div>
-
     </section>
 
     <!-- PRODUCT LIST -->
     <section class="products-section">
 
         <div class="section-heading">
-
             <div>
                 <div class="eyebrow">OUR SWEET COLLECTION</div>
 
@@ -909,7 +933,6 @@
             <div class="product-count">
                 {{ $store->products->count() }} Produk
             </div>
-
         </div>
 
         @if($store->products->count() > 0)
@@ -955,7 +978,6 @@
                             </p>
 
                             <div class="product-bottom">
-
                                 <div>
                                     <div class="product-price">
                                         Rp {{ number_format((float) $product->price, 0, ',', '.') }}
@@ -971,6 +993,23 @@
                                         </div>
                                     @endif
                                 </div>
+                            </div>
+
+                            <div class="product-actions">
+
+                                <a
+                                    href="{{ route('pelanggan.detail-produk', $product->id) }}"
+                                    class="action-button detail-button">
+                                    Lihat Detail
+                                </a>
+
+                                @if($product->stock > 0)
+                                    <a
+                                        href="{{ route('pelanggan.formulir-pemesanan', $product->id) }}"
+                                        class="action-button order-button">
+                                        Pesan Sekarang
+                                    </a>
+                                @endif
 
                             </div>
 

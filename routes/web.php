@@ -54,7 +54,7 @@ Route::get('/daftar-produk/{store}', [PelangganController::class, 'daftarProduk'
 Route::get('/detail-produk/{product}', [PelangganController::class, 'detailProduk'])
     ->name('pelanggan.detail-produk');
 // FORMULIR PEMESANAN
-Route::get('/formulir-pemesanan', [PelangganController::class, 'formulirPemesanan'])
+Route::get('/formulir-pemesanan/{product}', [PelangganController::class, 'formulirPemesanan'])
     ->name('pelanggan.formulir-pemesanan');
 
 // KONFIRMASI PESANAN

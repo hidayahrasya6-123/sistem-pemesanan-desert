@@ -118,16 +118,60 @@ class PelangganController extends Controller
         return view('pelanggan.daftar-produk', compact('store'));
     }
 
-    // DETAIL PRODUK
-    public function detailProduk()
+    // DETAIL PRODUK BERDASARKAN ID
+    public function detailProduk($product)
     {
-        return view('pelanggan.detail-produk');
+        $product = DB::table('products as p')
+            ->join('stores as s', 's.id', '=', 'p.store_id')
+            ->where('p.id', $product)
+            ->where('p.is_available', true)
+            ->where('s.status', 'approved')
+            ->select(
+                'p.id',
+                'p.store_id',
+                'p.product_name as name',
+                'p.description',
+                'p.price',
+                'p.image',
+                'p.stock',
+                's.store_name as store_name'
+            )
+            ->first();
+
+        abort_if(!$product, 404, 'Produk tidak ditemukan.');
+
+        return view('pelanggan.detail-produk', compact('product'));
     }
 
-    // FORMULIR PEMESANAN
-    public function formulirPemesanan()
+    // FORMULIR PEMESANAN BERDASARKAN PRODUK
+    public function formulirPemesanan($product)
     {
-        return view('pelanggan.formulir-pemesanan');
+        $product = DB::table('products as p')
+            ->join('stores as s', 's.id', '=', 'p.store_id')
+            ->where('p.id', $product)
+            ->where('p.is_available', true)
+            ->where('s.status', 'approved')
+            ->select(
+                'p.id',
+                'p.store_id',
+                'p.product_name as name',
+                'p.description',
+                'p.price',
+                'p.image',
+                'p.stock',
+                's.store_name as store_name'
+            )
+            ->first();
+
+        abort_if(!$product, 404, 'Produk tidak ditemukan.');
+        abort_if($product->stock < 1, 404, 'Stok produk sedang habis.');
+
+        $shippingFee = 10000;
+
+        return view(
+            'pelanggan.formulir-pemesanan',
+            compact('product', 'shippingFee')
+        );
     }
 
     // KONFIRMASI PESANAN

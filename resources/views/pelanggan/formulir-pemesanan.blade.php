@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -45,7 +46,6 @@
             color: inherit;
         }
 
-        /* TOPBAR - SAMA DENGAN BERANDA */
         .topbar {
             background: var(--brown);
             color: var(--white);
@@ -61,7 +61,6 @@
             margin: 0 5px;
         }
 
-        /* NAVBAR - SAMA DENGAN BERANDA */
         .navbar {
             position: sticky;
             top: 0;
@@ -398,7 +397,7 @@
             line-height: 1.8;
         }
 
-        /* FOOTER - SAMA DENGAN BERANDA */
+        /* FOOTER */
         footer {
             padding: 65px 8% 22px;
             background: var(--brown);
@@ -464,7 +463,7 @@
             color: #ffb6cf;
         }
 
-        /* RESPONSIVE - SAMA DENGAN BERANDA */
+        /* RESPONSIVE */
         @media(max-width: 1100px) {
             .navbar {
                 padding-left: 5%;
@@ -605,8 +604,8 @@
 
 <main class="container">
 
-    <a href="{{ route('pelanggan.daftar-toko') }}" class="back-link">
-        ← Kembali
+    <a href="{{ route('pelanggan.detail-produk', $product->id) }}" class="back-link">
+        ← Kembali ke Detail Produk
     </a>
 
     <div class="page-heading">
@@ -623,33 +622,74 @@
 
             <form action="#" method="POST">
 
+                @csrf
+
+                <input type="hidden" name="product_id" value="{{ $product->id }}">
+
                 <div class="form-group">
                     <label>Nama Lengkap</label>
-                    <input type="text" name="customer_name" placeholder="Masukkan nama lengkap" required>
+                    <input
+                        type="text"
+                        name="customer_name"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
                 </div>
 
                 <div class="form-row">
 
                     <div class="form-group">
                         <label>Nomor WhatsApp</label>
-                        <input type="tel" name="customer_phone" placeholder="08xxxxxxxxxx" required>
+                        <input
+                            type="tel"
+                            name="customer_phone"
+                            placeholder="08xxxxxxxxxx"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
                         <label>Email (Opsional)</label>
-                        <input type="email" name="customer_email" placeholder="nama@email.com">
+                        <input
+                            type="email"
+                            name="customer_email"
+                            placeholder="nama@email.com"
+                        >
                     </div>
 
                 </div>
 
                 <div class="form-group">
                     <label>Alamat Pengiriman</label>
-                    <textarea name="customer_address" placeholder="Masukkan alamat lengkap pengiriman" required></textarea>
+                    <textarea
+                        name="customer_address"
+                        placeholder="Masukkan alamat lengkap pengiriman"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Produk</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="{{ $product->stock }}"
+                        required
+                    >
+                    <small style="display:block; color:var(--muted); margin-top:7px; font-size:11px;">
+                        Stok tersedia: {{ $product->stock }} produk
+                    </small>
                 </div>
 
                 <div class="form-group">
                     <label>Catatan Tambahan</label>
-                    <textarea name="notes" placeholder="Contoh: Tolong tambahkan ucapan pada kemasan..."></textarea>
+                    <textarea
+                        name="notes"
+                        placeholder="Contoh: Tolong tambahkan ucapan pada kemasan..."
+                    ></textarea>
                 </div>
 
                 <h2 class="section-title" style="margin-top:35px;">
@@ -684,8 +724,11 @@
 
                 </div>
 
-                <button type="button" class="submit-button"
-                    onclick="alert('Terima kasih! Formulir ini masih berupa contoh tampilan dan belum terhubung ke sistem pemesanan.')">
+                <button
+                    type="button"
+                    class="submit-button"
+                    onclick="alert('Data produk dan perhitungan pesanan sudah ditampilkan. Penyimpanan pesanan ke database belum diaktifkan.')"
+                >
                     Buat Pesanan →
                 </button>
 
@@ -698,37 +741,56 @@
             <h2 class="section-title">Ringkasan Pesanan</h2>
 
             <div class="summary-product">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Chocolate Cake">
+
+                @if(!empty($product->image))
+                    <img
+                        src="{{ asset('storage/' . $product->image) }}"
+                        alt="{{ $product->name }}"
+                    >
+                @else
+                    <img
+                        src="https://placehold.co/400x400/fff0f5/bd416f?text=DessertBloom"
+                        alt="{{ $product->name }}"
+                    >
+                @endif
 
                 <div>
-                    <h3>Chocolate Premium Cake</h3>
-                    <p>Rp 85.000</p>
+                    <h3>{{ $product->name }}</h3>
+                    <p id="product-price" data-price="{{ $product->price }}">
+                        Rp {{ number_format($product->price, 0, ',', '.') }}
+                    </p>
                 </div>
+
             </div>
 
             <div class="summary-detail">
                 <span>Jumlah Produk</span>
-                <strong>1 item</strong>
+                <strong id="summary-quantity">1 item</strong>
+            </div>
+
+            <div class="summary-detail">
+                <span>Subtotal Produk</span>
+                <strong id="summary-subtotal">
+                    Rp {{ number_format($product->price, 0, ',', '.') }}
+                </strong>
             </div>
 
             <div class="summary-detail">
                 <span>Biaya Pengiriman</span>
-                <strong>Rp 10.000</strong>
+                <strong id="summary-shipping" data-shipping="10000">
+                    Rp 10.000
+                </strong>
             </div>
 
             <div class="summary-total">
                 <span>Total Pembayaran</span>
-                <strong>Rp 95.000</strong>
+                <strong id="summary-total">
+                    Rp {{ number_format($product->price + 10000, 0, ',', '.') }}
+                </strong>
             </div>
 
-            <button type="button" class="submit-button"
-                onclick="alert('Ringkasan ini masih berupa contoh tampilan.')">
-                Konfirmasi Pesanan
-            </button>
-
             <p class="secure-note">
-                🔒 Data pemesanan akan digunakan untuk keperluan transaksi
-                setelah sistem dihubungkan.
+                🔒 Periksa kembali produk dan jumlah pesanan sebelum melanjutkan.
             </p>
 
         </aside>
@@ -774,6 +836,54 @@
         <p>Made with <span>♥</span> for every sweet moment.</p>
     </div>
 </footer>
+
+<script>
+    const quantityInput = document.getElementById('quantity');
+
+    const productPrice = Number(
+        document.getElementById('product-price').dataset.price
+    );
+
+    const shippingFee = Number(
+        document.getElementById('summary-shipping').dataset.shipping
+    );
+
+    const summaryQuantity = document.getElementById('summary-quantity');
+    const summarySubtotal = document.getElementById('summary-subtotal');
+    const summaryTotal = document.getElementById('summary-total');
+
+    const maximumStock = Number(quantityInput.max);
+
+    function formatRupiah(number) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
+    }
+
+    function updateOrderSummary() {
+        let quantity = Number(quantityInput.value);
+
+        if (!Number.isFinite(quantity) || quantity < 1) {
+            quantity = 1;
+        }
+
+        if (quantity > maximumStock) {
+            quantity = maximumStock;
+        }
+
+        quantityInput.value = quantity;
+
+        const subtotal = productPrice * quantity;
+        const total = subtotal + shippingFee;
+
+        summaryQuantity.textContent = quantity + ' item';
+        summarySubtotal.textContent = formatRupiah(subtotal);
+        summaryTotal.textContent = formatRupiah(total);
+    }
+
+    quantityInput.addEventListener('input', updateOrderSummary);
+    quantityInput.addEventListener('change', updateOrderSummary);
+
+    updateOrderSummary();
+</script>
 
 </body>
 </html>
