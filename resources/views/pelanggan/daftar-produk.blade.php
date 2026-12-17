@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -56,7 +57,6 @@
         }
 
         /* TOP BAR */
-
         .topbar {
             background: var(--brown);
             color: #fff;
@@ -73,7 +73,6 @@
         }
 
         /* NAVIGATION */
-
         .navbar {
             position: sticky;
             top: 0;
@@ -149,7 +148,6 @@
         }
 
         /* PAGE HERO */
-
         .page-hero {
             position: relative;
             overflow: hidden;
@@ -230,7 +228,6 @@
         }
 
         /* BREADCRUMB */
-
         .breadcrumb {
             padding: 18px 8%;
             background: white;
@@ -255,7 +252,6 @@
         }
 
         /* STORE INFORMATION */
-
         .store-section {
             padding: 65px 8% 15px;
             background: var(--cream);
@@ -318,7 +314,6 @@
         }
 
         /* PRODUCTS */
-
         .products-section {
             padding: 85px 8% 100px;
             background:
@@ -517,7 +512,6 @@
         }
 
         /* EMPTY STATE */
-
         .empty-state {
             grid-column: 1 / -1;
             padding: 55px 25px;
@@ -574,7 +568,6 @@
         }
 
         /* FOOTER */
-
         footer {
             padding: 65px 8% 22px;
             background: #49323b;
@@ -641,7 +634,6 @@
         }
 
         /* ANIMATIONS */
-
         @keyframes fadeUp {
             from {
                 opacity: 0;
@@ -654,7 +646,6 @@
         }
 
         /* RESPONSIVE */
-
         @media (max-width: 1100px) {
             .navbar {
                 padding-left: 5%;
@@ -884,7 +875,6 @@
 
     <!-- STORE INFORMATION -->
     <section class="store-section">
-
         <div class="store-card">
 
             @if(!empty($store->image))
@@ -905,7 +895,6 @@
             @endif
 
             <div class="store-info">
-
                 <span class="store-label">
                     ✦ DESSERTBLOOM STORE
                 </span>
@@ -923,18 +912,15 @@
                 @if($store->phone)
                     <p>☎ {{ $store->phone }}</p>
                 @endif
-
             </div>
 
         </div>
-
     </section>
 
     <!-- PRODUCT LIST -->
     <section class="products-section">
 
         <div class="section-heading">
-
             <div>
                 <div class="eyebrow">OUR SWEET COLLECTION</div>
 
@@ -947,7 +933,6 @@
             <div class="product-count">
                 {{ $store->products->count() }} Produk
             </div>
-
         </div>
 
         @if($store->products->count() > 0)
@@ -993,7 +978,6 @@
                             </p>
 
                             <div class="product-bottom">
-
                                 <div>
                                     <div class="product-price">
                                         Rp {{ number_format((float) $product->price, 0, ',', '.') }}
@@ -1009,20 +993,19 @@
                                         </div>
                                     @endif
                                 </div>
-
                             </div>
 
                             <div class="product-actions">
 
                                 <a
-                                    href="{{ route('pelanggan.detail-produk') }}"
+                                    href="{{ route('pelanggan.detail-produk', $product->id) }}"
                                     class="action-button detail-button">
                                     Lihat Detail
                                 </a>
 
                                 @if($product->stock > 0)
                                     <a
-                                        href="{{ route('pelanggan.formulir-pemesanan') }}"
+                                        href="{{ route('pelanggan.formulir-pemesanan', $product->id) }}"
                                         class="action-button order-button">
                                         Pesan Sekarang
                                     </a>

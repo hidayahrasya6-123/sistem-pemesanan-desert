@@ -1,4 +1,3 @@
-```blade
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -52,8 +51,6 @@
             max-width: 100%;
         }
 
-        /* TOP BAR */
-
         .topbar {
             background: var(--brown);
             color: #fff;
@@ -68,8 +65,6 @@
             color: #ffc2d7;
             margin: 0 5px;
         }
-
-        /* NAVBAR */
 
         .navbar {
             position: sticky;
@@ -145,8 +140,6 @@
             transform: translateY(-3px);
         }
 
-        /* BREADCRUMB */
-
         .breadcrumb {
             padding: 18px 8%;
             background: white;
@@ -170,8 +163,6 @@
             color: #d5b8c3;
         }
 
-        /* MAIN */
-
         .container {
             max-width: 1440px;
             margin: auto;
@@ -193,8 +184,6 @@
             color: var(--brown);
             transform: translateX(-4px);
         }
-
-        /* PRODUCT DETAIL */
 
         .product-wrapper {
             display: grid;
@@ -286,20 +275,12 @@
             margin-bottom: 22px;
         }
 
-        .price-label {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 600;
-        }
-
         .description {
             color: var(--muted);
             font-size: 12px;
             line-height: 2.1;
             margin-bottom: 27px;
         }
-
-        /* PRODUCT INFO BOX */
 
         .info-box {
             display: grid;
@@ -328,8 +309,6 @@
             color: var(--brown);
             font-size: 12px;
         }
-
-        /* STORE BOX */
 
         .store-box {
             display: flex;
@@ -367,8 +346,6 @@
             font-family: 'Playfair Display', serif;
             font-size: 19px;
         }
-
-        /* BUTTONS */
 
         .button-group {
             display: flex;
@@ -423,8 +400,6 @@
             line-height: 1.9;
         }
 
-        /* SWEET PROMISE */
-
         .sweet-promise {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -466,8 +441,6 @@
             color: var(--muted);
             font-size: 9px;
         }
-
-        /* FOOTER */
 
         footer {
             padding: 65px 8% 22px;
@@ -534,8 +507,6 @@
             color: #ffb6cf;
         }
 
-        /* ANIMATION */
-
         @keyframes fadeUp {
             from {
                 opacity: 0;
@@ -546,8 +517,6 @@
                 transform: translateY(0);
             }
         }
-
-        /* RESPONSIVE */
 
         @media (max-width: 1100px) {
             .navbar {
@@ -709,12 +678,10 @@
 
 <body>
 
-    <!-- TOP BAR -->
     <div class="topbar">
         <span>♡</span> A LITTLE SWEETNESS MAKES EVERY MOMENT SPECIAL <span>♡</span>
     </div>
 
-    <!-- NAVIGATION -->
     <nav class="navbar">
         <a href="{{ route('pelanggan.beranda') }}" class="logo">
             Dessert<span>Bloom.</span>
@@ -730,7 +697,6 @@
         </div>
     </nav>
 
-    <!-- BREADCRUMB -->
     <div class="breadcrumb">
         <a href="{{ route('pelanggan.beranda') }}">Beranda</a>
         <span>/</span>
@@ -741,20 +707,26 @@
 
     <main class="container">
 
-        <a href="{{ route('pelanggan.daftar-toko') }}" class="back-link">
+        <a href="{{ route('pelanggan.daftar-produk', $product->store_id) }}" class="back-link">
             ← Kembali ke Daftar Produk
         </a>
 
-        <!-- PRODUCT DETAIL -->
         <section class="product-wrapper">
 
             <div class="product-image-wrapper">
 
                 <div class="product-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900"
-                        alt="Chocolate Cake"
-                    >
+                    @if(!empty($product->image))
+                        <img
+                            src="{{ asset('storage/' . $product->image) }}"
+                            alt="{{ $product->product_name ?? $product->name }}"
+                        >
+                    @else
+                        <img
+                            src="https://placehold.co/900x900/fff0f5/df6793?text=DessertBloom"
+                            alt="Gambar produk"
+                        >
+                    @endif
                 </div>
 
                 <div class="image-decoration">🍰</div>
@@ -766,31 +738,35 @@
                 <span class="badge">✦ DESSERT PILIHAN</span>
 
                 <h1>
-                    Chocolate
-                    <em>Premium Cake.</em>
+                    {{ $product->product_name ?? $product->name }}
                 </h1>
 
                 <div class="price">
-                    Rp 85.000
+                    Rp {{ number_format($product->price, 0, ',', '.') }}
                 </div>
 
                 <p class="description">
-                    Nikmati kelezatan Chocolate Premium Cake dengan perpaduan
-                    cokelat pilihan, tekstur lembut, dan rasa manis yang pas.
-                    Dibuat dengan bahan berkualitas untuk menemani momen
-                    istimewamu bersama orang tersayang.
+                    {{ $product->description ?: 'Nikmati dessert pilihan dengan bahan berkualitas dan rasa istimewa dari toko kami.' }}
                 </p>
 
                 <div class="info-box">
 
                     <div class="info-item">
                         <small>📦 KETERSEDIAAN</small>
-                        <strong>Tersedia</strong>
+                        <strong>
+                            @if($product->stock > 0)
+                                Tersedia ({{ $product->stock }} stok)
+                            @else
+                                Stok Habis
+                            @endif
+                        </strong>
                     </div>
 
                     <div class="info-item">
                         <small>🍰 KATEGORI</small>
-                        <strong>Cake & Bakery</strong>
+                        <strong>
+                            {{ $product->category_name ?? 'Dessert' }}
+                        </strong>
                     </div>
 
                 </div>
@@ -801,35 +777,43 @@
 
                     <div>
                         <small>PRODUK DARI TOKO</small>
-                        <h3>Sweet Dessert House</h3>
+                        <h3>{{ $product->store_name }}</h3>
                     </div>
 
                 </div>
 
                 <div class="button-group">
 
-                    <a href="#" class="button primary-button">
-                        Pesan Sekarang →
-                    </a>
+                    @if($product->stock > 0)
+                        <a
+                            href="{{ route('pelanggan.formulir-pemesanan', $product->id) }}"
+                            class="button primary-button"
+                        >
+                            Pesan Sekarang →
+                        </a>
+                    @else
+                        <span class="button primary-button" style="opacity:.55; cursor:not-allowed;">
+                            Stok Sedang Habis
+                        </span>
+                    @endif
 
                     <a
-                        href="{{ route('pelanggan.daftar-toko') }}"
-                        class="button secondary-button">
+                        href="{{ route('pelanggan.daftar-produk', $product->store_id) }}"
+                        class="button secondary-button"
+                    >
                         ← Kembali
                     </a>
 
                 </div>
 
                 <p class="note">
-                    * Informasi produk pada halaman ini masih berupa contoh
-                    tampilan dan akan dihubungkan dengan data toko nantinya.
+                    Informasi produk ditampilkan berdasarkan data produk dari toko yang dipilih.
                 </p>
 
             </div>
 
         </section>
 
-        <!-- SWEET PROMISE -->
         <section class="sweet-promise">
 
             <div class="promise-item">
@@ -860,7 +844,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer>
 
         <div class="footer-content">
