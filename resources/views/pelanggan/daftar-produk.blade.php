@@ -1,4 +1,3 @@
-```blade
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -368,11 +367,13 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 23px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 360px));
+            justify-content: center;
+            gap: 28px;
         }
 
         .product-card {
+            width: 100%;
             overflow: hidden;
             border: 1px solid rgba(239, 220, 228, .8);
             border-radius: 21px;
@@ -447,7 +448,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
             padding-top: 16px;
             border-top: 1px solid #f4e6ec;
         }
@@ -471,6 +472,48 @@
 
         .product-stock.sold-out {
             color: var(--pink-dark);
+        }
+
+        .product-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 115px;
+            padding: 12px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .detail-button {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+        }
+
+        .detail-button:hover {
+            background: #f7d4e2;
+            transform: translateY(-2px);
+        }
+
+        .order-button {
+            background: var(--pink);
+            color: white;
+            box-shadow: 0 6px 15px rgba(223, 103, 147, .2);
+        }
+
+        .order-button:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
         }
 
         /* EMPTY STATE */
@@ -627,10 +670,6 @@
                 padding-left: 6%;
                 padding-right: 6%;
             }
-
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
         @media (max-width: 780px) {
@@ -752,8 +791,7 @@
             }
 
             .product-grid {
-                grid-template-columns: 1fr;
-                gap: 19px;
+                grid-template-columns: minmax(0, 360px);
             }
 
             .product-image-wrap {
@@ -971,6 +1009,24 @@
                                         </div>
                                     @endif
                                 </div>
+
+                            </div>
+
+                            <div class="product-actions">
+
+                                <a
+                                    href="{{ route('pelanggan.detail-produk') }}"
+                                    class="action-button detail-button">
+                                    Lihat Detail
+                                </a>
+
+                                @if($product->stock > 0)
+                                    <a
+                                        href="{{ route('pelanggan.formulir-pemesanan') }}"
+                                        class="action-button order-button">
+                                        Pesan Sekarang
+                                    </a>
+                                @endif
 
                             </div>
 
