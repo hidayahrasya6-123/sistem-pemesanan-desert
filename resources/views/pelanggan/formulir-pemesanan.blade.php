@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -777,15 +776,18 @@
 
             <div class="summary-detail">
                 <span>Biaya Pengiriman</span>
-                <strong id="summary-shipping" data-shipping="10000">
-                    Rp 10.000
+                <strong
+                    id="summary-shipping"
+                    data-shipping="{{ $shippingFee }}"
+                >
+                    Rp {{ number_format($shippingFee, 0, ',', '.') }}
                 </strong>
             </div>
 
             <div class="summary-total">
                 <span>Total Pembayaran</span>
                 <strong id="summary-total">
-                    Rp {{ number_format($product->price + 10000, 0, ',', '.') }}
+                    Rp {{ number_format($product->price + $shippingFee, 0, ',', '.') }}
                 </strong>
             </div>
 
