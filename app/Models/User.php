@@ -47,4 +47,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(StoreRegistration::class, 'reviewed_by');
     }
+
+    // Toko yang dimiliki oleh pemilik akun
+    public function stores(): HasMany
+    {
+        return $this->hasMany(Store::class, 'user_id');
+    }
 }

@@ -3,33 +3,31 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Order extends Model
+class Store extends Model
 {
+    use SoftDeletes;
+
+    protected $table = 'stores';
+
     protected $fillable = [
-        'store_id',
-        'order_code',
-        'customer_name',
-        'customer_phone',
-        'customer_address',
-        'notes',
-        'total_price',
+        'user_id',
+        'store_name',
+        'slug',
+        'description',
+        'owner_name',
+        'phone',
+        'address',
+        'logo',
+        'banner',
         'status',
     ];
 
-    protected $casts = [
-        'total_price' => 'decimal:2',
-    ];
-
-    public function store(): BelongsTo
+    // Relasi ke User (Pemilik Toko)
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(Store::class);
-    }
-
-    public function orderDetails(): HasMany
-    {
-        return $this->hasMany(OrderDetail::class);
+        return $this->belongsTo(User::class);
     }
 }

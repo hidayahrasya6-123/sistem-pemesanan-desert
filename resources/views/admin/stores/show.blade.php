@@ -38,36 +38,36 @@
         }
 
         .menu a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    color: #765b64;
-    padding: 14px 16px;
-    margin-bottom: 9px;
-    border-radius: 12px;
-    transition: 0.3s;
-    font-size: 14px;
-    font-weight: 600;
-}
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #765b64;
+            padding: 14px 16px;
+            margin-bottom: 9px;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-.menu a i {
-    width: 20px;
-    text-align: center;
-    font-size: 17px;
-    color: #d889a6;
-}
+        .menu a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+            color: #d889a6;
+        }
 
-.menu a:hover,
-.menu a.active {
-    background: #fce0eb;
-    color: #d63370;
-}
+        .menu a:hover,
+        .menu a.active {
+            background: #fce0eb;
+            color: #d63370;
+        }
 
-.menu a:hover i,
-.menu a.active i {
-    color: #ec407a;
-}
+        .menu a:hover i,
+        .menu a.active i {
+            color: #ec407a;
+        }
 
         .main {
             margin-left: 250px;
@@ -79,6 +79,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
+            gap: 15px;
         }
 
         .header h1 {
@@ -86,13 +87,13 @@
         }
 
         .admin-badge {
-    background: white;
-    padding: 12px 20px;
-    border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
-    font-weight: bold;
-    color: #593b45;
-}
+            background: white;
+            padding: 12px 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+            font-weight: bold;
+            color: #593b45;
+        }
 
         .content {
             background: white;
@@ -209,6 +210,9 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-back {
@@ -221,9 +225,13 @@
             color: white;
         }
 
-        .btn-delete {
-            background: #ffe0e0;
-            color: #c0392b;
+        .btn-archive {
+            background: #fff0c2;
+            color: #987000;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
         }
 
         .alert {
@@ -248,6 +256,42 @@
             margin-top: 6px;
         }
 
+        .archive-info {
+            margin-top: 25px;
+            padding: 18px;
+            background: #fff8e8;
+            border: 1px solid #f5e2b8;
+            border-radius: 12px;
+            color: #876b2c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .logout-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f3dce5;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #d63370;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #ec407a;
+            color: white;
+        }
+
         @media (max-width: 800px) {
             .sidebar {
                 width: 200px;
@@ -262,30 +306,24 @@
                 grid-template-columns: 1fr;
             }
         }
-        .logout-form {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #f3dce5;
-}
 
-.logout-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #fff0f5;
-    color: #d63370;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
 
-.logout-button:hover {
-    background: #ec407a;
-    color: white;
-}
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
@@ -293,42 +331,40 @@
 <aside class="sidebar">
     <div class="logo">🍰 DessertBloom</div>
 
-    
-<nav class="menu">
-    <a href="{{ route('admin.dashboard') }}">
-        <i class="fa-solid fa-house"></i>
-        <span>Dashboard</span>
-    </a>
+    <nav class="menu">
+        <a href="{{ route('admin.dashboard') }}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
 
-    <a href="{{ route('admin.registrations.index') }}">
-        <i class="fa-solid fa-file-circle-check"></i>
-        <span>Pendaftaran Toko</span>
-    </a>
+        <a href="{{ route('admin.registrations.index') }}">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Pendaftaran Toko</span>
+        </a>
 
-    <a href="{{ route('admin.owners.index') }}">
-        <i class="fa-solid fa-users"></i>
-        <span>Akun Pemilik Toko</span>
-    </a>
+        <a href="{{ route('admin.owners.index') }}">
+            <i class="fa-solid fa-users"></i>
+            <span>Akun Pemilik Toko</span>
+        </a>
 
-    <a href="{{ route('admin.stores.index') }}" class="active">
-        <i class="fa-solid fa-store"></i>
-        <span>Data Toko</span>
-    </a>
+        <a href="{{ route('admin.stores.index') }}" class="active">
+            <i class="fa-solid fa-store"></i>
+            <span>Data Toko</span>
+        </a>
 
-    <a href="{{ route('admin.profile.index') }}">
-        <i class="fa-solid fa-user-circle"></i>
-        <span>Profil Admin</span>
-    </a>
-</nav>
+        <a href="{{ route('admin.profile.index') }}">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>Profil Admin</span>
+        </a>
+    </nav>
 
-<form action="{{ route('logout') }}" method="POST" class="logout-form">
-    @csrf
-
-    <button type="submit" class="logout-button">
-    <i class="fa-solid fa-right-from-bracket"></i>
-    Logout
-</button>
-</form>
+    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+        @csrf
+        <button type="submit" class="logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </form>
 </aside>
 
 <main class="main">
@@ -336,8 +372,9 @@
     <div class="header">
         <h1>Detail Data Toko</h1>
         <div class="admin-badge">
-    👤 {{ auth()->user()->name }}
-</div>
+            <i class="fa-solid fa-user"></i>
+            {{ auth()->user()->name }}
+        </div>
     </div>
 
     @if(session('success'))
@@ -453,24 +490,34 @@
 
                 <div class="button-group">
                     <a href="{{ route('admin.stores.index') }}" class="btn btn-back">
-                        ← Kembali
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Kembali
                     </a>
 
                     <button type="submit" class="btn btn-save">
+                        <i class="fa-solid fa-floppy-disk"></i>
                         Simpan Perubahan
                     </button>
                 </div>
             </form>
 
+            <div class="archive-info">
+                <i class="fa-solid fa-circle-info"></i>
+                <strong>Informasi Arsip:</strong>
+                Toko yang diarsipkan tidak akan tampil di daftar toko aktif.
+                Data produk dan riwayat pesanan tetap tersimpan dan toko dapat dipulihkan kembali.
+            </div>
+
             <form action="{{ route('admin.stores.destroy', $store->id) }}"
                 method="POST"
-                onsubmit="return confirm('Apakah kamu yakin ingin menghapus data toko ini?')"
-                style="margin-top: 15px;">
+                onsubmit="return confirm('Apakah kamu yakin ingin mengarsipkan toko ini? Data toko tidak akan dihapus permanen dan masih dapat dipulihkan melalui menu Arsip Toko.')"
+                style="margin-top: 20px;">
                 @csrf
                 @method('DELETE')
 
-                <button type="submit" class="btn btn-delete">
-                    🗑 Hapus Data Toko
+                <button type="submit" class="btn btn-archive">
+                    <i class="fa-solid fa-box-archive"></i>
+                    Arsipkan Toko
                 </button>
             </form>
         </div>

@@ -166,6 +166,13 @@
             font-size: 13px;
         }
 
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .search-form {
             display: flex;
             gap: 10px;
@@ -191,6 +198,7 @@
             text-decoration: none;
             font-weight: bold;
             cursor: pointer;
+            font-size: 13px;
         }
 
         .btn-search {
@@ -200,6 +208,15 @@
 
         .btn-search:hover {
             background: #d63370;
+        }
+
+        .btn-archive {
+            background: #fff0d9;
+            color: #a66b16;
+        }
+
+        .btn-archive:hover {
+            background: #f8dfb5;
         }
 
         .table-wrapper {
@@ -283,7 +300,6 @@
             color: #a17c89;
         }
 
-        /* Pesan ketika pencarian tidak menemukan data */
         .no-results {
             text-align: center;
             padding: 55px 20px;
@@ -410,6 +426,7 @@
                 font-size: 35px;
             }
 
+            .top-actions,
             .search-form {
                 width: 100%;
             }
@@ -479,7 +496,8 @@
 
     @if(session('success'))
         <div class="alert alert-success">
-            ✓ {{ session('success') }}
+            <i class="fa-solid fa-circle-check"></i>
+            {{ session('success') }}
         </div>
     @endif
 
@@ -497,7 +515,7 @@
         <div class="stat-card">
             <div class="icon">🏪</div>
             <h2>{{ $totalStores }}</h2>
-            <p>Total Toko Terdaftar</p>
+            <p>Total Toko Aktif</p>
         </div>
 
         <div class="stat-card">
@@ -518,33 +536,42 @@
 
         <div class="top-content">
             <div>
-                <h3>Daftar Seluruh Toko</h3>
+                <h3>Daftar Toko Aktif</h3>
 
                 <p>
                     @if($search !== '')
                         Hasil pencarian: {{ $stores->total() }} toko
                     @else
-                        Total toko: {{ $stores->total() }}
+                        Total toko aktif: {{ $stores->total() }}
                     @endif
                 </p>
             </div>
 
-            <form action="{{ route('admin.stores.index') }}"
-                  method="GET"
-                  class="search-form">
+            <div class="top-actions">
 
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Cari nama toko atau pemilik..."
-                    value="{{ $search }}"
-                >
+                <a href="{{ route('admin.stores.archived') }}" class="btn btn-archive">
+                    <i class="fa-solid fa-box-archive"></i>
+                    Arsip Toko
+                </a>
 
-                <button type="submit" class="btn btn-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    Cari
-                </button>
-            </form>
+                <form action="{{ route('admin.stores.index') }}"
+                      method="GET"
+                      class="search-form">
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Cari nama toko atau pemilik..."
+                        value="{{ $search }}"
+                    >
+
+                    <button type="submit" class="btn btn-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Cari
+                    </button>
+                </form>
+
+            </div>
         </div>
 
         @if($stores->count() > 0)
@@ -597,6 +624,7 @@
                                 <td>
                                     <a href="{{ route('admin.stores.show', $store->id) }}"
                                        class="btn btn-detail">
+                                        <i class="fa-solid fa-eye"></i>
                                         Detail
                                     </a>
                                 </td>
@@ -637,7 +665,7 @@
             <div class="empty">
                 <i class="fa-solid fa-store" style="font-size: 35px; margin-bottom: 15px;"></i>
                 <br>
-                Belum ada data toko yang terdaftar.
+                Belum ada data toko aktif.
             </div>
 
         @endif

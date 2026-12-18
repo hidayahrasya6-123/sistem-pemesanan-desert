@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -23,69 +24,77 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
-
 /*
 |--------------------------------------------------------------------------
-| Dashboard Admin Utama
+| Halaman Admin Utama
 |--------------------------------------------------------------------------
 */
 
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
-    // Dashboard Admin
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+        // Pendaftaran Toko
+        Route::get('/pendaftaran-toko', [StoreRegistrationController::class, 'index'])
+            ->name('registrations.index');
 
-    // Pendaftaran Toko
-    Route::get('/pendaftaran-toko', [StoreRegistrationController::class, 'index'])
-        ->name('registrations.index');
+        Route::get('/pendaftaran-toko/{id}', [StoreRegistrationController::class, 'show'])
+            ->name('registrations.show');
 
-    // Detail Pendaftaran Toko
-    Route::get('/pendaftaran-toko/{id}', [StoreRegistrationController::class, 'show'])
-        ->name('registrations.show');
+        Route::post('/pendaftaran-toko/{id}/setujui', [StoreRegistrationController::class, 'approve'])
+            ->name('registrations.approve');
 
-        // Menyetujui Pendaftaran Toko
-Route::post('/pendaftaran-toko/{id}/setujui', [StoreRegistrationController::class, 'approve'])
-    ->name('registrations.approve');
+        Route::post('/pendaftaran-toko/{id}/tolak', [StoreRegistrationController::class, 'reject'])
+            ->name('registrations.reject');
 
-// Menolak Pendaftaran Toko
-Route::post('/pendaftaran-toko/{id}/tolak', [StoreRegistrationController::class, 'reject'])
-    ->name('registrations.reject');
+        // Akun Pemilik Toko
+        Route::get('/akun-pemilik-toko', [OwnerAccountController::class, 'index'])
+            ->name('owners.index');
 
-    // Kelola Akun Pemilik Toko
-Route::get('/akun-pemilik-toko', [OwnerAccountController::class, 'index'])
-    ->name('owners.index');
+        Route::get('/akun-pemilik-toko/{id}', [OwnerAccountController::class, 'show'])
+            ->name('owners.show');
 
-// Detail Akun Pemilik Toko
-Route::get('/akun-pemilik-toko/{id}', [OwnerAccountController::class, 'show'])
-    ->name('owners.show');
+        Route::post('/akun-pemilik-toko/{id}/status', [OwnerAccountController::class, 'toggleStatus'])
+            ->name('owners.toggleStatus');
 
-// Aktifkan atau Nonaktifkan Akun
-Route::post('/akun-pemilik-toko/{id}/status', [OwnerAccountController::class, 'toggleStatus'])
-    ->name('owners.toggleStatus');
+        // Kelola Data Toko
+        Route::get('/data-toko', [StoreController::class, 'index'])
+            ->name('stores.index');
 
-    // Kelola Data Toko
-Route::get('/data-toko', [StoreController::class, 'index'])
-    ->name('stores.index');
+        // Daftar Toko yang Diarsipkan
+        // Harus diletakkan sebelum route /data-toko/{id}
+        Route::get('/data-toko/arsip', [StoreController::class, 'archived'])
+            ->name('stores.archived');
 
-Route::get('/data-toko/{id}', [StoreController::class, 'show'])
-    ->name('stores.show');
+        // Pulihkan Toko
+        Route::post('/data-toko/{id}/pulihkan', [StoreController::class, 'restore'])
+            ->name('stores.restore');
 
-Route::put('/data-toko/{id}', [StoreController::class, 'update'])
-    ->name('stores.update');
+        // Detail Toko
+        Route::get('/data-toko/{id}', [StoreController::class, 'show'])
+            ->name('stores.show');
 
-Route::delete('/data-toko/{id}', [StoreController::class, 'destroy'])
-    ->name('stores.destroy');
-    
-Route::get('/profil', [ProfileController::class, 'index'])
-    ->name('profile.index');
+        // Edit Toko
+        Route::put('/data-toko/{id}', [StoreController::class, 'update'])
+            ->name('stores.update');
 
-Route::get('/profil/edit', [ProfileController::class, 'edit'])
-    ->name('profile.edit');
+        // Arsipkan Toko
+        Route::delete('/data-toko/{id}', [StoreController::class, 'destroy'])
+            ->name('stores.destroy');
 
-Route::put('/profil', [ProfileController::class, 'update'])
-    ->name('profile.update');
+        // Profil Admin
+        Route::get('/profil', [ProfileController::class, 'index'])
+            ->name('profile.index');
 
-});
+        Route::get('/profil/edit', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
 
+        Route::put('/profil', [ProfileController::class, 'update'])
+            ->name('profile.update');
+
+    });

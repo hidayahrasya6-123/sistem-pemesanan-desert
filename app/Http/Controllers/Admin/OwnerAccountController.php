@@ -11,13 +11,10 @@ class OwnerAccountController extends Controller
     // Menampilkan daftar akun pemilik toko dan fitur pencarian
     public function index(Request $request)
     {
-        // Ambil kata kunci pencarian dan hilangkan spasi di awal/akhir
         $search = trim($request->input('search', ''));
 
-        // Ambil hanya akun dengan role pemilik toko
         $query = User::where('role', 'pemilik_toko');
 
-        // Jika kolom pencarian tidak kosong
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $keyword = '%' . mb_strtolower($search) . '%';
@@ -27,7 +24,6 @@ class OwnerAccountController extends Controller
             });
         }
 
-        // Urutkan data terbaru dan tampilkan 10 data per halaman
         $owners = $query->latest()
             ->paginate(10)
             ->withQueryString();
@@ -35,10 +31,11 @@ class OwnerAccountController extends Controller
         return view('admin.owners.index', compact('owners', 'search'));
     }
 
-    // Menampilkan detail akun pemilik toko
+    // Menampilkan detail akun pemilik toko beserta toko yang dimiliki
     public function show($id)
     {
-        $owner = User::where('role', 'pemilik_toko')
+        $owner = User::with('stores')
+            ->where('role', 'pemilik_toko')
             ->findOrFail($id);
 
         return view('admin.owners.show', compact('owner'));
