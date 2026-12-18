@@ -45,6 +45,7 @@ class StoreController extends Controller
             'phone' => 'required|string|max:20',
             'address' => 'required|string',
             'description' => 'nullable|string',
+            'shipping_fee' => 'required|numeric|min:0|max:9999999999.99',
             'logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'banner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
@@ -74,6 +75,6 @@ class StoreController extends Controller
 
         return redirect()
             ->route('pemilik.toko.index')
-            ->with('success', 'Informasi toko berhasil diperbarui!');
+            ->with('success', 'Informasi toko dan biaya pengiriman berhasil diperbarui!');
     }
 }

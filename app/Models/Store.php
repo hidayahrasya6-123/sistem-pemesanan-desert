@@ -17,6 +17,7 @@ class Store extends Model
         'owner_name',
         'phone',
         'address',
+        'shipping_fee',
         'logo',
         'banner',
         'status',

@@ -117,6 +117,7 @@
             margin-top: 8px;
             font-size: 10px;
             color: #ad8995;
+            line-height: 1.7;
         }
 
         .image-preview {
@@ -175,6 +176,40 @@
             height: 1px;
             background: #f7e7ed;
             margin: 27px 0;
+        }
+
+        .shipping-box {
+            padding: 22px;
+            background: linear-gradient(135deg, #fff0f5, #fff9fb);
+            border: 1px solid #f7dce7;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .shipping-box .shipping-description {
+            font-size: 11px;
+            color: #987783;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .shipping-input-wrapper {
+            position: relative;
+        }
+
+        .shipping-input-wrapper span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: 700;
+            color: #ec407a;
+        }
+
+        .shipping-input-wrapper input {
+            padding-left: 48px;
+            font-weight: 600;
         }
 
         .form-actions {
@@ -339,6 +374,44 @@
 
                 <div class="section-divider"></div>
 
+                {{-- PENGATURAN BIAYA PENGIRIMAN --}}
+                <h3 class="form-section-title">🚚 Pengaturan Biaya Pengiriman</h3>
+
+                <div class="shipping-box">
+                    <p class="shipping-description">
+                        Atur biaya pengiriman untuk pesanan pelanggan di toko kamu.
+                        Biaya ini akan digunakan sebagai biaya pengiriman pada
+                        formulir pemesanan pelanggan.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="shipping_fee">Biaya Pengiriman</label>
+
+                        <div class="shipping-input-wrapper">
+                            <span>Rp</span>
+                            <input
+                                type="number"
+                                id="shipping_fee"
+                                name="shipping_fee"
+                                value="{{ old('shipping_fee', $store->shipping_fee ?? 0) }}"
+                                placeholder="Contoh: 10000"
+                                min="0"
+                                max="9999999999.99"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <span class="form-hint">
+                            Masukkan nominal dalam Rupiah tanpa titik atau koma.
+                            Contoh: 10000 untuk Rp10.000. Isi 0 jika tidak ada
+                            biaya pengiriman.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
                 {{-- LOGO TOKO --}}
                 <h3 class="form-section-title">🍰 Logo Toko</h3>
 
@@ -366,6 +439,7 @@
                         name="logo"
                         accept="image/jpeg,image/png,image/webp"
                     >
+
                     <span class="form-hint">
                         Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
                         Kosongkan jika tidak ingin mengganti logo.
@@ -401,6 +475,7 @@
                         name="banner"
                         accept="image/jpeg,image/png,image/webp"
                     >
+
                     <span class="form-hint">
                         Format JPG, JPEG, PNG, atau WEBP. Maksimal 4 MB.
                         Kosongkan jika tidak ingin mengganti banner.
