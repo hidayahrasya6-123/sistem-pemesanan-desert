@@ -22,9 +22,12 @@ class StoreRegistration extends Model
         'reviewed_at',
     ];
 
-    protected $casts = [
-        'reviewed_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'reviewed_at' => 'datetime',
+        ];
+    }
 
     // Relasi ke User (Pemilik Toko)
     public function user(): BelongsTo
