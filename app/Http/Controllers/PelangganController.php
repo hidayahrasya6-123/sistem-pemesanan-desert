@@ -21,7 +21,7 @@ class PelangganController extends Controller
     public function daftarToko()
     {
         $stores = DB::table('stores')
-            ->join('users', 'users.id', '=', 'stores.user_id')
+            ->join('users as u', 'u.id', '=', 'stores.user_id')
             ->select(
                 'stores.id',
                 'stores.store_name as name',
@@ -36,7 +36,7 @@ class PelangganController extends Controller
             ) as products_count')
             ->where('stores.status', 'approved')
             ->whereNull('stores.deleted_at')
-            ->where('users.is_active', 1)
+            ->where('u.is_active', 1)
             ->orderByDesc('stores.id')
             ->get();
 
@@ -47,7 +47,7 @@ class PelangganController extends Controller
     public function detailToko($store)
     {
         $store = DB::table('stores')
-            ->join('users', 'users.id', '=', 'stores.user_id')
+            ->join('users as u', 'u.id', '=', 'stores.user_id')
             ->select(
                 'stores.id',
                 'stores.store_name as name',
@@ -59,7 +59,7 @@ class PelangganController extends Controller
             ->where('stores.id', $store)
             ->where('stores.status', 'approved')
             ->whereNull('stores.deleted_at')
-            ->where('users.is_active', 1)
+            ->where('u.is_active', 1)
             ->first();
 
         abort_if(
@@ -93,7 +93,7 @@ class PelangganController extends Controller
         }
 
         $store = DB::table('stores')
-            ->join('users', 'users.id', '=', 'stores.user_id')
+            ->join('users as u', 'u.id', '=', 'stores.user_id')
             ->select(
                 'stores.id',
                 'stores.store_name as name',
@@ -105,7 +105,7 @@ class PelangganController extends Controller
             ->where('stores.id', $store)
             ->where('stores.status', 'approved')
             ->whereNull('stores.deleted_at')
-            ->where('users.is_active', 1)
+            ->where('u.is_active', 1)
             ->first();
 
         abort_if(
@@ -203,7 +203,7 @@ class PelangganController extends Controller
             'Stok produk sedang habis.'
         );
 
-        // Ongkir mengikuti tarif toko pemilik produk
+        // Biaya pengiriman mengikuti pengaturan masing-masing toko.
         $shippingFee = (float) ($product->shipping_fee ?? 0);
 
         return view(
