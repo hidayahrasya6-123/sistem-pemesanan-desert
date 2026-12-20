@@ -1,10 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Akun Pemilik Toko - DessertBloom</title>
+    <meta name="theme-color" content="#faf7f8">
+
+    <title>Kelola Akun Pemilik Toko | DessertBloom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
@@ -12,328 +18,731 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
-            background: #fff5f8;
-            color: #593b45;
+            font-family: 'Poppins', sans-serif;
+            background: #faf7f8;
+            color: #49323b;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
-            width: 250px;
-            height: 100vh;
             position: fixed;
-            left: 0;
             top: 0;
-            background: white;
-            padding: 30px 20px;
-            box-shadow: 4px 0 20px rgba(180,90,120,.08);
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #f0e3e8;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
         }
 
-        .logo {
-            color: #ec407a;
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 40px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #df6793, #bd416f);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 700;
+            color: #bd416f;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #9c8790;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #a18b94;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 14px 15px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
 
         .menu a {
             display: flex;
             align-items: center;
             gap: 14px;
-            text-decoration: none;
-            color: #765b64;
             padding: 14px 16px;
-            margin-bottom: 9px;
             border-radius: 12px;
-            transition: 0.3s;
+            text-decoration: none;
+            color: #69545d;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
+            transition: 0.2s;
         }
 
         .menu a i {
             width: 20px;
             text-align: center;
             font-size: 17px;
-            color: #d889a6;
+            color: #a88c98;
         }
 
         .menu a:hover,
         .menu a.active {
-            background: #fce0eb;
-            color: #d63370;
+            background: #fce6ee;
+            color: #bd416f;
         }
 
-        .menu a:hover i,
+        .menu a.active {
+            font-weight: 600;
+        }
+
         .menu a.active i {
-            color: #ec407a;
+            color: #bd416f;
         }
 
-        .main {
-            margin-left: 250px;
-            padding: 35px;
+        .logout-form {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #f0e3e8;
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            gap: 15px;
-        }
-
-        .header p {
-            color: #a17c89;
-            margin-top: 8px;
-        }
-
-        .admin-badge {
-            background: white;
-            padding: 12px 20px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
-            font-weight: bold;
-            color: #593b45;
-        }
-
-        .content {
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(180,90,120,.07);
-        }
-
-        .top-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        .search-form {
-            display: flex;
-            gap: 10px;
-        }
-
-        .search-form input {
-            width: 260px;
-            padding: 11px 15px;
-            border: 1px solid #f0cbd9;
-            border-radius: 10px;
-            outline: none;
-        }
-
-        .search-form input:focus {
-            border-color: #ec407a;
-            box-shadow: 0 0 0 3px rgba(236,64,122,.10);
-        }
-
-        .btn {
-            display: inline-block;
+        .logout-button {
+            width: 100%;
             border: none;
-            padding: 11px 17px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
+            background: #fff0f5;
+            color: #bd416f;
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.2s;
         }
 
-        .btn-search {
-            background: #ec407a;
+        .logout-button i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .logout-button:hover {
+            background: #bd416f;
             color: white;
         }
 
-        .btn-search:hover {
-            background: #d63370;
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            padding: 35px 40px;
+            min-height: 100vh;
         }
 
-        .btn-reset {
-            background: #fff0f5;
-            color: #d63370;
+        /* HEADER */
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 27px;
         }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #49323b;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #927b85;
+            margin-top: 6px;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            border: 1px solid #f0e3e8;
+            padding: 8px 14px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fce6ee;
+            color: #bd416f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .admin-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #49323b;
+        }
+
+        .admin-role {
+            font-size: 10px;
+            color: #927b85;
+            margin-top: 2px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #df6793, #bd416f);
+            color: white;
+            padding: 25px 29px;
+            border-radius: 15px;
+            margin-bottom: 23px;
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.09);
+            right: -35px;
+            top: -75px;
+        }
+
+        .welcome h2 {
+            position: relative;
+            z-index: 1;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .welcome p {
+            position: relative;
+            z-index: 1;
+            font-size: 11px;
+            line-height: 1.8;
+            color: #fff5f8;
+            max-width: 650px;
+        }
+
+        /* ALERT */
+
+        .alert {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 17px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .alert-success {
+            background: #eaf7ee;
+            color: #26834a;
+            border: 1px solid #c8e8d1;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            color: #c43b3b;
+            border: 1px solid #f3cccc;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #f0e3e8;
+            border-radius: 13px;
+            padding: 19px 21px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #e8bfd0;
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.active {
+            background: #eaf7ee;
+            color: #26834a;
+        }
+
+        .stat-icon.inactive {
+            background: #fff0f0;
+            color: #c43b3b;
+        }
+
+        .stat-info p {
+            font-size: 11px;
+            color: #927b85;
+            margin-bottom: 3px;
+        }
+
+        .stat-info h3 {
+            font-size: 23px;
+            font-weight: 700;
+            color: #49323b;
+        }
+
+        /* MAIN DATA PANEL */
+
+        .data-panel {
+            background: white;
+            border: 1px solid #f0e3e8;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 23px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f3e9ed;
+        }
+
+        .panel-title h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #49323b;
+            margin-bottom: 5px;
+        }
+
+        .panel-title p {
+            font-size: 11px;
+            color: #927b85;
+        }
+
+        /* SEARCH */
+
+        .search-form {
+            width: 310px;
+            max-width: 100%;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box > i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bd416f;
+            font-size: 13px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 39px;
+            border: 1px solid #eadde2;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 11px;
+            color: #49323b;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #df6793;
+            box-shadow: 0 0 0 3px rgba(223,103,147,.10);
+        }
+
+        .search-box input::placeholder {
+            color: #ad9ba2;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #a88c98;
+            cursor: pointer;
+            display: none;
+            font-size: 13px;
+            padding: 5px;
+        }
+
+        .clear-search:hover {
+            color: #bd416f;
+        }
+
+        /* TABLE SECTION */
+
+        .table-section {
+            padding: 23px 25px 25px;
+        }
+
+        .table-section + .table-section {
+            border-top: 1px solid #f0e3e8;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #49323b;
+        }
+
+        .section-heading p {
+            font-size: 10px;
+            color: #927b85;
+            margin-top: 3px;
+        }
+
+        .section-symbol {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .section-symbol.active {
+            background: #eaf7ee;
+            color: #26834a;
+        }
+
+        .section-symbol.inactive {
+            background: #fff0f0;
+            color: #c43b3b;
+        }
+
+        .total-info {
+            font-size: 11px;
+            color: #927b85;
+        }
+
+        .total-info strong {
+            color: #bd416f;
+            font-weight: 600;
+        }
+
+        /* TABLE */
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px;
+            min-width: 720px;
         }
 
         th {
-            background: #fff0f5;
-            color: #d63370;
-            padding: 15px;
+            background: #fff7f9;
+            color: #98717f;
             text-align: left;
-            font-size: 13px;
+            padding: 13px 14px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            border-top: 1px solid #f5e9ee;
+            border-bottom: 1px solid #f0e3e8;
         }
 
         td {
-            padding: 15px;
-            border-bottom: 1px solid #f8e5ec;
-            font-size: 13px;
+            padding: 15px 14px;
+            border-bottom: 1px solid #f4edf0;
+            font-size: 11px;
+            color: #69545d;
+            vertical-align: middle;
         }
 
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background: #fffafb;
+        }
+
+        .number-cell {
+            color: #a18b94;
+            width: 45px;
+        }
+
+        .owner-name {
+            font-weight: 600;
+            color: #49323b;
+        }
+
+        .email-cell {
+            color: #806d75;
+        }
+
+        /* STATUS */
+
         .status {
-            display: inline-block;
-            padding: 7px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
             border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .active-status {
-            background: #e1f5e8;
+            background: #eaf7ee;
             color: #26834a;
         }
 
         .inactive-status {
-            background: #ffe3e3;
+            background: #fff0f0;
             color: #c43b3b;
         }
 
+        /* DETAIL BUTTON */
+
         .btn-detail {
-            background: #fce0eb;
-            color: #d63370;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border: 1px solid #f1d5e0;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #bd416f;
+            background: #fff7f9;
+            font-size: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+            white-space: nowrap;
         }
 
         .btn-detail:hover {
-            background: #f8c9dc;
+            background: #bd416f;
+            border-color: #bd416f;
+            color: white;
         }
+
+        /* EMPTY */
 
         .empty {
             text-align: center;
-            padding: 35px;
-            color: #a17c89;
+            padding: 32px 15px;
+            color: #927b85;
         }
 
-        /* Tampilan data tidak ditemukan */
-        .no-results {
-            padding: 55px 20px;
-            text-align: center;
-            background: #fff9fb;
-            border: 1px dashed #f0bfd1;
-            border-radius: 16px;
-            margin-top: 10px;
-        }
-
-        .no-results-icon {
-            width: 75px;
-            height: 75px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            background: #fce0eb;
-            color: #ec407a;
-            border-radius: 50%;
-            font-size: 30px;
-        }
-
-        .no-results h3 {
-            color: #593b45;
-            font-size: 20px;
+        .empty i {
+            display: block;
+            font-size: 25px;
+            color: #d889a6;
             margin-bottom: 10px;
         }
 
-        .no-results p {
-            color: #a17c89;
-            font-size: 14px;
-            line-height: 1.7;
-            max-width: 420px;
-            margin: 0 auto 20px;
-        }
-
-        .no-results strong {
-            color: #d63370;
-        }
-
-        .btn-reset-empty {
-            display: inline-block;
-            background: #ec407a;
-            color: white;
-            padding: 11px 20px;
-            border-radius: 10px;
-            text-decoration: none;
+        .empty h4 {
             font-size: 13px;
-            font-weight: bold;
+            color: #49323b;
+            margin-bottom: 5px;
         }
 
-        .btn-reset-empty:hover {
-            background: #d63370;
+        .empty p {
+            font-size: 10px;
+            line-height: 1.7;
         }
+
+        /* PAGINATION */
 
         .pagination {
-            margin-top: 20px;
+            margin-top: 17px;
         }
 
-        .alert {
-            padding: 15px 20px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-size: 14px;
+        .pagination nav {
+            display: flex;
+            justify-content: center;
         }
 
-        .alert-success {
-            background: #e1f5e8;
-            color: #26834a;
+        .pagination nav div:first-child {
+            display: none;
         }
 
-        .logout-form {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #f3dce5;
+        .pagination nav span,
+        .pagination nav a {
+            font-size: 11px;
         }
 
-        .logout-button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: #fff0f5;
-            color: #d63370;
-            font-size: 15px;
-            font-weight: bold;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+        /* RESPONSIVE */
 
-        .logout-button:hover {
-            background: #ec407a;
-            color: white;
-        }
-
-        @media(max-width: 700px) {
+        @media (max-width: 1000px) {
             .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: relative;
                 width: 100%;
                 height: auto;
-                position: relative;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 22px;
             }
 
             .main {
                 margin-left: 0;
-                padding: 20px;
+                padding: 22px 17px;
+            }
+
+            .logout-form {
+                margin-top: 20px;
             }
 
             .header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 15px;
+            }
+
+            .admin-badge {
+                width: 100%;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+
+            .stats-grid {
+                gap: 12px;
+            }
+
+            .panel-header {
+                padding: 19px;
+            }
+
+            .table-section {
+                padding: 20px 18px;
             }
 
             .search-form {
                 width: 100%;
-                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header h1 {
+                font-size: 21px;
             }
 
-            .search-form input {
-                width: 100%;
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h2 {
+                font-size: 17px;
+            }
+
+            .welcome p {
+                font-size: 10px;
+            }
+
+            .section-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .panel-title h2 {
+                font-size: 15px;
             }
         }
     </style>
@@ -341,194 +750,448 @@
 
 <body>
 
-<aside class="sidebar">
-    <div class="logo">🍰 DessertBloom</div>
+    {{-- SIDEBAR ADMIN --}}
 
-    <nav class="menu">
-        <a href="{{ route('admin.dashboard') }}">
-            <i class="fa-solid fa-house"></i>
-            <span>Dashboard</span>
-        </a>
+    <aside class="sidebar">
 
-        <a href="{{ route('admin.registrations.index') }}">
-            <i class="fa-solid fa-file-circle-check"></i>
-            <span>Pendaftaran Toko</span>
-        </a>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
 
-        <a href="{{ route('admin.owners.index') }}" class="active">
-            <i class="fa-solid fa-users"></i>
-            <span>Akun Pemilik Toko</span>
-        </a>
-
-        <a href="{{ route('admin.stores.index') }}">
-            <i class="fa-solid fa-store"></i>
-            <span>Data Toko</span>
-        </a>
-
-        <a href="{{ route('admin.profile.index') }}">
-            <i class="fa-solid fa-user-circle"></i>
-            <span>Profil Admin</span>
-        </a>
-    </nav>
-
-    <form action="{{ route('logout') }}" method="POST" class="logout-form">
-        @csrf
-        <button type="submit" class="logout-button">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Logout
-        </button>
-    </form>
-</aside>
-
-<main class="main">
-
-    <header class="header">
-        <div>
-            <h1>Kelola Akun Pemilik Toko</h1>
-            <p>Kelola seluruh akun pemilik toko yang terdaftar di DessertBloom.</p>
-        </div>
-
-        <div class="admin-badge">
-            <i class="fa-solid fa-user"></i>
-            {{ auth()->user()->name }}
-        </div>
-    </header>
-
-    @if (session('success'))
-        <div class="alert alert-success">
-            <i class="fa-solid fa-circle-check"></i>
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <section class="content">
-
-        <div class="top-content">
             <div>
-                <h3>Daftar Akun Pemilik Toko</h3>
-                <p style="color:#a17c89; margin-top:7px;">
-                    Total akun: {{ $owners->total() }}
-                </p>
+                <div class="brand-name">DessertBloom</div>
+                <div class="brand-subtitle">Admin Panel</div>
             </div>
-
-            <form action="{{ route('admin.owners.index') }}"
-                  method="GET"
-                  class="search-form">
-
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Cari nama atau email..."
-                    value="{{ $search ?? request('search') }}"
-                >
-
-                <button type="submit" class="btn btn-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    Cari
-                </button>
-
-                @if(!empty($search))
-                    <a href="{{ route('admin.owners.index') }}" class="btn btn-reset">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        Reset
-                    </a>
-                @endif
-            </form>
         </div>
 
-        @if($owners->count() > 0)
+        <div class="menu-label">Menu Utama</div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Pemilik</th>
-                            <th>Email</th>
-                            <th>Status Akun</th>
-                            <th>Tanggal Bergabung</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+        <nav class="menu">
 
-                    <tbody>
-                        @foreach ($owners as $owner)
-                            <tr>
-                                <td>{{ $owners->firstItem() + $loop->index }}</td>
-                                <td>{{ $owner->name }}</td>
-                                <td>{{ $owner->email }}</td>
+            <a href="{{ route('admin.dashboard') }}">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
 
-                                <td>
-                                    @if ($owner->is_active)
-                                        <span class="status active-status">
-                                            Aktif
-                                        </span>
-                                    @else
-                                        <span class="status inactive-status">
-                                            Nonaktif
-                                        </span>
-                                    @endif
-                                </td>
+            <a href="{{ route('admin.registrations.index') }}">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Pendaftaran Toko</span>
+            </a>
 
-                                <td>{{ $owner->created_at->format('d-m-Y') }}</td>
+            <a href="{{ route('admin.owners.index') }}" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>Akun Pemilik Toko</span>
+            </a>
 
-                                <td>
-                                    <a href="{{ route('admin.owners.show', $owner->id) }}"
-                                       class="btn btn-detail">
-                                        <i class="fa-solid fa-eye"></i>
-                                        Detail
-                                    </a>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <a href="{{ route('admin.stores.index') }}">
+                <i class="fa-solid fa-store"></i>
+                <span>Data Toko</span>
+            </a>
+
+            <a href="{{ route('admin.profile.index') }}">
+                <i class="fa-solid fa-user-circle"></i>
+                <span>Profil Admin</span>
+            </a>
+
+        </nav>
+
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
+            @csrf
+
+            <button type="submit" class="logout-button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+
+    </aside>
+
+    {{-- MAIN CONTENT --}}
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <h1>Kelola Akun Pemilik Toko</h1>
+                <p>Kelola dan pantau akun pemilik toko yang terdaftar di DessertBloom.</p>
             </div>
 
-            <div class="pagination">
-                {{ $owners->links() }}
+            <div class="admin-badge">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <div class="admin-name">{{ auth()->user()->name }}</div>
+                    <div class="admin-role">Administrator</div>
+                </div>
+
             </div>
 
-        @else
+        </header>
 
-            @if(!empty($search))
-                <div class="no-results">
-                    <div class="no-results-icon">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
+        {{-- NOTIFIKASI --}}
 
-                    <h3>Data Tidak Ditemukan</h3>
-
-                    <p>
-                        Maaf, akun pemilik toko dengan kata kunci
-                        <strong>"{{ $search }}"</strong>
-                        tidak ditemukan. Silakan periksa kembali nama atau email yang kamu masukkan.
-                    </p>
-
-                    <a href="{{ route('admin.owners.index') }}" class="btn-reset-empty">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        Tampilkan Semua Akun
-                    </a>
-                </div>
-            @else
-                <div class="no-results">
-                    <div class="no-results-icon">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-
-                    <h3>Belum Ada Akun Pemilik Toko</h3>
-
-                    <p>
-                        Saat ini belum ada akun pemilik toko yang terdaftar di DessertBloom.
-                    </p>
-                </div>
-            @endif
-
+        @if(session('success'))
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ session('success') }}
+            </div>
         @endif
 
-    </section>
+        @if(session('error'))
+            <div class="alert alert-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ session('error') }}
+            </div>
+        @endif
 
-</main>
+        {{-- WELCOME --}}
+
+        <section class="welcome">
+            <h2>Manajemen Akun Pemilik Toko</h2>
+            <p>
+                Pantau akun pemilik toko aktif dan nonaktif melalui satu halaman.
+                Informasi disusun terpisah agar pengelolaan akun lebih mudah dan teratur.
+            </p>
+        </section>
+
+        {{-- STATISTIK --}}
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon active">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div class="stat-info">
+                    <p>Total Akun Aktif</p>
+                    <h3>{{ $totalActive }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon inactive">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+
+                <div class="stat-info">
+                    <p>Total Akun Nonaktif</p>
+                    <h3>{{ $totalInactive }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+        {{-- PANEL DATA PEMILIK --}}
+
+        <section class="data-panel">
+
+            <div class="panel-header">
+
+                <div class="panel-title">
+                    <h2>Daftar Akun Pemilik Toko</h2>
+                    <p>Cari akun berdasarkan nama pemilik atau alamat email.</p>
+                </div>
+
+                <form action="{{ route('admin.owners.index') }}"
+                      method="GET"
+                      class="search-form"
+                      id="searchForm">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="searchInput"
+                            placeholder="Cari nama pemilik atau email..."
+                            value="{{ $search }}"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="clear-search"
+                            id="clearSearch"
+                            title="Hapus pencarian"
+                            style="{{ $search !== '' ? 'display:block;' : '' }}"
+                        >
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            {{-- TABEL AKUN AKTIF --}}
+
+            <div class="table-section">
+
+                <div class="section-top">
+
+                    <div class="section-heading">
+
+                        <div class="section-symbol active">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Akun Pemilik Toko Aktif</h3>
+                            <p>Akun yang masih aktif dan dapat login ke sistem.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="total-info">
+                        Total akun: <strong>{{ $totalActive }}</strong>
+                    </div>
+
+                </div>
+
+                @if($activeOwners->count() > 0)
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Pemilik</th>
+                                    <th>Email</th>
+                                    <th>Status Akun</th>
+                                    <th>Tanggal Bergabung</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach($activeOwners as $owner)
+
+                                    <tr>
+
+                                        <td class="number-cell">
+                                            {{ $activeOwners->firstItem() + $loop->index }}
+                                        </td>
+
+                                        <td class="owner-name">
+                                            {{ $owner->name }}
+                                        </td>
+
+                                        <td class="email-cell">
+                                            {{ $owner->email }}
+                                        </td>
+
+                                        <td>
+                                            <span class="status active-status">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                Aktif
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            {{ $owner->created_at ? $owner->created_at->format('d-m-Y') : '-' }}
+                                        </td>
+
+                                        <td>
+                                            <a href="{{ route('admin.owners.show', $owner->id) }}"
+                                               class="btn-detail">
+                                                <i class="fa-solid fa-eye"></i>
+                                                Detail
+                                            </a>
+                                        </td>
+
+                                    </tr>
+
+                                @endforeach
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="pagination">
+                        {{ $activeOwners->links() }}
+                    </div>
+
+                @else
+
+                    <div class="empty">
+                        <i class="fa-solid fa-user-check"></i>
+                        <h4>Tidak Ada Akun Aktif</h4>
+                        <p>
+                            @if($search !== '')
+                                Tidak ditemukan akun aktif dengan kata kunci tersebut.
+                            @else
+                                Saat ini belum ada akun pemilik toko yang aktif.
+                            @endif
+                        </p>
+                    </div>
+
+                @endif
+
+            </div>
+
+            {{-- TABEL AKUN NONAKTIF --}}
+
+            <div class="table-section">
+
+                <div class="section-top">
+
+                    <div class="section-heading">
+
+                        <div class="section-symbol inactive">
+                            <i class="fa-solid fa-user-slash"></i>
+                        </div>
+
+                        <div>
+                            <h3>Akun Pemilik Toko Nonaktif</h3>
+                            <p>Akun yang dinonaktifkan atau tokonya diarsipkan.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="total-info">
+                        Total akun: <strong>{{ $totalInactive }}</strong>
+                    </div>
+
+                </div>
+
+                @if($inactiveOwners->count() > 0)
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Pemilik</th>
+                                    <th>Email</th>
+                                    <th>Status Akun</th>
+                                    <th>Tanggal Bergabung</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach($inactiveOwners as $owner)
+
+                                    <tr>
+
+                                        <td class="number-cell">
+                                            {{ $inactiveOwners->firstItem() + $loop->index }}
+                                        </td>
+
+                                        <td class="owner-name">
+                                            {{ $owner->name }}
+                                        </td>
+
+                                        <td class="email-cell">
+                                            {{ $owner->email }}
+                                        </td>
+
+                                        <td>
+                                            <span class="status inactive-status">
+                                                <i class="fa-solid fa-circle-xmark"></i>
+                                                Nonaktif
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            {{ $owner->created_at ? $owner->created_at->format('d-m-Y') : '-' }}
+                                        </td>
+
+                                        <td>
+                                            <a href="{{ route('admin.owners.show', $owner->id) }}"
+                                               class="btn-detail">
+                                                <i class="fa-solid fa-eye"></i>
+                                                Detail
+                                            </a>
+                                        </td>
+
+                                    </tr>
+
+                                @endforeach
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="pagination">
+                        {{ $inactiveOwners->links() }}
+                    </div>
+
+                @else
+
+                    <div class="empty">
+                        <i class="fa-solid fa-user-slash"></i>
+                        <h4>Tidak Ada Akun Nonaktif</h4>
+                        <p>
+                            @if($search !== '')
+                                Tidak ditemukan akun nonaktif dengan kata kunci tersebut.
+                            @else
+                                Saat ini belum ada akun pemilik toko yang dinonaktifkan.
+                            @endif
+                        </p>
+                    </div>
+
+                @endif
+
+            </div>
+
+        </section>
+
+    </main>
+
+    {{-- JAVASCRIPT PENCARIAN OTOMATIS --}}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const searchInput = document.getElementById('searchInput');
+            const searchForm = document.getElementById('searchForm');
+            const clearSearch = document.getElementById('clearSearch');
+
+            let searchTimer;
+
+            searchInput.addEventListener('input', function () {
+
+                clearTimeout(searchTimer);
+
+                clearSearch.style.display =
+                    this.value.trim() !== '' ? 'block' : 'none';
+
+                searchTimer = setTimeout(function () {
+                    searchForm.submit();
+                }, 500);
+
+            });
+
+            clearSearch.addEventListener('click', function () {
+
+                clearTimeout(searchTimer);
+                searchInput.value = '';
+                searchForm.submit();
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

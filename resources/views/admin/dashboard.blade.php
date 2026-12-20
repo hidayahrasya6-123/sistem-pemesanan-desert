@@ -3,294 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - DessertBloom</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Dashboard Admin | DessertBloom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
-            background: #fff5f8;
-            color: #593b45;
+            font-family: 'Poppins', sans-serif;
+            background: #faf7f8;
+            color: #49323b;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
-            width: 250px;
-            height: 100vh;
-            background: #fff;
             position: fixed;
-            left: 0;
             top: 0;
-            padding: 30px 20px;
-            box-shadow: 4px 0 20px rgba(180, 90, 120, 0.08);
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #f0e3e8;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
         }
 
-        .logo {
-            color: #ec407a;
-            font-size: 23px;
-            font-weight: bold;
-            margin-bottom: 40px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #df6793, #bd416f);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 700;
+            color: #bd416f;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #9c8790;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #a18b94;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 14px 15px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
 
         .menu a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    color: #765b64;
-    padding: 14px 16px;
-    margin-bottom: 9px;
-    border-radius: 12px;
-    transition: 0.3s;
-    font-size: 14px;
-    font-weight: 600;
-}
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #69545d;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
 
-.menu a i {
-    width: 20px;
-    text-align: center;
-    font-size: 17px;
-    color: #d889a6;
-}
+        .menu a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+            color: #a88c98;
+        }
 
-.menu a:hover,
-.menu a.active {
-    background: #fce0eb;
-    color: #d63370;
-}
+        .menu a:hover {
+            background: #fff0f5;
+            color: #bd416f;
+        }
 
-.menu a:hover i,
-.menu a.active i {
-    color: #ec407a;
-}
+        .menu a.active {
+            background: #fce6ee;
+            color: #bd416f;
+            font-weight: 600;
+        }
+
+        .menu a.active i {
+            color: #bd416f;
+        }
+
+        .logout-form {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #f0e3e8;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: none;
+            background: #fff0f5;
+            color: #bd416f;
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #bd416f;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
 
         .main {
-            margin-left: 250px;
+            margin-left: 255px;
             padding: 35px;
+            min-height: 100vh;
         }
 
         .header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 20px;
             margin-bottom: 30px;
         }
 
         .header h1 {
             font-size: 28px;
+            font-weight: 700;
+            color: #49323b;
         }
 
         .header p {
-            color: #a17c89;
-            margin-top: 7px;
+            font-size: 14px;
+            color: #927b85;
+            margin-top: 5px;
         }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ADMIN PROFILE */
 
         .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             background: white;
-            padding: 12px 20px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+            border: 1px solid #f0e3e8;
+            padding: 9px 16px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(73, 50, 59, 0.04);
         }
 
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fce6ee;
+            color: #bd416f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
 
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
+        .admin-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-.notification-wrapper {
-    position: relative;
-}
+        .admin-role {
+            font-size: 11px;
+            color: #927b85;
+        }
 
-.notification-button {
-    position: relative;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 14px;
-    background: white;
-    color: #ec407a;
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
-}
+        /* NOTIFICATIONS */
 
-.notification-button:hover {
-    background: #fff0f5;
-}
+        .notification-wrapper {
+            position: relative;
+        }
 
-.notification-count {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    min-width: 21px;
-    height: 21px;
-    padding: 0 5px;
-    border-radius: 20px;
-    background: #ec407a;
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        .notification-button {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border: 1px solid #f0e3e8;
+            border-radius: 14px;
+            background: white;
+            color: #bd416f;
+            font-size: 19px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(73, 50, 59, 0.04);
+        }
 
-.notification-dropdown {
-    display: none;
-    position: absolute;
-    top: 58px;
-    right: 0;
-    width: 340px;
-    max-height: 400px;
-    overflow-y: auto;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(180, 90, 120, 0.15);
-    z-index: 1000;
-}
+        .notification-button:hover {
+            background: #fff0f5;
+        }
 
-.notification-dropdown.show {
-    display: block;
-}
+        .notification-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            border-radius: 20px;
+            background: #bd416f;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.notification-heading {
-    padding: 18px;
-    border-bottom: 1px solid #f3dce5;
-    font-weight: bold;
-    color: #593b45;
-}
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #f0e3e8;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(73, 50, 59, 0.12);
+            z-index: 1000;
+        }
 
-.notification-item {
-    display: block;
-    padding: 15px 18px;
-    text-decoration: none;
-    color: #593b45;
-    border-bottom: 1px solid #fff0f5;
-    transition: 0.2s;
-}
+        .notification-dropdown.show {
+            display: block;
+        }
 
-.notification-item:hover {
-    background: #fff5f8;
-}
+        .notification-heading {
+            padding: 18px;
+            border-bottom: 1px solid #f0e3e8;
+            font-size: 15px;
+            font-weight: 600;
+        }
 
-.notification-item strong {
-    display: block;
-    margin-bottom: 5px;
-}
+        .notification-item {
+            display: block;
+            padding: 15px 18px;
+            text-decoration: none;
+            color: #49323b;
+            border-bottom: 1px solid #f8edf1;
+        }
 
-.notification-item small {
-    color: #a17c89;
-}
+        .notification-item:hover {
+            background: #fff5f8;
+        }
 
-.notification-empty {
-    padding: 25px 18px;
-    text-align: center;
-    color: #a17c89;
-}
+        .notification-item strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .notification-item small {
+            color: #927b85;
+            font-size: 12px;
+        }
+
+        .notification-empty {
+            padding: 25px 18px;
+            text-align: center;
+            color: #927b85;
+            font-size: 13px;
+        }
+
+        /* WELCOME SECTION */
 
         .welcome {
-            background: linear-gradient(120deg, #f48fb1, #ec407a);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #df6793, #bd416f);
             color: white;
-            padding: 30px;
-            border-radius: 20px;
-            margin-bottom: 30px;
+            padding: 35px;
+            border-radius: 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(189, 65, 111, 0.16);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            right: -50px;
+            top: -80px;
         }
 
         .welcome h2 {
-            font-size: 24px;
-            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #fff5f8;
+        }
+
+        /* STATISTIC CARDS */
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
         }
 
         .card {
             background: white;
-            padding: 24px;
+            border: 1px solid #f0e3e8;
+            padding: 25px;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+            box-shadow: 0 5px 20px rgba(73, 50, 59, 0.05);
+            transition: 0.2s;
         }
 
-        .card .icon {
-            font-size: 28px;
-            margin-bottom: 15px;
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(73, 50, 59, 0.09);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background: #fce6ee;
+            color: #bd416f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .card-icon.pending {
+            background: #fff3e4;
+            color: #c98225;
         }
 
         .card h3 {
-            font-size: 14px;
-            color: #a17c89;
-            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #927b85;
+            margin-top: 18px;
         }
 
         .card .number {
-            font-size: 30px;
-            font-weight: bold;
-            color: #ec407a;
+            font-size: 36px;
+            font-weight: 700;
+            color: #bd416f;
+            line-height: 1.3;
+            margin-top: 5px;
         }
 
+        .card-description {
+            font-size: 12px;
+            color: #927b85;
+            margin-top: 8px;
+        }
+
+        /* INFORMATION */
+
         .content-box {
-            margin-top: 30px;
+            margin-top: 28px;
             background: white;
             padding: 25px;
+            border: 1px solid #f0e3e8;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(180, 90, 120, 0.07);
+            box-shadow: 0 5px 20px rgba(73, 50, 59, 0.05);
         }
 
         .content-box h2 {
+            font-size: 19px;
+            font-weight: 600;
             margin-bottom: 12px;
         }
 
         .content-box p {
-            color: #a17c89;
-            line-height: 1.7;
+            color: #806b75;
+            font-size: 14px;
+            line-height: 1.8;
         }
 
-        .logout-form {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #f3dce5;
-        }
-
-        .logout-button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: #fff0f5;
-            color: #d63370;
-            font-size: 15px;
-            font-weight: bold;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .logout-button:hover {
-            background: #ec407a;
-            color: white;
-        }
+        /* RESPONSIVE */
 
         @media (max-width: 1000px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+                padding: 25px;
+            }
+
+            .brand-name {
+                font-size: 18px;
             }
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 750px) {
             .sidebar {
+                position: relative;
                 width: 100%;
                 height: auto;
-                position: relative;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
             }
 
             .main {
@@ -298,14 +488,27 @@
                 padding: 20px;
             }
 
+            .logout-form {
+                margin-top: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
             .cards {
                 grid-template-columns: 1fr;
             }
 
-            .header {
-                align-items: flex-start;
-                gap: 15px;
-                flex-direction: column;
+            .welcome {
+                padding: 25px;
+            }
+
+            .notification-dropdown {
+                right: auto;
+                left: 0;
+                width: 280px;
             }
         }
     </style>
@@ -314,163 +517,258 @@
 <body>
 
     <aside class="sidebar">
-        <div class="logo">🍰 DessertBloom</div>
 
-        
-<nav class="menu">
-    <a href="{{ route('admin.dashboard') }}" class="active">
-        <i class="fa-solid fa-house"></i>
-        <span>Dashboard</span>
-    </a>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
 
-    <a href="{{ route('admin.registrations.index') }}">
-        <i class="fa-solid fa-file-circle-check"></i>
-        <span>Pendaftaran Toko</span>
-    </a>
+            <div>
+                <div class="brand-name">DessertBloom</div>
+                <div class="brand-subtitle">Admin Panel</div>
+            </div>
+        </div>
 
-    <a href="{{ route('admin.owners.index') }}">
-        <i class="fa-solid fa-users"></i>
-        <span>Akun Pemilik Toko</span>
-    </a>
+        <div class="menu-label">Menu Utama</div>
 
-    <a href="{{ route('admin.stores.index') }}">
-        <i class="fa-solid fa-store"></i>
-        <span>Data Toko</span>
-    </a>
+        <nav class="menu">
 
-    <a href="{{ route('admin.profile.index') }}">
-        <i class="fa-solid fa-user-circle"></i>
-        <span>Profil Admin</span>
-    </a>
-</nav>
+            <a href="{{ route('admin.dashboard') }}" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
 
+            <a href="{{ route('admin.registrations.index') }}">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Pendaftaran Toko</span>
+            </a>
 
-        <form action="{{ route('logout') }}" method="POST" class="logout-form">
+            <a href="{{ route('admin.owners.index') }}">
+                <i class="fa-solid fa-users"></i>
+                <span>Akun Pemilik Toko</span>
+            </a>
+
+            <a href="{{ route('admin.stores.index') }}">
+                <i class="fa-solid fa-store"></i>
+                <span>Data Toko</span>
+            </a>
+
+            <a href="{{ route('admin.profile.index') }}">
+                <i class="fa-solid fa-user-circle"></i>
+                <span>Profil Admin</span>
+            </a>
+
+        </nav>
+
+        <form action="{{ route('logout') }}"
+              method="POST"
+              class="logout-form">
+
             @csrf
 
             <button type="submit" class="logout-button">
-    <i class="fa-solid fa-right-from-bracket"></i>
-    Logout
-</button>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
         </form>
+
     </aside>
 
     <main class="main">
 
-        
-<header class="header">
-    <div>
-        <h1>Dashboard Admin</h1>
-        <p>Selamat datang di halaman pengelolaan DessertBloom.</p>
-    </div>
+        <header class="header">
 
-    <div class="header-right">
+            <div>
+                <h1>Dashboard Admin</h1>
+                <p>Ringkasan pengelolaan sistem DessertBloom.</p>
+            </div>
 
-        <div class="notification-wrapper">
-            <button type="button"
-                    class="notification-button"
-                    onclick="toggleNotifications()"
-                    aria-label="Notifikasi pendaftaran toko">
+            <div class="header-right">
 
-                <i class="fa-solid fa-bell"></i>
+                <div class="notification-wrapper">
 
-                @if($pendingRegistrations > 0)
-                    <span class="notification-count">
-                        {{ $pendingRegistrations }}
-                    </span>
-                @endif
-            </button>
+                    <button type="button"
+                            class="notification-button"
+                            onclick="toggleNotifications()"
+                            aria-label="Notifikasi pendaftaran toko"
+                            aria-expanded="false"
+                            id="notificationButton">
 
-            <div class="notification-dropdown" id="notificationDropdown">
+                        <i class="fa-solid fa-bell"></i>
 
-                <div class="notification-heading">
-                    <i class="fa-solid fa-bell"></i>
-                    Notifikasi Pendaftaran
+                        @if($pendingRegistrations > 0)
+                            <span class="notification-count">
+                                {{ $pendingRegistrations }}
+                            </span>
+                        @endif
+
+                    </button>
+
+                    <div class="notification-dropdown"
+                         id="notificationDropdown">
+
+                        <div class="notification-heading">
+                            <i class="fa-solid fa-bell"></i>
+                            Notifikasi Pendaftaran
+                        </div>
+
+                        @forelse($notifications as $notification)
+
+                            <a href="{{ route('admin.registrations.show', $notification->id) }}"
+                               class="notification-item">
+
+                                <strong>
+                                    {{ $notification->store_name }}
+                                </strong>
+
+                                <small>
+                                    Menunggu persetujuan Admin
+                                </small>
+
+                            </a>
+
+                        @empty
+
+                            <div class="notification-empty">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <p>Tidak ada pendaftaran yang menunggu.</p>
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
                 </div>
 
-                @forelse($notifications as $notification)
-                    <a href="{{ route('admin.registrations.show', $notification->id) }}"
-                       class="notification-item">
+                <div class="admin-badge">
 
-                        <strong>
-                            {{ $notification->store_name }}
-                        </strong>
-
-                        <small>
-                            Menunggu persetujuan Admin
-                        </small>
-                    </a>
-                @empty
-                    <div class="notification-empty">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <p>Tidak ada pendaftaran yang menunggu.</p>
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
                     </div>
-                @endforelse
+
+                    <div>
+                        <div class="admin-name">
+                            {{ auth()->user()->name }}
+                        </div>
+
+                        <div class="admin-role">
+                            Administrator
+                        </div>
+                    </div>
+
+                </div>
 
             </div>
-        </div>
 
-        <div class="admin-badge">
-            👤 {{ auth()->user()->name }}
-        </div>
-
-    </div>
-</header>
+        </header>
 
         <section class="welcome">
-            <h2>Halo, Admin! 👋</h2>
-            <p>Kelola seluruh aktivitas toko dessert dengan mudah melalui satu dashboard.</p>
+
+            <h2>Selamat Datang, Admin</h2>
+
+            <p>
+                Kelola pendaftaran toko, akun pemilik toko,
+                dan data toko melalui dashboard DessertBloom.
+            </p>
+
         </section>
+
+        <h2 class="section-title">Statistik Dashboard</h2>
 
         <section class="cards">
 
             <div class="card">
-                <div class="icon">🏪</div>
+
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                </div>
+
                 <h3>Total Toko</h3>
-                <div class="number">{{ $totalStores }}</div>
+
+                <div class="number">
+                    {{ $totalStores }}
+                </div>
+
+                <p class="card-description">
+                    Jumlah toko yang terdaftar dalam sistem.
+                </p>
+
             </div>
 
             <div class="card">
-                <div class="icon">📝</div>
+
+                <div class="card-header">
+                    <div class="card-icon pending">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                </div>
+
                 <h3>Pendaftaran Menunggu</h3>
-                <div class="number">{{ $pendingRegistrations }}</div>
-            </div>
 
-            <div class="card">
-                <div class="icon">👥</div>
-                <h3>Total Pemilik Toko</h3>
-                <div class="number">{{ $totalOwners }}</div>
+                <div class="number">
+                    {{ $pendingRegistrations }}
+                </div>
+
+                <p class="card-description">
+                    Pendaftaran yang membutuhkan persetujuan Admin.
+                </p>
+
             </div>
 
         </section>
 
         <section class="content-box">
+
             <h2>Informasi Dashboard</h2>
+
             <p>
-                Melalui dashboard ini, Admin Utama dapat memantau pendaftaran
-                toko dessert, mengelola akun pemilik toko, serta mengelola
-                data toko yang terdaftar di platform DessertBloom.
+                Melalui dashboard ini, Admin dapat memantau
+                pendaftaran toko dessert, mengelola akun pemilik
+                toko, serta mengelola data toko yang terdaftar
+                pada platform DessertBloom.
             </p>
+
         </section>
 
     </main>
 
-<script>
-    function toggleNotifications() {
-        const dropdown = document.getElementById('notificationDropdown');
+    <script>
+        function toggleNotifications() {
+            const dropdown = document.getElementById(
+                'notificationDropdown'
+            );
 
-        dropdown.classList.toggle('show');
-    }
+            const button = document.getElementById(
+                'notificationButton'
+            );
 
-    document.addEventListener('click', function(event) {
-        const wrapper = document.querySelector('.notification-wrapper');
-        const dropdown = document.getElementById('notificationDropdown');
+            const isOpen = dropdown.classList.toggle('show');
 
-        if (!wrapper.contains(event.target)) {
-            dropdown.classList.remove('show');
+            button.setAttribute('aria-expanded', isOpen);
         }
-    });
-</script>
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.querySelector(
+                '.notification-wrapper'
+            );
+
+            const dropdown = document.getElementById(
+                'notificationDropdown'
+            );
+
+            const button = document.getElementById(
+                'notificationButton'
+            );
+
+            if (!wrapper.contains(event.target)) {
+                dropdown.classList.remove('show');
+                button.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
 
 </body>
 </html>

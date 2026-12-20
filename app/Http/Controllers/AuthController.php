@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -28,12 +27,12 @@ class AuthController extends Controller
                 ->withErrors([
                     'email' => 'Email atau password yang kamu masukkan salah.',
                 ])
-                ->onlyInput('email', 'role');
+                ->withInput($request->only('email', 'role'));
         }
 
         $user = Auth::user();
 
-        // Memastikan jenis akun sesuai pilihan login
+        // Memastikan jenis akun sesuai pilihan login.
         if ($user->role !== $request->role) {
             Auth::logout();
 
@@ -41,23 +40,28 @@ class AuthController extends Controller
                 ->withErrors([
                     'email' => 'Jenis akun tidak sesuai dengan akun yang terdaftar.',
                 ])
-                ->onlyInput('email', 'role');
+                ->withInput($request->only('email', 'role'));
         }
 
-        // Memastikan akun masih aktif
+        // Memastikan akun masih aktif.
         if (!$user->is_active) {
             Auth::logout();
 
+            $message = $user->role === 'pemilik_toko'
+                ? 'Akun pemilik toko Anda sedang dinonaktifkan oleh Admin. Toko Anda juga telah diarsipkan sehingga sementara waktu tidak dapat diakses. Silakan hubungi Admin untuk informasi lebih lanjut.'
+                : 'Akun Admin Anda sedang dinonaktifkan. Silakan hubungi administrator sistem.';
+
             return back()
                 ->withErrors([
-                    'email' => 'Akun kamu sedang dinonaktifkan.',
+                    'account_status' => $message,
                 ])
-                ->onlyInput('email', 'role');
+                ->withInput($request->only('email', 'role'));
         }
 
+        // Perbarui session setelah login berhasil.
         $request->session()->regenerate();
 
-        // Arahkan sesuai jenis akun
+        // Arahkan sesuai jenis akun.
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }

@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 class StoreController extends Controller
 {
     /**
-     * Menampilkan daftar toko aktif.
+     * Menampilkan daftar toko.
      */
     public function index(Request $request)
     {
@@ -20,6 +20,8 @@ class StoreController extends Controller
         $approvedStores = Store::where('status', 'approved')->count();
 
         $pendingStores = Store::where('status', 'pending')->count();
+
+        $archivedStores = Store::onlyTrashed()->count();
 
         $search = trim($request->input('search', ''));
 
@@ -44,6 +46,7 @@ class StoreController extends Controller
             'totalStores',
             'approvedStores',
             'pendingStores',
+            'archivedStores',
             'search'
         ));
     }
@@ -59,11 +62,21 @@ class StoreController extends Controller
     }
 
     /**
-     * Memperbarui informasi toko.
+     * Menampilkan halaman edit toko.
+     */
+    public function edit($id)
+    {
+        $store = Store::with('user')->findOrFail($id);
+
+        return view('admin.stores.edit', compact('store'));
+    }
+
+    /**
+     * Memperbarui informasi toko dan nama akun pemilik.
      */
     public function update(Request $request, $id)
     {
-        $store = Store::findOrFail($id);
+        $store = Store::with('user')->findOrFail($id);
 
         $validated = $request->validate([
             'store_name' => 'required|string|max:255',
@@ -73,13 +86,31 @@ class StoreController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        $validated['slug'] = Str::slug($validated['store_name']);
+        DB::transaction(function () use ($store, $validated) {
 
-        $store->update($validated);
+            // Memperbarui slug berdasarkan nama toko.
+            $validated['slug'] = Str::slug($validated['store_name']);
+
+            // Memperbarui informasi pada tabel stores.
+            $store->update($validated);
+
+            // Memperbarui nama pemilik pada tabel users.
+            if ($store->user_id) {
+                DB::table('users')
+                    ->where('id', $store->user_id)
+                    ->update([
+                        'name' => $validated['owner_name'],
+                        'updated_at' => now(),
+                    ]);
+            }
+        });
 
         return redirect()
             ->route('admin.stores.show', $store->id)
-            ->with('success', 'Informasi toko berhasil diperbarui.');
+            ->with(
+                'success',
+                'Informasi toko dan nama akun pemilik berhasil diperbarui.'
+            );
     }
 
     /**
@@ -112,52 +143,60 @@ class StoreController extends Controller
     }
 
     /**
-     * Mengarsipkan toko dan menonaktifkan akun pemilik.
+     * Mengarsipkan toko sekaligus menonaktifkan akun pemilik.
      */
     public function destroy($id)
     {
         DB::transaction(function () use ($id) {
+
             $store = Store::with('user')->findOrFail($id);
 
-            // Arsipkan toko.
             $store->delete();
 
-            // Nonaktifkan akun pemilik.
-            if ($store->user) {
-                $store->user->update([
-                    'is_active' => 0,
-                ]);
+            if ($store->user_id) {
+                DB::table('users')
+                    ->where('id', $store->user_id)
+                    ->update([
+                        'is_active' => 0,
+                        'updated_at' => now(),
+                    ]);
             }
         });
 
         return redirect()
             ->route('admin.stores.index')
-            ->with('success', 'Toko berhasil diarsipkan dan akun pemilik berhasil dinonaktifkan. Data produk dan riwayat pesanan tetap tersimpan.');
+            ->with(
+                'success',
+                'Toko berhasil diarsipkan dan akun pemilik otomatis dinonaktifkan. Data produk dan riwayat pesanan tetap tersimpan.'
+            );
     }
 
     /**
-     * Memulihkan toko dan mengaktifkan kembali akun pemilik.
+     * Memulihkan toko sekaligus mengaktifkan akun pemilik.
      */
     public function restore($id)
     {
         DB::transaction(function () use ($id) {
-            $store = Store::onlyTrashed()
-                ->with('user')
-                ->findOrFail($id);
 
-            // Pulihkan toko.
+            $store = Store::onlyTrashed()->findOrFail($id);
+
             $store->restore();
 
-            // Aktifkan kembali akun pemilik.
-            if ($store->user) {
-                $store->user->update([
-                    'is_active' => 1,
-                ]);
+            if ($store->user_id) {
+                DB::table('users')
+                    ->where('id', $store->user_id)
+                    ->update([
+                        'is_active' => 1,
+                        'updated_at' => now(),
+                    ]);
             }
         });
 
         return redirect()
             ->route('admin.stores.archived')
-            ->with('success', 'Toko berhasil dipulihkan dan akun pemilik berhasil diaktifkan kembali.');
+            ->with(
+                'success',
+                'Toko berhasil dipulihkan dan akun pemilik otomatis diaktifkan kembali.'
+            );
     }
 }
