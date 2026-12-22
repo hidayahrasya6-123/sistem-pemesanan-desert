@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -45,7 +46,6 @@
             color: inherit;
         }
 
-        /* TOPBAR - SAMA DENGAN BERANDA */
         .topbar {
             background: var(--brown);
             color: var(--white);
@@ -61,7 +61,6 @@
             margin: 0 5px;
         }
 
-        /* NAVBAR - SAMA DENGAN BERANDA */
         .navbar {
             position: sticky;
             top: 0;
@@ -143,7 +142,6 @@
             display: none;
         }
 
-        /* KONTEN CEK STATUS */
         .container {
             max-width: 1000px;
             margin: auto;
@@ -251,7 +249,16 @@
             transform: translateY(-2px);
         }
 
-        /* HASIL PESANAN */
+        .error-message {
+            margin-top: 18px;
+            padding: 14px 17px;
+            border-radius: 12px;
+            background: #fff0f0;
+            color: #b84646;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
         .result-card {
             background: var(--white);
             border: 1px solid #f4e4ea;
@@ -293,6 +300,32 @@
             font-weight: 800;
         }
 
+        .status-menunggu {
+            background: #fff0d8;
+            color: #bd842b;
+        }
+
+        .status-diproses {
+            background: #eaf2ff;
+            color: #4675bb;
+        }
+
+        .status-siap_diambil,
+        .status-dikirim {
+            background: #f0eaff;
+            color: #8058bb;
+        }
+
+        .status-selesai {
+            background: #e7f8ed;
+            color: #348653;
+        }
+
+        .status-dibatalkan {
+            background: #ffe8e8;
+            color: #bd4545;
+        }
+
         .order-info {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -304,6 +337,7 @@
             background: var(--pink-pale);
             padding: 17px;
             border-radius: 14px;
+            overflow-wrap: anywhere;
         }
 
         .info-item small {
@@ -315,6 +349,65 @@
 
         .info-item strong {
             font-size: 13px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .product-table th,
+        .product-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #f4e3e9;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .product-table th {
+            color: var(--muted);
+            font-weight: 700;
+            background: var(--pink-pale);
+        }
+
+        .product-table td:last-child,
+        .product-table th:last-child {
+            text-align: right;
+        }
+
+        .payment-summary {
+            max-width: 370px;
+            margin-left: auto;
+            margin-bottom: 35px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .summary-row strong {
+            color: var(--brown);
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #f0dce4;
+            margin-top: 7px;
+            padding-top: 15px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--brown);
         }
 
         .timeline-title {
@@ -375,7 +468,6 @@
             line-height: 1.7;
         }
 
-        /* BANTUAN */
         .help-box {
             margin-top: 30px;
             background: var(--pink-pale);
@@ -409,7 +501,6 @@
             color: var(--brown);
         }
 
-        /* FOOTER - SAMA DENGAN BERANDA */
         footer {
             padding: 65px 8% 22px;
             background: var(--brown);
@@ -475,7 +566,6 @@
             color: #ffb6cf;
         }
 
-        /* RESPONSIVE - NAVBAR DAN FOOTER */
         @media(max-width: 1100px) {
             .navbar {
                 padding-left: 5%;
@@ -498,9 +588,6 @@
                 justify-content: center;
                 flex-wrap: wrap;
                 gap: 13px 19px;
-            }
-
-            .nav-links {
                 font-size: 11px;
             }
 
@@ -548,6 +635,12 @@
             .search-card,
             .result-card {
                 padding: 23px;
+            }
+
+            .product-table th,
+            .product-table td {
+                padding: 11px 6px;
+                font-size: 10px;
             }
 
             footer {
@@ -613,7 +706,6 @@
         </div>
 
         <section class="search-card">
-
             <h2>Temukan Pesananmu 🍰</h2>
 
             <p>
@@ -621,80 +713,217 @@
                 pemesanan.
             </p>
 
-            <form class="search-form" onsubmit="cekPesanan(event)">
+            <form class="search-form" action="{{ route('pelanggan.cek-status') }}" method="GET">
                 <input
                     type="text"
+                    name="kode"
                     id="kodePesanan"
-                    placeholder="Contoh: DB-2026-00125"
+                    value="{{ $kode ?? request('kode') }}"
+                    placeholder="Contoh: DB-AB12CD34EF"
                     required
                 >
 
                 <button type="submit">Cari Pesanan</button>
             </form>
 
+            @if(request()->filled('kode') && !$pesanan)
+                <div class="error-message">
+                    Kode pesanan tidak ditemukan. Periksa kembali kode pesanan yang kamu masukkan.
+                </div>
+            @endif
         </section>
 
-        <section class="result-card" id="hasilPesanan" style="display:none;">
+        @if($pesanan)
+            @php
+                $statusLabels = [
+                    'menunggu' => 'Menunggu Konfirmasi',
+                    'diproses' => 'Sedang Diproses',
+                    'siap_diambil' => 'Siap Diambil',
+                    'dikirim' => 'Sedang Dikirim',
+                    'selesai' => 'Pesanan Selesai',
+                    'dibatalkan' => 'Pesanan Dibatalkan',
+                ];
 
-            <div class="result-header">
-                <div>
-                    <h2>Detail Pesanan</h2>
-                    <p class="order-number" id="nomorPesanan"></p>
+                $status = $pesanan->status;
+                $statusLabel = $statusLabels[$status] ?? ucfirst($status);
+
+                $timeline = [
+                    'menunggu' => [
+                        'Pesanan Diterima',
+                        'Pesanan Diproses',
+                        'Siap Diambil / Dikirim',
+                        'Pesanan Selesai',
+                    ],
+                    'diproses' => [
+                        'Pesanan Diterima',
+                        'Pesanan Diproses',
+                        'Siap Diambil / Dikirim',
+                        'Pesanan Selesai',
+                    ],
+                    'siap_diambil' => [
+                        'Pesanan Diterima',
+                        'Pesanan Diproses',
+                        'Siap Diambil / Dikirim',
+                        'Pesanan Selesai',
+                    ],
+                    'dikirim' => [
+                        'Pesanan Diterima',
+                        'Pesanan Diproses',
+                        'Siap Diambil / Dikirim',
+                        'Pesanan Selesai',
+                    ],
+                    'selesai' => [
+                        'Pesanan Diterima',
+                        'Pesanan Diproses',
+                        'Siap Diambil / Dikirim',
+                        'Pesanan Selesai',
+                    ],
+                    'dibatalkan' => [
+                        'Pesanan Diterima',
+                        'Pesanan Dibatalkan',
+                    ],
+                ];
+
+                $timelineItems = $timeline[$status] ?? $timeline['menunggu'];
+
+                $statusProgress = [
+                    'menunggu' => 0,
+                    'diproses' => 1,
+                    'siap_diambil' => 2,
+                    'dikirim' => 2,
+                    'selesai' => 3,
+                    'dibatalkan' => 1,
+                ];
+
+                $progress = $statusProgress[$status] ?? 0;
+
+                $paymentLabels = [
+                    'transfer' => 'Transfer Bank',
+                    'qris' => 'QRIS',
+                    'cod' => 'Bayar di Tempat (COD)',
+                ];
+            @endphp
+
+            <section class="result-card">
+
+                <div class="result-header">
+                    <div>
+                        <h2>Detail Pesanan</h2>
+                        <p class="order-number">
+                            Kode Pesanan: {{ $pesanan->order_code }}
+                        </p>
+                    </div>
+
+                    <span class="status-badge status-{{ $status }}">
+                        {{ $statusLabel }}
+                    </span>
                 </div>
 
-                <span class="status-badge">Menunggu Konfirmasi</span>
-            </div>
+                <div class="order-info">
+                    <div class="info-item">
+                        <small>Nama Pelanggan</small>
+                        <strong>{{ $pesanan->customer_name }}</strong>
+                    </div>
 
-            <div class="order-info">
+                    <div class="info-item">
+                        <small>Nama Toko</small>
+                        <strong>{{ $pesanan->store_name }}</strong>
+                    </div>
 
-                <div class="info-item">
-                    <small>Nama Pelanggan</small>
-                    <strong>Nama Pelanggan</strong>
+                    <div class="info-item">
+                        <small>Tanggal Pesanan</small>
+                        <strong>{{ \Carbon\Carbon::parse($pesanan->created_at)->format('d F Y, H:i') }}</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Nomor Telepon</small>
+                        <strong>{{ $pesanan->customer_phone }}</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Metode Pembayaran</small>
+                        <strong>{{ $paymentLabels[$pesanan->payment_method] ?? ucfirst($pesanan->payment_method ?? '-') }}</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Alamat Pengiriman</small>
+                        <strong>{{ $pesanan->customer_address }}</strong>
+                    </div>
                 </div>
 
-                <div class="info-item">
-                    <small>Tanggal Pesanan</small>
-                    <strong>14 Desember 2026</strong>
+                <h2 class="section-title">Produk yang Dipesan</h2>
+
+                <div style="overflow-x:auto;">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Produk</th>
+                                <th>Jumlah</th>
+                                <th>Harga</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @forelse($detailPesanan as $detail)
+                                <tr>
+                                    <td>{{ $detail->product_name }}</td>
+                                    <td>{{ $detail->quantity }}</td>
+                                    <td>Rp {{ number_format($detail->price, 0, ',', '.') }}</td>
+                                    <td>Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4">Belum ada detail produk.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
 
-                <div class="info-item">
-                    <small>Total Pembayaran</small>
-                    <strong>Rp 95.000</strong>
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span>Ongkos Kirim</span>
+                        <strong>Rp {{ number_format($pesanan->shipping_cost ?? 0, 0, ',', '.') }}</strong>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total Pembayaran</span>
+                        <strong>Rp {{ number_format($pesanan->total_price, 0, ',', '.') }}</strong>
+                    </div>
                 </div>
 
-            </div>
+                <h2 class="timeline-title">Perjalanan Pesanan</h2>
 
-            <h2 class="timeline-title">Perjalanan Pesanan</h2>
+                <div class="timeline">
+                    @foreach($timelineItems as $index => $item)
+                        @php
+                            $isDone = $index <= $progress;
+                        @endphp
 
-            <div class="timeline">
+                        <div class="timeline-item {{ $isDone ? 'done' : '' }}">
+                            <div class="timeline-dot"></div>
+                            <h3>{{ $item }}</h3>
 
-                <div class="timeline-item done">
-                    <div class="timeline-dot"></div>
-                    <h3>Pesanan Diterima</h3>
-                    <p>Pesanan telah berhasil dibuat.</p>
+                            <p>
+                                @if($status === 'dibatalkan' && $index === 1)
+                                    Pesanan telah dibatalkan oleh toko.
+                                @elseif($index === 0)
+                                    Pesanan berhasil dibuat dan tercatat di sistem.
+                                @elseif($index === 1)
+                                    Toko sedang menyiapkan pesananmu.
+                                @elseif($index === 2)
+                                    Pesanan siap diterima atau sedang dalam pengiriman.
+                                @else
+                                    Pesanan telah selesai. Selamat menikmati!
+                                @endif
+                            </p>
+                        </div>
+                    @endforeach
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <h3>Pesanan Diproses</h3>
-                    <p>Toko sedang menyiapkan pesananmu.</p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <h3>Siap Diambil / Dikirim</h3>
-                    <p>Pesanan siap diterima oleh pelanggan.</p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <h3>Pesanan Selesai</h3>
-                    <p>Pesanan telah diterima. Selamat menikmati!</p>
-                </div>
-
-            </div>
-
-        </section>
+            </section>
+        @endif
 
         <section class="help-box">
             <h3>Butuh Bantuan?</h3>
@@ -747,29 +976,6 @@
             <p>Made with <span>♥</span> for every sweet moment.</p>
         </div>
     </footer>
-
-    <script>
-        function cekPesanan(event) {
-            event.preventDefault();
-
-            const kode = document.getElementById('kodePesanan').value.trim();
-
-            if (kode === '') {
-                alert('Silakan masukkan kode pesanan terlebih dahulu.');
-                return;
-            }
-
-            document.getElementById('nomorPesanan').textContent =
-                'Kode Pesanan: ' + kode;
-
-            document.getElementById('hasilPesanan').style.display = 'block';
-
-            document.getElementById('hasilPesanan').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    </script>
 
 </body>
 </html>

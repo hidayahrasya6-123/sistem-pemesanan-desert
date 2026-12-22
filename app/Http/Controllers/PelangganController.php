@@ -159,14 +159,20 @@ class PelangganController extends Controller
                 'p.price',
                 'p.image',
                 'p.stock',
-                's.store_name as store_name'
+                's.store_name as store_name',
+                's.shipping_fee',
+                's.bank_name',
+                's.bank_account_name',
+                's.bank_account_number',
+                's.qris_image'
             )
             ->first();
 
         abort_if(!$product, 404, 'Produk tidak ditemukan.');
         abort_if($product->stock < 1, 404, 'Stok produk sedang habis.');
 
-        $shippingFee = 10000;
+        // Ongkir mengikuti tarif toko pemilik produk
+        $shippingFee = (float) ($product->shipping_fee ?? 0);
 
         return view(
             'pelanggan.formulir-pemesanan',
@@ -180,10 +186,33 @@ class PelangganController extends Controller
         return view('pelanggan.konfirmasi-pesanan');
     }
 
-    // CEK STATUS
-    public function cekStatus()
+    // CEK STATUS PESANAN
+    public function cekStatus(Request $request)
     {
-        return view('pelanggan.cek-status');
+        $kode = $request->query('kode');
+
+        $pesanan = null;
+        $detailPesanan = collect();
+
+        if ($kode) {
+            $pesanan = DB::table('orders as o')
+                ->join('stores as s', 's.id', '=', 'o.store_id')
+                ->where('o.order_code', $kode)
+                ->select('o.*', 's.store_name')
+                ->first();
+
+            if ($pesanan) {
+                $detailPesanan = DB::table('order_details')
+                    ->where('order_id', $pesanan->id)
+                    ->get();
+            }
+        }
+
+        return view('pelanggan.cek-status', compact(
+            'kode',
+            'pesanan',
+            'detailPesanan'
+        ));
     }
 
     // GALERI

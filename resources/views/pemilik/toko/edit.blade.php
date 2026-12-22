@@ -81,7 +81,8 @@
         }
 
         .form-group input,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             width: 100%;
             padding: 13px 15px;
             border: 1px solid #f1d5e0;
@@ -95,7 +96,8 @@
         }
 
         .form-group input:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group select:focus {
             border-color: #ec407a;
             box-shadow: 0 0 0 3px #ec407a15;
             background: white;
@@ -146,6 +148,13 @@
             height: 190px;
         }
 
+        .qris-preview img {
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+            background: white;
+        }
+
         .preview-label {
             font-size: 10px;
             color: #ad8995;
@@ -178,7 +187,8 @@
             margin: 27px 0;
         }
 
-        .shipping-box {
+        .shipping-box,
+        .payment-box {
             padding: 22px;
             background: linear-gradient(135deg, #fff0f5, #fff9fb);
             border: 1px solid #f7dce7;
@@ -186,7 +196,8 @@
             margin-bottom: 25px;
         }
 
-        .shipping-box .shipping-description {
+        .shipping-description,
+        .payment-description {
             font-size: 11px;
             color: #987783;
             line-height: 1.8;
@@ -276,7 +287,6 @@
 
 <body>
 
-    {{-- SIDEBAR BERSAMA --}}
     @include('layouts.pemilik-sidebar')
 
     <main class="main">
@@ -293,7 +303,6 @@
                 lebih mudah mengenal toko dessert kamu.
             </div>
 
-            {{-- PESAN VALIDASI --}}
             @if($errors->any())
                 <div class="error-box">
                     <strong>⚠️ Periksa kembali data berikut:</strong>
@@ -317,71 +326,47 @@
 
                 <div class="form-group">
                     <label for="store_name">Nama Toko</label>
-                    <input
-                        type="text"
-                        id="store_name"
-                        name="store_name"
+                    <input type="text" id="store_name" name="store_name"
                         value="{{ old('store_name', $store->store_name) }}"
-                        placeholder="Masukkan nama toko"
-                        required
-                    >
+                        placeholder="Masukkan nama toko" required>
                 </div>
 
                 <div class="form-group">
                     <label for="owner_name">Nama Pemilik</label>
-                    <input
-                        type="text"
-                        id="owner_name"
-                        name="owner_name"
+                    <input type="text" id="owner_name" name="owner_name"
                         value="{{ old('owner_name', $store->owner_name) }}"
-                        placeholder="Masukkan nama pemilik"
-                        required
-                    >
+                        placeholder="Masukkan nama pemilik" required>
                 </div>
 
                 <div class="form-group">
                     <label for="phone">Nomor HP</label>
-                    <input
-                        type="text"
-                        id="phone"
-                        name="phone"
+                    <input type="text" id="phone" name="phone"
                         value="{{ old('phone', $store->phone) }}"
-                        placeholder="Masukkan nomor HP"
-                        required
-                    >
+                        placeholder="Masukkan nomor HP" required>
                 </div>
 
                 <div class="form-group">
                     <label for="address">Alamat Toko</label>
-                    <textarea
-                        id="address"
-                        name="address"
-                        rows="3"
+                    <textarea id="address" name="address" rows="3"
                         placeholder="Masukkan alamat lengkap toko"
-                        required
-                    >{{ old('address', $store->address) }}</textarea>
+                        required>{{ old('address', $store->address) }}</textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="description">Deskripsi Toko</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="4"
-                        placeholder="Ceritakan tentang toko dessert kamu..."
-                    >{{ old('description', $store->description) }}</textarea>
+                    <textarea id="description" name="description" rows="4"
+                        placeholder="Ceritakan tentang toko dessert kamu...">{{ old('description', $store->description) }}</textarea>
                 </div>
 
                 <div class="section-divider"></div>
 
-                {{-- PENGATURAN BIAYA PENGIRIMAN --}}
+                {{-- BIAYA PENGIRIMAN --}}
                 <h3 class="form-section-title">🚚 Pengaturan Biaya Pengiriman</h3>
 
                 <div class="shipping-box">
                     <p class="shipping-description">
                         Atur biaya pengiriman untuk pesanan pelanggan di toko kamu.
-                        Biaya ini akan digunakan sebagai biaya pengiriman pada
-                        formulir pemesanan pelanggan.
+                        Biaya ini akan digunakan pada formulir pemesanan pelanggan.
                     </p>
 
                     <div class="form-group">
@@ -389,30 +374,95 @@
 
                         <div class="shipping-input-wrapper">
                             <span>Rp</span>
-                            <input
-                                type="number"
-                                id="shipping_fee"
-                                name="shipping_fee"
+                            <input type="number" id="shipping_fee" name="shipping_fee"
                                 value="{{ old('shipping_fee', $store->shipping_fee ?? 0) }}"
-                                placeholder="Contoh: 10000"
-                                min="0"
-                                max="9999999999.99"
-                                step="0.01"
-                                required
-                            >
+                                placeholder="Contoh: 10000" min="0"
+                                max="9999999999.99" step="0.01" required>
                         </div>
 
                         <span class="form-hint">
                             Masukkan nominal dalam Rupiah tanpa titik atau koma.
-                            Contoh: 10000 untuk Rp10.000. Isi 0 jika tidak ada
-                            biaya pengiriman.
+                            Contoh: 10000 untuk Rp10.000. Isi 0 jika tidak ada biaya.
                         </span>
                     </div>
                 </div>
 
                 <div class="section-divider"></div>
 
-                {{-- LOGO TOKO --}}
+                {{-- PEMBAYARAN --}}
+                <h3 class="form-section-title">💳 Pengaturan Pembayaran</h3>
+
+                <div class="payment-box">
+                    <p class="payment-description">
+                        Isi informasi rekening bank dan unggah QRIS toko kamu.
+                        Informasi ini akan ditampilkan otomatis kepada pelanggan
+                        ketika mereka memilih metode pembayaran Transfer atau QRIS.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="bank_name">Nama Bank</label>
+                        <select id="bank_name" name="bank_name">
+                            <option value="">-- Pilih Bank --</option>
+                            @foreach(['BCA', 'BRI', 'BNI', 'Mandiri', 'BSI', 'CIMB Niaga', 'Permata', 'Danamon', 'BTN', 'Bank lainnya'] as $bank)
+                                <option value="{{ $bank }}"
+                                    {{ old('bank_name', $store->bank_name) == $bank ? 'selected' : '' }}>
+                                    {{ $bank }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bank_account_name">Nama Pemilik Rekening</label>
+                        <input type="text" id="bank_account_name"
+                            name="bank_account_name"
+                            value="{{ old('bank_account_name', $store->bank_account_name) }}"
+                            placeholder="Contoh: Nama pemilik rekening">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bank_account_number">Nomor Rekening</label>
+                        <input type="text" id="bank_account_number"
+                            name="bank_account_number"
+                            value="{{ old('bank_account_number', $store->bank_account_number) }}"
+                            placeholder="Masukkan nomor rekening">
+                    </div>
+
+                    <span class="form-hint">
+                        Informasi rekening akan muncul ketika pelanggan memilih Transfer Bank.
+                    </span>
+
+                    <div class="section-divider"></div>
+
+                    <div class="form-group">
+                        <label>QRIS Saat Ini</label>
+
+                        @if($store->qris_image)
+                            <div class="image-preview qris-preview">
+                                <p class="preview-label">QRIS yang sedang digunakan</p>
+                                <img src="{{ asset('storage/' . $store->qris_image) }}"
+                                     alt="QRIS Toko">
+                            </div>
+                        @else
+                            <div class="image-preview">
+                                <p class="preview-label">Belum ada gambar QRIS.</p>
+                            </div>
+                        @endif
+
+                        <label for="qris_image">Unggah Gambar QRIS</label>
+                        <input type="file" id="qris_image" name="qris_image"
+                            accept="image/jpeg,image/png,image/webp">
+
+                        <span class="form-hint">
+                            Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+                            Kosongkan jika tidak ingin mengganti QRIS.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                {{-- LOGO --}}
                 <h3 class="form-section-title">🍰 Logo Toko</h3>
 
                 <div class="form-group">
@@ -421,10 +471,8 @@
                     @if($store->logo)
                         <div class="image-preview logo-preview">
                             <p class="preview-label">Logo yang sedang digunakan</p>
-                            <img
-                                src="{{ asset('storage/' . $store->logo) }}"
-                                alt="Logo Toko"
-                            >
+                            <img src="{{ asset('storage/' . $store->logo) }}"
+                                 alt="Logo Toko">
                         </div>
                     @else
                         <div class="image-preview">
@@ -433,12 +481,8 @@
                     @endif
 
                     <label for="logo">Unggah Logo Baru</label>
-                    <input
-                        type="file"
-                        id="logo"
-                        name="logo"
-                        accept="image/jpeg,image/png,image/webp"
-                    >
+                    <input type="file" id="logo" name="logo"
+                        accept="image/jpeg,image/png,image/webp">
 
                     <span class="form-hint">
                         Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
@@ -448,7 +492,7 @@
 
                 <div class="section-divider"></div>
 
-                {{-- BANNER TOKO --}}
+                {{-- BANNER --}}
                 <h3 class="form-section-title">🌸 Banner Toko</h3>
 
                 <div class="form-group">
@@ -457,10 +501,8 @@
                     @if($store->banner)
                         <div class="image-preview banner-preview">
                             <p class="preview-label">Banner yang sedang digunakan</p>
-                            <img
-                                src="{{ asset('storage/' . $store->banner) }}"
-                                alt="Banner Toko"
-                            >
+                            <img src="{{ asset('storage/' . $store->banner) }}"
+                                 alt="Banner Toko">
                         </div>
                     @else
                         <div class="image-preview">
@@ -469,12 +511,8 @@
                     @endif
 
                     <label for="banner">Unggah Banner Baru</label>
-                    <input
-                        type="file"
-                        id="banner"
-                        name="banner"
-                        accept="image/jpeg,image/png,image/webp"
-                    >
+                    <input type="file" id="banner" name="banner"
+                        accept="image/jpeg,image/png,image/webp">
 
                     <span class="form-hint">
                         Format JPG, JPEG, PNG, atau WEBP. Maksimal 4 MB.
@@ -484,24 +522,18 @@
 
                 {{-- TOMBOL --}}
                 <div class="form-actions">
-
                     <button type="submit" class="btn btn-save">
                         💾 Simpan Perubahan
                     </button>
 
-                    <a
-                        href="{{ route('pemilik.toko.index') }}"
-                        class="btn btn-cancel"
-                    >
+                    <a href="{{ route('pemilik.toko.index') }}"
+                       class="btn btn-cancel">
                         Batal
                     </a>
-
                 </div>
 
             </form>
-
         </div>
-
     </main>
 
 </body>

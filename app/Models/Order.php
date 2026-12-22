@@ -15,7 +15,9 @@ class Order extends Model
         'customer_phone',
         'customer_address',
         'notes',
+        'payment_method',
         'total_price',
+        'shipping_cost',
         'status',
     ];
 
@@ -23,6 +25,7 @@ class Order extends Model
     {
         return [
             'total_price' => 'decimal:2',
+            'shipping_cost' => 'decimal:2',
         ];
     }
 

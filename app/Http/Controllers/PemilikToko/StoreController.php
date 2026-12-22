@@ -46,8 +46,14 @@ class StoreController extends Controller
             'address' => 'required|string',
             'description' => 'nullable|string',
             'shipping_fee' => 'required|numeric|min:0|max:9999999999.99',
+
+            'bank_name' => 'nullable|string|max:100',
+            'bank_account_name' => 'nullable|string|max:255',
+            'bank_account_number' => 'nullable|string|max:50',
+
             'logo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'banner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'qris_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $validated['slug'] = Str::slug($validated['store_name'])
@@ -71,10 +77,19 @@ class StoreController extends Controller
                 ->store('stores/banner', 'public');
         }
 
+        if ($request->hasFile('qris_image')) {
+            if ($store->qris_image) {
+                Storage::disk('public')->delete($store->qris_image);
+            }
+
+            $validated['qris_image'] = $request->file('qris_image')
+                ->store('stores/qris', 'public');
+        }
+
         $store->update($validated);
 
         return redirect()
             ->route('pemilik.toko.index')
-            ->with('success', 'Informasi toko dan biaya pengiriman berhasil diperbarui!');
+            ->with('success', 'Informasi toko dan pembayaran berhasil diperbarui!');
     }
 }
