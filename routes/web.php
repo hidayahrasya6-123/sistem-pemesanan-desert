@@ -113,13 +113,14 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // ==========================================
-// ROUTE ADMIN
+// HALAMAN ADMIN UTAMA
 // ==========================================
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
+        // DASHBOARD ADMIN
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
@@ -150,12 +151,26 @@ Route::middleware(['auth', 'admin'])
         Route::get('/data-toko', [AdminStoreController::class, 'index'])
             ->name('stores.index');
 
+        // DAFTAR TOKO YANG DIARSIPKAN
+        Route::get('/data-toko/arsip', [AdminStoreController::class, 'archived'])
+            ->name('stores.archived');
+
+        // PULIHKAN TOKO
+        Route::post('/data-toko/{id}/pulihkan', [AdminStoreController::class, 'restore'])
+            ->name('stores.restore');
+
+        // DETAIL TOKO
         Route::get('/data-toko/{id}', [AdminStoreController::class, 'show'])
             ->name('stores.show');
+
+                // EDIT TOKO
+        Route::get('/data-toko/{id}/edit', [AdminStoreController::class, 'edit'])
+            ->name('stores.edit');
 
         Route::put('/data-toko/{id}', [AdminStoreController::class, 'update'])
             ->name('stores.update');
 
+        // ARSIPKAN TOKO
         Route::delete('/data-toko/{id}', [AdminStoreController::class, 'destroy'])
             ->name('stores.destroy');
 
@@ -168,16 +183,18 @@ Route::middleware(['auth', 'admin'])
 
         Route::put('/profil', [AdminProfileController::class, 'update'])
             ->name('profile.update');
+
     });
 
 // ==========================================
-// ROUTE PEMILIK TOKO
+// HALAMAN PEMILIK TOKO
 // ==========================================
 Route::middleware(['auth'])
     ->prefix('pemilik')
     ->name('pemilik.')
     ->group(function () {
 
+        // DASHBOARD PEMILIK
         Route::get('/dashboard', [PemilikDashboardController::class, 'index'])
             ->name('dashboard');
 
@@ -228,4 +245,5 @@ Route::middleware(['auth'])
 
         Route::put('/profil', [PemilikProfileController::class, 'update'])
             ->name('profil.update');
+
     });

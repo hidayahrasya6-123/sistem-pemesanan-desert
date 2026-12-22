@@ -21,11 +21,12 @@ class PelangganController extends Controller
     public function daftarToko()
     {
         $stores = DB::table('stores')
+            ->join('users', 'users.id', '=', 'stores.user_id')
             ->select(
-                'id',
-                'store_name as name',
-                'description',
-                DB::raw('COALESCE(banner, logo) as image')
+                'stores.id',
+                'stores.store_name as name',
+                'stores.description',
+                DB::raw('COALESCE(stores.banner, stores.logo) as image')
             )
             ->selectRaw('(
                 SELECT COUNT(*)
@@ -33,8 +34,10 @@ class PelangganController extends Controller
                 WHERE products.store_id = stores.id
                 AND products.is_available = 1
             ) as products_count')
-            ->where('status', 'approved')
-            ->orderByDesc('id')
+            ->where('stores.status', 'approved')
+            ->whereNull('stores.deleted_at')
+            ->where('users.is_active', 1)
+            ->orderByDesc('stores.id')
             ->get();
 
         return view('pelanggan.daftar-toko', compact('stores'));
@@ -44,19 +47,26 @@ class PelangganController extends Controller
     public function detailToko($store)
     {
         $store = DB::table('stores')
+            ->join('users', 'users.id', '=', 'stores.user_id')
             ->select(
-                'id',
-                'store_name as name',
-                'description',
-                'phone',
-                'address',
-                DB::raw('COALESCE(banner, logo) as image')
+                'stores.id',
+                'stores.store_name as name',
+                'stores.description',
+                'stores.phone',
+                'stores.address',
+                DB::raw('COALESCE(stores.banner, stores.logo) as image')
             )
-            ->where('id', $store)
-            ->where('status', 'approved')
+            ->where('stores.id', $store)
+            ->where('stores.status', 'approved')
+            ->whereNull('stores.deleted_at')
+            ->where('users.is_active', 1)
             ->first();
 
-        abort_if(!$store, 404, 'Toko tidak ditemukan atau belum disetujui.');
+        abort_if(
+            !$store,
+            404,
+            'Toko tidak tersedia atau sedang dinonaktifkan.'
+        );
 
         $store->products = DB::table('products')
             ->where('store_id', $store->id)
@@ -83,22 +93,25 @@ class PelangganController extends Controller
         }
 
         $store = DB::table('stores')
+            ->join('users', 'users.id', '=', 'stores.user_id')
             ->select(
-                'id',
-                'store_name as name',
-                'description',
-                'phone',
-                'address',
-                DB::raw('COALESCE(banner, logo) as image')
+                'stores.id',
+                'stores.store_name as name',
+                'stores.description',
+                'stores.phone',
+                'stores.address',
+                DB::raw('COALESCE(stores.banner, stores.logo) as image')
             )
-            ->where('id', $store)
-            ->where('status', 'approved')
+            ->where('stores.id', $store)
+            ->where('stores.status', 'approved')
+            ->whereNull('stores.deleted_at')
+            ->where('users.is_active', 1)
             ->first();
 
         abort_if(
             !$store,
             404,
-            'Toko tidak ditemukan atau belum disetujui.'
+            'Toko tidak tersedia atau sedang dinonaktifkan.'
         );
 
         $store->products = DB::table('products')
@@ -123,9 +136,12 @@ class PelangganController extends Controller
     {
         $product = DB::table('products as p')
             ->join('stores as s', 's.id', '=', 'p.store_id')
+            ->join('users as u', 'u.id', '=', 's.user_id')
             ->where('p.id', $product)
             ->where('p.is_available', true)
             ->where('s.status', 'approved')
+            ->whereNull('s.deleted_at')
+            ->where('u.is_active', 1)
             ->select(
                 'p.id',
                 'p.store_id',
@@ -138,7 +154,11 @@ class PelangganController extends Controller
             )
             ->first();
 
-        abort_if(!$product, 404, 'Produk tidak ditemukan.');
+        abort_if(
+            !$product,
+            404,
+            'Produk tidak tersedia atau toko sedang dinonaktifkan.'
+        );
 
         return view('pelanggan.detail-produk', compact('product'));
     }
@@ -148,9 +168,12 @@ class PelangganController extends Controller
     {
         $product = DB::table('products as p')
             ->join('stores as s', 's.id', '=', 'p.store_id')
+            ->join('users as u', 'u.id', '=', 's.user_id')
             ->where('p.id', $product)
             ->where('p.is_available', true)
             ->where('s.status', 'approved')
+            ->whereNull('s.deleted_at')
+            ->where('u.is_active', 1)
             ->select(
                 'p.id',
                 'p.store_id',
@@ -168,8 +191,17 @@ class PelangganController extends Controller
             )
             ->first();
 
-        abort_if(!$product, 404, 'Produk tidak ditemukan.');
-        abort_if($product->stock < 1, 404, 'Stok produk sedang habis.');
+        abort_if(
+            !$product,
+            404,
+            'Produk tidak tersedia atau toko sedang dinonaktifkan.'
+        );
+
+        abort_if(
+            $product->stock < 1,
+            404,
+            'Stok produk sedang habis.'
+        );
 
         // Ongkir mengikuti tarif toko pemilik produk
         $shippingFee = (float) ($product->shipping_fee ?? 0);

@@ -17,21 +17,16 @@ class DashboardController extends Controller
             ->where('status', 'pending')
             ->count();
 
-        // Menghitung seluruh akun pemilik toko
-        $totalOwners = DB::table('users')
-            ->where('role', 'pemilik_toko')
-            ->count();
-
         // Mengambil 5 pendaftaran terbaru yang masih menunggu
         $notifications = DB::table('store_registrations')
             ->where('status', 'pending')
             ->orderBy('created_at', 'desc')
+            ->limit(5)
             ->get();
 
         return view('admin.dashboard', compact(
             'totalStores',
             'pendingRegistrations',
-            'totalOwners',
             'notifications'
         ));
     }

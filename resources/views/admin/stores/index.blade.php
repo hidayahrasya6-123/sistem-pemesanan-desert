@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Data Toko - DessertBloom</title>
+    <title>Data Toko | DessertBloom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
@@ -12,111 +17,242 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
-            background: #fff5f8;
-            color: #593b45;
+            font-family: 'Poppins', sans-serif;
+            background: #faf7f8;
+            color: #49323b;
         }
 
         .sidebar {
-            width: 250px;
-            height: 100vh;
             position: fixed;
-            background: white;
-            padding: 30px 20px;
-            box-shadow: 4px 0 20px rgba(180,90,120,.08);
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #f0e3e8;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
         }
 
-        .logo {
-            color: #ec407a;
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 40px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #df6793, #bd416f);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 700;
+            color: #bd416f;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: #9c8790;
+        }
+
+        .menu-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #a18b94;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 14px 15px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
         }
 
         .menu a {
             display: flex;
             align-items: center;
             gap: 14px;
-            text-decoration: none;
-            color: #765b64;
             padding: 14px 16px;
-            margin-bottom: 9px;
             border-radius: 12px;
-            transition: 0.3s;
+            text-decoration: none;
+            color: #69545d;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
+            transition: 0.2s;
         }
 
         .menu a i {
             width: 20px;
             text-align: center;
             font-size: 17px;
-            color: #d889a6;
+            color: #a88c98;
         }
 
-        .menu a:hover,
+        .menu a:hover {
+            background: #fff0f5;
+            color: #bd416f;
+        }
+
         .menu a.active {
-            background: #fce0eb;
-            color: #d63370;
+            background: #fce6ee;
+            color: #bd416f;
+            font-weight: 600;
         }
 
-        .menu a:hover i,
         .menu a.active i {
-            color: #ec407a;
+            color: #bd416f;
+        }
+
+        .logout-form {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #f0e3e8;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: none;
+            background: #fff0f5;
+            color: #bd416f;
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #bd416f;
+            color: white;
         }
 
         .main {
-            margin-left: 250px;
+            margin-left: 255px;
             padding: 35px;
+            min-height: 100vh;
         }
 
         .header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 20px;
             margin-bottom: 30px;
         }
 
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #49323b;
+        }
+
         .header p {
-            color: #a17c89;
-            margin-top: 8px;
+            font-size: 14px;
+            color: #927b85;
+            margin-top: 5px;
         }
 
         .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             background: white;
-            padding: 12px 20px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(180,90,120,.07);
-            font-weight: bold;
-            color: #593b45;
+            border: 1px solid #f0e3e8;
+            padding: 9px 16px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(73, 50, 59, 0.04);
+            flex-shrink: 0;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fce6ee;
+            color: #bd416f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .admin-role {
+            font-size: 11px;
+            color: #927b85;
         }
 
         .welcome {
-            background: linear-gradient(120deg, #ec407a, #f48fb1);
-            padding: 25px 28px;
-            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #df6793, #bd416f);
             color: white;
+            padding: 32px 35px;
+            border-radius: 22px;
             margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            box-shadow: 0 8px 24px rgba(189, 65, 111, 0.16);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            right: -50px;
+            top: -80px;
+        }
+
+        .welcome h2 {
+            position: relative;
+            z-index: 1;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .welcome p {
-            margin-top: 8px;
+            position: relative;
+            z-index: 1;
             font-size: 13px;
+            line-height: 1.7;
+            color: #fff5f8;
+            max-width: 650px;
         }
 
-        .welcome-icon {
-            font-size: 48px;
-        }
-
+        /* STATISTIK */
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
             margin-bottom: 25px;
         }
@@ -124,132 +260,225 @@
         .stat-card {
             background: white;
             padding: 22px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(180,90,120,.07);
+            border: 1px solid #f0e3e8;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px rgba(73, 50, 59, 0.04);
+            transition: 0.2s;
         }
 
-        .stat-card .icon {
-            font-size: 27px;
-            margin-bottom: 12px;
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(73, 50, 59, 0.07);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon.pink {
+            background: #fce6ee;
+            color: #bd416f;
+        }
+
+        .stat-icon.green {
+            background: #e1f5e8;
+            color: #26834a;
+        }
+
+        .stat-icon.orange {
+            background: #fff3e4;
+            color: #c98225;
+        }
+
+        .stat-icon.archive {
+            background: #eee9f8;
+            color: #8061ad;
         }
 
         .stat-card h2 {
-            color: #ec407a;
-            font-size: 27px;
+            color: #49323b;
+            font-size: 26px;
+            font-weight: 700;
         }
 
         .stat-card p {
-            color: #a17c89;
-            font-size: 13px;
-            margin-top: 6px;
+            color: #927b85;
+            font-size: 12px;
+            margin-top: 5px;
         }
 
-        .content {
+        .content-box {
             background: white;
             padding: 25px;
+            border: 1px solid #f0e3e8;
             border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(180,90,120,.07);
+            box-shadow: 0 5px 20px rgba(73, 50, 59, 0.05);
         }
 
         .top-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 18px;
             flex-wrap: wrap;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
-        .top-content p {
-            color: #a17c89;
-            margin-top: 7px;
+        .content-title h2 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .content-title p {
+            color: #927b85;
             font-size: 13px;
         }
 
-        .search-form {
+        .top-actions {
             display: flex;
-            gap: 10px;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .search-form input {
-            padding: 11px 15px;
-            border: 1px solid #f0cbd9;
-            border-radius: 10px;
+        .search-box {
+            position: relative;
+            width: 290px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bd416f;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 42px;
+            padding: 0 15px 0 40px;
+            border: 1px solid #eadde2;
+            border-radius: 11px;
             outline: none;
-            min-width: 230px;
+            background: #fff;
+            color: #49323b;
+            font-family: inherit;
+            font-size: 12px;
+            transition: 0.2s;
         }
 
-        .search-form input:focus {
-            border-color: #ec407a;
+        .search-box input::placeholder {
+            color: #ad9aa2;
+        }
+
+        .search-box input:focus {
+            border-color: #df6793;
+            box-shadow: 0 0 0 3px rgba(223, 103, 147, 0.10);
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             border: none;
-            padding: 11px 17px;
+            padding: 11px 16px;
             border-radius: 10px;
             text-decoration: none;
-            font-weight: bold;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
         }
 
-        .btn-search {
-            background: #ec407a;
-            color: white;
+        .btn-archive {
+            background: #fff4e5;
+            color: #a66b16;
+            border: 1px solid #f5e1c2;
         }
 
-        .btn-search:hover {
-            background: #d63370;
+        .btn-archive:hover {
+            background: #f8e6c9;
+            transform: translateY(-2px);
         }
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
+            border: 1px solid #f0e3e8;
+            border-radius: 14px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 1050px;
         }
 
         th {
             background: #fff0f5;
-            color: #d63370;
-            padding: 15px;
+            color: #bd416f;
             text-align: left;
-            font-size: 13px;
+            padding: 16px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         td {
-            padding: 15px;
-            border-bottom: 1px solid #f8e5ec;
-            font-size: 13px;
+            padding: 16px 15px;
+            border-bottom: 1px solid #f0e3e8;
+            font-size: 12px;
+            color: #69545d;
+            vertical-align: middle;
         }
 
-        tbody tr:hover {
-            background: #fffafd;
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background: #fff8fa;
         }
 
         .store-name {
-            font-weight: bold;
-            color: #593b45;
+            font-weight: 600;
+            color: #49323b;
+            font-size: 13px;
         }
 
         .store-address {
-            color: #a17c89;
+            color: #927b85;
             font-size: 11px;
             margin-top: 5px;
-            max-width: 200px;
+            max-width: 210px;
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .status {
-            display: inline-block;
-            padding: 7px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
             border-radius: 20px;
             font-size: 11px;
-            font-weight: bold;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .approved {
@@ -258,8 +487,8 @@
         }
 
         .pending {
-            background: #fff2d8;
-            color: #b77b18;
+            background: #fff3e4;
+            color: #c98225;
         }
 
         .rejected {
@@ -267,77 +496,145 @@
             color: #c43b3b;
         }
 
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .btn-detail,
+        .btn-edit,
+        .btn-row-archive {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 11px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
         .btn-detail {
-            background: #fce0eb;
-            color: #d63370;
+            border: 1px solid #f5d5e1;
+            color: #c45b82;
+            background: #fff4f7;
         }
 
         .btn-detail:hover {
-            background: #ec407a;
+            background: #bd416f;
+            border-color: #bd416f;
             color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit {
+            border: 1px solid #cfe5fa;
+            color: #3478ae;
+            background: #eff7ff;
+        }
+
+        .btn-edit:hover {
+            background: #3478ae;
+            border-color: #3478ae;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-row-archive {
+            border: 1px solid #f5e1c2;
+            color: #a66b16;
+            background: #fff4e5;
+        }
+
+        .btn-row-archive:hover {
+            background: #a66b16;
+            border-color: #a66b16;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .archive-form {
+            display: inline-flex;
+            margin: 0;
         }
 
         .empty {
             text-align: center;
-            padding: 35px;
-            color: #a17c89;
+            padding: 40px 20px;
+            color: #927b85;
+            font-size: 13px;
         }
 
-        /* Pesan ketika pencarian tidak menemukan data */
+        .empty i {
+            display: block;
+            font-size: 30px;
+            color: #bd416f;
+            margin-bottom: 12px;
+        }
+
         .no-results {
             text-align: center;
-            padding: 55px 20px;
-            background: #fffafd;
-            border: 1px dashed #f0b8cd;
+            padding: 50px 20px;
+            background: #fff9fb;
+            border: 1px dashed #f0bfd1;
             border-radius: 15px;
             margin-top: 10px;
         }
 
         .no-results-icon {
-            width: 75px;
-            height: 75px;
-            background: #fce0eb;
-            color: #ec407a;
+            width: 68px;
+            height: 68px;
+            background: #fce6ee;
+            color: #bd416f;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-            margin: 0 auto 18px;
+            font-size: 25px;
+            margin: 0 auto 16px;
         }
 
         .no-results h3 {
-            color: #593b45;
-            font-size: 20px;
-            margin-bottom: 10px;
+            color: #49323b;
+            font-size: 18px;
+            margin-bottom: 8px;
         }
 
         .no-results p {
-            color: #a17c89;
-            font-size: 14px;
+            color: #927b85;
+            font-size: 13px;
             line-height: 1.7;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .search-keyword {
-            color: #ec407a;
-            font-weight: bold;
+            color: #bd416f;
+            font-weight: 600;
         }
 
         .btn-reset {
-            display: inline-block;
-            background: #ec407a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #bd416f;
             color: white;
-            padding: 12px 20px;
+            padding: 11px 18px;
             border-radius: 10px;
             text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            transition: 0.3s;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
         .btn-reset:hover {
-            background: #d63370;
+            background: #a93260;
             transform: translateY(-2px);
         }
 
@@ -346,53 +643,60 @@
         }
 
         .alert {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             padding: 15px 20px;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 20px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .alert-success {
             background: #e1f5e8;
             color: #26834a;
+            border: 1px solid #b8e5c7;
         }
 
-        .logout-form {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #f3dce5;
-        }
-
-        .logout-button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: #fff0f5;
-            color: #d63370;
-            font-size: 15px;
-            font-weight: bold;
-            text-align: left;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .logout-button:hover {
-            background: #ec407a;
-            color: white;
-        }
-
-        @media(max-width: 900px) {
+        @media (max-width: 1200px) {
             .stats {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media(max-width: 700px) {
+        @media (max-width: 1000px) {
             .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+                padding: 25px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .search-box {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: relative;
                 width: 100%;
                 height: auto;
-                position: relative;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
             }
 
             .main {
@@ -403,20 +707,31 @@
             .header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 15px;
             }
 
-            .welcome-icon {
-                font-size: 35px;
+            .stats {
+                grid-template-columns: 1fr;
             }
 
-            .search-form {
+            .welcome {
+                padding: 25px;
+            }
+
+            .content-box {
+                padding: 18px;
+            }
+
+            .top-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
                 width: 100%;
             }
 
-            .search-form input {
-                min-width: 0;
-                width: 100%;
+            .btn-archive {
+                justify-content: center;
             }
         }
     </style>
@@ -424,227 +739,310 @@
 
 <body>
 
-<aside class="sidebar">
-    <div class="logo">🍰 DessertBloom</div>
+    <aside class="sidebar">
 
-    <nav class="menu">
-        <a href="{{ route('admin.dashboard') }}">
-            <i class="fa-solid fa-house"></i>
-            <span>Dashboard</span>
-        </a>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
 
-        <a href="{{ route('admin.registrations.index') }}">
-            <i class="fa-solid fa-file-circle-check"></i>
-            <span>Pendaftaran Toko</span>
-        </a>
-
-        <a href="{{ route('admin.owners.index') }}">
-            <i class="fa-solid fa-users"></i>
-            <span>Akun Pemilik Toko</span>
-        </a>
-
-        <a href="{{ route('admin.stores.index') }}" class="active">
-            <i class="fa-solid fa-store"></i>
-            <span>Data Toko</span>
-        </a>
-
-        <a href="{{ route('admin.profile.index') }}">
-            <i class="fa-solid fa-user-circle"></i>
-            <span>Profil Admin</span>
-        </a>
-    </nav>
-
-    <form action="{{ route('logout') }}" method="POST" class="logout-form">
-        @csrf
-
-        <button type="submit" class="logout-button">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Logout
-        </button>
-    </form>
-</aside>
-
-<main class="main">
-
-    <header class="header">
-        <div>
-            <h1>Kelola Data Toko</h1>
-            <p>Kelola seluruh toko yang terdaftar di platform DessertBloom.</p>
-        </div>
-
-        <div class="admin-badge">
-            👤 {{ auth()->user()->name }}
-        </div>
-    </header>
-
-    @if(session('success'))
-        <div class="alert alert-success">
-            ✓ {{ session('success') }}
-        </div>
-    @endif
-
-    <section class="welcome">
-        <div>
-            <h2>Selamat Datang di Data Toko! 🍓</h2>
-            <p>Pantau informasi dan status seluruh toko dessert yang terdaftar di DessertBloom.</p>
-        </div>
-
-        <div class="welcome-icon">🧁</div>
-    </section>
-
-    <section class="stats">
-
-        <div class="stat-card">
-            <div class="icon">🏪</div>
-            <h2>{{ $totalStores }}</h2>
-            <p>Total Toko Terdaftar</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="icon">✅</div>
-            <h2>{{ $approvedStores }}</h2>
-            <p>Toko Disetujui</p>
-        </div>
-
-        <div class="stat-card">
-            <div class="icon">⏳</div>
-            <h2>{{ $pendingStores }}</h2>
-            <p>Toko Menunggu Persetujuan</p>
-        </div>
-
-    </section>
-
-    <section class="content">
-
-        <div class="top-content">
             <div>
-                <h3>Daftar Seluruh Toko</h3>
-
-                <p>
-                    @if($search !== '')
-                        Hasil pencarian: {{ $stores->total() }} toko
-                    @else
-                        Total toko: {{ $stores->total() }}
-                    @endif
-                </p>
+                <div class="brand-name">DessertBloom</div>
+                <div class="brand-subtitle">Admin Panel</div>
             </div>
-
-            <form action="{{ route('admin.stores.index') }}"
-                  method="GET"
-                  class="search-form">
-
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Cari nama toko atau pemilik..."
-                    value="{{ $search }}"
-                >
-
-                <button type="submit" class="btn btn-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    Cari
-                </button>
-            </form>
         </div>
 
-        @if($stores->count() > 0)
+        <div class="menu-label">Menu Utama</div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Informasi Toko</th>
-                            <th>Nama Pemilik</th>
-                            <th>Telepon</th>
-                            <th>Status</th>
-                            <th>Tanggal Daftar</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+        <nav class="menu">
+            <a href="{{ route('admin.dashboard') }}">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
 
-                    <tbody>
-                        @foreach($stores as $index => $store)
-                            <tr>
-                                <td>{{ $stores->firstItem() + $index }}</td>
+            <a href="{{ route('admin.registrations.index') }}">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Pendaftaran Toko</span>
+            </a>
 
-                                <td>
-                                    <div class="store-name">
-                                        {{ $store->store_name }}
-                                    </div>
+            <a href="{{ route('admin.owners.index') }}">
+                <i class="fa-solid fa-users"></i>
+                <span>Akun Pemilik Toko</span>
+            </a>
 
-                                    <div class="store-address">
-                                        {{ $store->address }}
-                                    </div>
-                                </td>
+            <a href="{{ route('admin.stores.index') }}" class="active">
+                <i class="fa-solid fa-store"></i>
+                <span>Data Toko</span>
+            </a>
 
-                                <td>{{ $store->owner_name }}</td>
+            <a href="{{ route('admin.profile.index') }}">
+                <i class="fa-solid fa-user-circle"></i>
+                <span>Profil Admin</span>
+            </a>
+        </nav>
 
-                                <td>{{ $store->phone }}</td>
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
+            @csrf
+            <button type="submit" class="logout-button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </form>
 
-                                <td>
-                                    @if($store->status === 'approved')
-                                        <span class="status approved">Disetujui</span>
-                                    @elseif($store->status === 'pending')
-                                        <span class="status pending">Menunggu</span>
-                                    @else
-                                        <span class="status rejected">Ditolak</span>
-                                    @endif
-                                </td>
+    </aside>
 
-                                <td>{{ $store->created_at->format('d-m-Y') }}</td>
+    <main class="main">
 
-                                <td>
-                                    <a href="{{ route('admin.stores.show', $store->id) }}"
-                                       class="btn btn-detail">
-                                        Detail
-                                    </a>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        <header class="header">
+            <div>
+                <h1>Kelola Data Toko</h1>
+                <p>Kelola seluruh toko yang terdaftar di platform DessertBloom.</p>
             </div>
 
-            <div class="pagination">
-                {{ $stores->links() }}
-            </div>
-
-        @elseif($search !== '')
-
-            <div class="no-results">
-                <div class="no-results-icon">
-                    <i class="fa-solid fa-store-slash"></i>
+            <div class="admin-badge">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
                 </div>
 
-                <h3>Data Tidak Ditemukan</h3>
-
-                <p>
-                    Maaf, toko dengan kata kunci
-                    <span class="search-keyword">"{{ $search }}"</span>
-                    tidak ditemukan.<br>
-                    Silakan periksa kembali kata kunci pencarian kamu.
-                </p>
-
-                <a href="{{ route('admin.stores.index') }}" class="btn-reset">
-                    <i class="fa-solid fa-rotate-left"></i>
-                    Tampilkan Semua Toko
-                </a>
+                <div>
+                    <div class="admin-name">{{ auth()->user()->name }}</div>
+                    <div class="admin-role">Administrator</div>
+                </div>
             </div>
+        </header>
 
-        @else
-
-            <div class="empty">
-                <i class="fa-solid fa-store" style="font-size: 35px; margin-bottom: 15px;"></i>
-                <br>
-                Belum ada data toko yang terdaftar.
+        @if(session('success'))
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ session('success') }}
             </div>
-
         @endif
 
-    </section>
+        <section class="welcome">
+            <h2>Kelola Data Toko</h2>
+            <p>
+                Pantau informasi, aktivitas, dan status seluruh toko dessert
+                yang terdaftar di platform DessertBloom.
+            </p>
+        </section>
 
-</main>
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon pink">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h2>{{ $totalStores }}</h2>
+                <p>Total Toko Aktif</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2>{{ $approvedStores }}</h2>
+                <p>Toko Disetujui</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h2>{{ $pendingStores }}</h2>
+                <p>Toko Menunggu Persetujuan</p>
+            </div>
+
+            {{-- STATISTIK TOKO DIARSIPKAN --}}
+            <div class="stat-card">
+                <div class="stat-icon archive">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+                <h2>{{ $archivedStores }}</h2>
+                <p>Toko Diarsipkan</p>
+            </div>
+
+        </section>
+
+        <section class="content-box">
+
+            <div class="top-content">
+                <div class="content-title">
+                    <h2>Daftar Toko Aktif</h2>
+
+                    <p id="total-info">
+                        @if($search !== '')
+                            Hasil pencarian: {{ $stores->total() }} toko
+                        @else
+                            Total toko aktif: {{ $stores->total() }}
+                        @endif
+                    </p>
+                </div>
+
+                <div class="top-actions">
+
+                    <a href="{{ route('admin.stores.archived') }}" class="btn btn-archive">
+                        <i class="fa-solid fa-box-archive"></i>
+                        Arsip Toko
+                    </a>
+
+                    <form action="{{ route('admin.stores.index') }}"
+                          method="GET"
+                          class="search-box"
+                          id="searchForm">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="searchInput"
+                            placeholder="Cari nama toko atau pemilik..."
+                            value="{{ $search }}"
+                            autocomplete="off"
+                        >
+                    </form>
+
+                </div>
+            </div>
+
+            @if($stores->count() > 0)
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Informasi Toko</th>
+                                <th>Nama Pemilik</th>
+                                <th>Telepon</th>
+                                <th>Status</th>
+                                <th>Tanggal Daftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach($stores as $index => $store)
+                                <tr>
+                                    <td>{{ $stores->firstItem() + $index }}</td>
+
+                                    <td>
+                                        <div class="store-name">{{ $store->store_name }}</div>
+                                        <div class="store-address">{{ $store->address }}</div>
+                                    </td>
+
+                                    <td>{{ $store->owner_name }}</td>
+                                    <td>{{ $store->phone }}</td>
+
+                                    <td>
+                                        @if($store->status === 'approved')
+                                            <span class="status approved">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                Disetujui
+                                            </span>
+                                        @elseif($store->status === 'pending')
+                                            <span class="status pending">
+                                                <i class="fa-solid fa-clock"></i>
+                                                Menunggu
+                                            </span>
+                                        @else
+                                            <span class="status rejected">
+                                                <i class="fa-solid fa-circle-xmark"></i>
+                                                Ditolak
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <td>{{ $store->created_at->format('d-m-Y') }}</td>
+
+                                    <td>
+                                        <div class="action-buttons">
+
+                                            <a href="{{ route('admin.stores.show', $store->id) }}"
+                                               class="btn-detail">
+                                                <i class="fa-solid fa-eye"></i>
+                                                Detail
+                                            </a>
+
+                                            <a href="{{ route('admin.stores.edit', $store->id) }}"
+                                               class="btn-edit">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                Edit
+                                            </a>
+
+                                            <form action="{{ route('admin.stores.destroy', $store->id) }}"
+                                                  method="POST"
+                                                  class="archive-form"
+                                                  onsubmit="return confirm('Apakah Anda yakin ingin mengarsipkan toko {{ addslashes($store->store_name) }}?')">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit" class="btn-row-archive">
+                                                    <i class="fa-solid fa-box-archive"></i>
+                                                    Arsip
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    {{ $stores->links() }}
+                </div>
+
+            @elseif($search !== '')
+
+                <div class="no-results">
+                    <div class="no-results-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>Data Tidak Ditemukan</h3>
+
+                    <p>
+                        Toko dengan kata kunci
+                        <span class="search-keyword">"{{ $search }}"</span>
+                        tidak ditemukan. Silakan coba kata kunci lainnya.
+                    </p>
+
+                    <a href="{{ route('admin.stores.index') }}" class="btn-reset">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Tampilkan Semua Toko
+                    </a>
+                </div>
+
+            @else
+
+                <div class="empty">
+                    <i class="fa-solid fa-store"></i>
+                    Belum ada data toko aktif.
+                </div>
+
+            @endif
+
+        </section>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const searchForm = document.getElementById('searchForm');
+
+        let searchTimer;
+
+        searchInput.addEventListener('input', function () {
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(function () {
+                searchForm.submit();
+            }, 500);
+        });
+    </script>
 
 </body>
 </html>
