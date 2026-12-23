@@ -62,7 +62,11 @@ class PelangganController extends Controller
             ->where('u.is_active', true)
             ->first();
 
-        abort_if(!$store, 404, 'Toko tidak ditemukan atau belum disetujui.');
+        abort_if(
+            !$store,
+            404,
+            'Toko tidak tersedia atau sedang dinonaktifkan.'
+        );
 
         $store->products = DB::table('products')
             ->where('store_id', $store->id)
@@ -107,7 +111,7 @@ class PelangganController extends Controller
         abort_if(
             !$store,
             404,
-            'Toko tidak ditemukan atau belum disetujui.'
+            'Toko tidak tersedia atau sedang dinonaktifkan.'
         );
 
         $store->products = DB::table('products')
@@ -150,7 +154,11 @@ class PelangganController extends Controller
             )
             ->first();
 
-        abort_if(!$product, 404, 'Produk tidak ditemukan.');
+        abort_if(
+            !$product,
+            404,
+            'Produk tidak tersedia atau toko sedang dinonaktifkan.'
+        );
 
         return view('pelanggan.detail-produk', compact('product'));
     }
@@ -179,8 +187,17 @@ class PelangganController extends Controller
             )
             ->first();
 
-        abort_if(!$product, 404, 'Produk tidak ditemukan.');
-        abort_if($product->stock < 1, 404, 'Stok produk sedang habis.');
+        abort_if(
+            !$product,
+            404,
+            'Produk tidak tersedia atau toko sedang dinonaktifkan.'
+        );
+
+        abort_if(
+            $product->stock < 1,
+            404,
+            'Stok produk sedang habis.'
+        );
 
         // Biaya pengiriman mengikuti pengaturan masing-masing toko.
         $shippingFee = $product->shipping_fee;
