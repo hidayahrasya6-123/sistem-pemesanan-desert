@@ -184,12 +184,6 @@
             margin-top: 5px;
         }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
         /* ADMIN PROFILE */
 
         .admin-badge {
@@ -327,7 +321,7 @@
             max-width: 100%;
         }
 
-        .search-box i {
+        .search-box > i {
             position: absolute;
             left: 15px;
             top: 50%;
@@ -342,7 +336,7 @@
             border: 1px solid #f0dce4;
             border-radius: 11px;
             outline: none;
-            font-family: 'Poppins', sans-serif;
+            font-family: inherit;
             font-size: 12px;
             color: #49323b;
             background: #fff;
@@ -378,9 +372,11 @@
         .search-info {
             font-size: 12px;
             color: #927b85;
-            margin-top: 10px;
+            margin-bottom: 10px;
             display: none;
         }
+
+        /* TABLE */
 
         .table-wrapper {
             width: 100%;
@@ -482,32 +478,19 @@
 
         .btn-detail:active {
             background: #a93260;
-            border-color: #a93260;
             transform: translateY(0);
         }
 
         /* EMPTY STATE */
 
-        .empty {
-            text-align: center;
-            padding: 35px 20px;
-            color: #927b85;
-        }
-
-        .empty i {
-            display: block;
-            font-size: 30px;
-            color: #bd416f;
-            margin-bottom: 12px;
-        }
-
+        .empty,
         .no-results {
-            display: none;
             text-align: center;
             padding: 35px 20px;
             color: #927b85;
         }
 
+        .empty i,
         .no-results i {
             display: block;
             font-size: 30px;
@@ -601,30 +584,28 @@
 
         <nav class="menu">
 
-            <a href="{{ route('admin.dashboard') }}">
+            <a href="{{ route('admin.dashboard') }}"
+               class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Dashboard</span>
+
             </a>
 
-            <a href="{{ route('admin.registrations.index') }}"
-               class="active">
-                <i class="fa-solid fa-file-circle-check"></i>
-                <span>Pendaftaran Toko</span>
-            </a>
+            <a href="{{ route('admin.manajemen-toko.index') }}"
+               class="{{ request()->routeIs('admin.manajemen-toko.*') ? 'active' : '' }}">
 
-            <a href="{{ route('admin.owners.index') }}">
-                <i class="fa-solid fa-users"></i>
-                <span>Akun Pemilik Toko</span>
-            </a>
-
-            <a href="{{ route('admin.stores.index') }}">
                 <i class="fa-solid fa-store"></i>
-                <span>Data Toko</span>
+                <span>Manajemen Toko</span>
+
             </a>
 
-            <a href="{{ route('admin.profile.index') }}">
+            <a href="{{ route('admin.profile.index') }}"
+               class="{{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
+
                 <i class="fa-solid fa-user-circle"></i>
                 <span>Profil Admin</span>
+
             </a>
 
         </nav>
@@ -648,38 +629,27 @@
 
     <main class="main">
 
-        {{-- HEADER --}}
-
         <header class="header">
 
             <div>
                 <h1>Pendaftaran Toko</h1>
-
-                <p>
-                    Kelola permohonan pendaftaran toko dessert.
-                </p>
+                <p>Kelola permohonan pendaftaran toko dessert.</p>
             </div>
 
-            {{-- ADMIN PROFILE --}}
+            <div class="admin-badge">
 
-            <div class="header-right">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
 
-                <div class="admin-badge">
+                <div>
 
-                    <div class="admin-avatar">
-                        <i class="fa-solid fa-user-shield"></i>
+                    <div class="admin-name">
+                        {{ auth()->user()->name }}
                     </div>
 
-                    <div>
-
-                        <div class="admin-name">
-                            {{ auth()->user()->name }}
-                        </div>
-
-                        <div class="admin-role">
-                            Administrator
-                        </div>
-
+                    <div class="admin-role">
+                        Administrator
                     </div>
 
                 </div>
@@ -693,11 +663,8 @@
         @if(session('success'))
 
             <div class="alert alert-success">
-
                 <i class="fa-solid fa-circle-check"></i>
-
                 {{ session('success') }}
-
             </div>
 
         @endif
@@ -707,11 +674,8 @@
         @if(session('error'))
 
             <div class="alert alert-error">
-
                 <i class="fa-solid fa-circle-exclamation"></i>
-
                 {{ session('error') }}
-
             </div>
 
         @endif
@@ -793,7 +757,7 @@
 
                     <tbody id="registrationTable">
 
-                        @forelse($registrations as $registration)
+                        @forelse($registrations ?? [] as $registration)
 
                             <tr class="registration-row">
 
@@ -822,14 +786,25 @@
                                     <span class="status {{ $registration->status }}">
 
                                         @if($registration->status == 'pending')
-                                            <i class="fa-solid fa-clock"></i>
-                                        @elseif($registration->status == 'approved')
-                                            <i class="fa-solid fa-circle-check"></i>
-                                        @elseif($registration->status == 'rejected')
-                                            <i class="fa-solid fa-circle-xmark"></i>
-                                        @endif
 
-                                        {{ ucfirst($registration->status) }}
+                                            <i class="fa-solid fa-clock"></i>
+                                            Pending
+
+                                        @elseif($registration->status == 'approved')
+
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Approved
+
+                                        @elseif($registration->status == 'rejected')
+
+                                            <i class="fa-solid fa-circle-xmark"></i>
+                                            Rejected
+
+                                        @else
+
+                                            {{ ucfirst($registration->status) }}
+
+                                        @endif
 
                                     </span>
 
@@ -837,7 +812,7 @@
 
                                 <td>
 
-                                    <a href="{{ route('admin.registrations.show', $registration->id) }}"
+                                    <a href="{{ route('admin.manajemen-toko.show', $registration->id) }}"
                                        class="btn-detail">
 
                                         <i class="fa-solid fa-eye"></i>
@@ -892,7 +867,6 @@
     {{-- JAVASCRIPT PENCARIAN --}}
 
     <script>
-
         document.addEventListener('DOMContentLoaded', function () {
 
             const searchInput = document.getElementById('searchRegistration');
@@ -939,7 +913,6 @@
                 } else {
 
                     searchInfo.style.display = 'none';
-
                     clearButton.style.display = 'none';
 
                 }
@@ -947,8 +920,6 @@
                 if (visibleCount === 0 && totalRows > 0) {
 
                     noResults.style.display = 'table-row';
-
-                    noResults.querySelector('td').style.display = 'table-cell';
 
                 } else {
 
@@ -971,7 +942,6 @@
             });
 
         });
-
     </script>
 
 </body>

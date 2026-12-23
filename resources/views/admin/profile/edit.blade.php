@@ -680,31 +680,36 @@
     <div class="menu-label">Menu Utama</div>
 
     <nav class="menu">
-        <a href="{{ route('admin.dashboard') }}">
-            <i class="fa-solid fa-chart-pie"></i>
-            <span>Dashboard</span>
-        </a>
 
-        <a href="{{ route('admin.registrations.index') }}">
-            <i class="fa-solid fa-file-circle-check"></i>
-            <span>Pendaftaran Toko</span>
-        </a>
+    <a href="{{ route('admin.dashboard') }}">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+    </a>
 
-        <a href="{{ route('admin.owners.index') }}">
-            <i class="fa-solid fa-users"></i>
-            <span>Akun Pemilik Toko</span>
-        </a>
+    <a href="{{ route('admin.manajemen-toko.index', ['tab' => 'stores']) }}">
+        <i class="fa-solid fa-store"></i>
+        <span>Manajemen Toko</span>
+    </a>
 
-        <a href="{{ route('admin.stores.index') }}">
-            <i class="fa-solid fa-store"></i>
-            <span>Data Toko</span>
-        </a>
+    <a href="{{ route('admin.pesanan.index') }}"
+   class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}">
 
-        <a href="{{ route('admin.profile.index') }}" class="active">
-            <i class="fa-solid fa-user-circle"></i>
-            <span>Profil Admin</span>
-        </a>
-    </nav>
+    <i class="fa-solid fa-receipt"></i>
+    <span>Pesanan</span>
+
+</a>
+
+<a href="{{ route('admin.ranking.index') }}"
+   class="{{ request()->routeIs('admin.ranking.*') ? 'active' : '' }}">
+    <i class="fas fa-trophy"></i>
+    <span>Ranking</span>
+</a>
+    <a href="{{ route('admin.profile.index') }}" class="active">
+        <i class="fa-solid fa-user-circle"></i>
+        <span>Profil Admin</span>
+    </a>
+
+</nav>
 
     <form action="{{ route('logout') }}" method="POST" class="logout-form">
         @csrf

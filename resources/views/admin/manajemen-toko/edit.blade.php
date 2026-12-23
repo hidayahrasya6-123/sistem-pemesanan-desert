@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fffaf5">
-    <title>Edit Data Toko | DessertBloom</title>
+
+    <title>Edit Toko | DessertBloom</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,33 +222,6 @@
             color: #927b85;
         }
 
-        /* BREADCRUMB */
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            flex-wrap: wrap;
-            margin-bottom: 22px;
-            font-size: 13px;
-            color: #a18b94;
-        }
-
-        .breadcrumb a {
-            color: #bd416f;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .breadcrumb a:hover {
-            color: #a93260;
-        }
-
-        .breadcrumb i {
-            font-size: 10px;
-            color: #c6b3bb;
-        }
-
         /* WELCOME */
 
         .welcome {
@@ -271,6 +244,7 @@
             background: rgba(255, 255, 255, 0.08);
             right: -50px;
             top: -90px;
+            pointer-events: none;
         }
 
         .welcome h2 {
@@ -577,6 +551,7 @@
     <aside class="sidebar">
 
         <div class="brand">
+
             <div class="brand-icon">
                 <i class="fa-solid fa-cake-candles"></i>
             </div>
@@ -585,6 +560,7 @@
                 <div class="brand-name">DessertBloom</div>
                 <div class="brand-subtitle">Admin Panel</div>
             </div>
+
         </div>
 
         <div class="menu-label">Menu Utama</div>
@@ -596,20 +572,25 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="{{ route('admin.registrations.index') }}">
-                <i class="fa-solid fa-file-circle-check"></i>
-                <span>Pendaftaran Toko</span>
-            </a>
+            <a href="{{ route('admin.manajemen-toko.index', ['tab' => 'stores']) }}"
+               class="active">
 
-            <a href="{{ route('admin.owners.index') }}">
-                <i class="fa-solid fa-users"></i>
-                <span>Akun Pemilik Toko</span>
-            </a>
-
-            <a href="{{ route('admin.stores.index') }}" class="active">
                 <i class="fa-solid fa-store"></i>
-                <span>Data Toko</span>
+                <span>Manajemen Toko</span>
+
             </a>
+            <a href="{{ route('admin.pesanan.index') }}"
+   class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}">
+
+    <i class="fa-solid fa-receipt"></i>
+    <span>Pesanan</span>
+
+</a>
+<a href="{{ route('admin.ranking.index') }}"
+   class="{{ request()->routeIs('admin.ranking.*') ? 'active' : '' }}">
+    <i class="fas fa-trophy"></i>
+    <span>Ranking</span>
+</a>
 
             <a href="{{ route('admin.profile.index') }}">
                 <i class="fa-solid fa-user-circle"></i>
@@ -642,11 +623,12 @@
         <header class="header">
 
             <div>
-                <h1>Edit Data Toko</h1>
+                <h1>Edit Toko</h1>
                 <p>Perbarui informasi toko yang terdaftar di DessertBloom.</p>
             </div>
 
             <div class="header-right">
+
                 <div class="admin-badge">
 
                     <div class="admin-avatar">
@@ -654,6 +636,7 @@
                     </div>
 
                     <div>
+
                         <div class="admin-name">
                             {{ auth()->user()->name }}
                         </div>
@@ -661,30 +644,28 @@
                         <div class="admin-role">
                             Administrator
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
 
         </header>
 
-        {{-- BREADCRUMB --}}
-
-        <div class="breadcrumb">
-            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <i class="fa-solid fa-chevron-right"></i>
-            <a href="{{ route('admin.stores.index') }}">Data Toko</a>
-            <i class="fa-solid fa-chevron-right"></i>
-            <span>Edit Toko</span>
-        </div>
-
         {{-- ERROR VALIDASI --}}
 
         @if($errors->any())
+
             <div class="alert alert-error">
+
                 <i class="fa-solid fa-circle-exclamation"></i>
-                Terdapat kesalahan pada pengisian data. Periksa kembali formulir.
+
+                Terdapat kesalahan pada pengisian data.
+                Periksa kembali formulir.
+
             </div>
+
         @endif
 
         {{-- WELCOME SECTION --}}
@@ -718,18 +699,23 @@
             </div>
 
             <p class="form-description">
+
                 Toko yang sedang diedit:
                 <strong>{{ $store->store_name }}</strong>.
+
                 Kolom bertanda bintang wajib diisi.
+
             </p>
 
-            <form action="{{ route('admin.stores.update', $store->id) }}"
+            <form action="{{ route('admin.manajemen-toko.update', $store->id) }}"
                   method="POST">
 
                 @csrf
                 @method('PUT')
 
                 <div class="form-grid">
+
+                    {{-- NAMA TOKO --}}
 
                     <div class="form-group">
 
@@ -751,6 +737,8 @@
 
                     </div>
 
+                    {{-- NAMA PEMILIK --}}
+
                     <div class="form-group">
 
                         <label for="owner_name">
@@ -771,7 +759,9 @@
 
                     </div>
 
-                    <div class="form-group">
+                    {{-- NOMOR TELEPON --}}
+
+                    <div class="form-group full-width">
 
                         <label for="phone">
                             Nomor Telepon <span class="required">*</span>
@@ -791,6 +781,8 @@
 
                     </div>
 
+                    {{-- ALAMAT TOKO --}}
+
                     <div class="form-group full-width">
 
                         <label for="address">
@@ -807,6 +799,8 @@
                         @enderror
 
                     </div>
+
+                    {{-- DESKRIPSI TOKO --}}
 
                     <div class="form-group full-width">
 
@@ -830,9 +824,11 @@
 
                 </div>
 
+                {{-- BUTTON --}}
+
                 <div class="button-group">
 
-                    <a href="{{ route('admin.stores.index') }}"
+                    <a href="{{ route('admin.manajemen-toko.index', ['tab' => 'stores']) }}"
                        class="btn btn-back">
 
                         <i class="fa-solid fa-arrow-left"></i>

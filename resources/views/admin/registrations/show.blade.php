@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -26,7 +25,7 @@
             color: #49323b;
         }
 
-        /* SIDEBAR - SAMA DENGAN HALAMAN PENDAFTARAN */
+        /* SIDEBAR ADMIN */
 
         .sidebar {
             position: fixed;
@@ -61,6 +60,7 @@
             align-items: center;
             justify-content: center;
             font-size: 21px;
+            flex-shrink: 0;
         }
 
         .brand-name {
@@ -227,27 +227,27 @@
         /* BACK BUTTON */
 
         .back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 11px 17px;
-    background: #bd416f;
-    color: white;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 22px;
-    transition: 0.2s;
-    box-shadow: 0 4px 12px rgba(189, 65, 111, 0.12);
-}
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 17px;
+            background: #bd416f;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(189, 65, 111, 0.12);
+        }
 
-.back:hover {
-    background: #a93260;
-    color: white;
-    transform: translateY(-2px);
-}
+        .back:hover {
+            background: #a93260;
+            color: white;
+            transform: translateY(-2px);
+        }
 
         /* WELCOME SECTION */
 
@@ -325,6 +325,7 @@
             align-items: center;
             justify-content: center;
             font-size: 17px;
+            flex-shrink: 0;
         }
 
         .card-header h3 {
@@ -571,19 +572,10 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="{{ route('admin.registrations.index') }}" class="active">
-                <i class="fa-solid fa-file-circle-check"></i>
-                <span>Pendaftaran Toko</span>
-            </a>
-
-            <a href="{{ route('admin.owners.index') }}">
-                <i class="fa-solid fa-users"></i>
-                <span>Akun Pemilik Toko</span>
-            </a>
-
-            <a href="{{ route('admin.stores.index') }}">
+            <a href="{{ route('admin.manajemen-toko.index') }}"
+               class="active">
                 <i class="fa-solid fa-store"></i>
-                <span>Data Toko</span>
+                <span>Manajemen Toko</span>
             </a>
 
             <a href="{{ route('admin.profile.index') }}">
@@ -630,6 +622,7 @@
                     </div>
 
                     <div>
+
                         <div class="admin-name">
                             {{ auth()->user()->name }}
                         </div>
@@ -637,6 +630,7 @@
                         <div class="admin-role">
                             Administrator
                         </div>
+
                     </div>
 
                 </div>
@@ -647,9 +641,12 @@
 
         {{-- TOMBOL KEMBALI --}}
 
-        <a href="{{ route('admin.registrations.index') }}" class="back">
+        <a href="{{ route('admin.manajemen-toko.index', ['tab' => $registration->status === 'rejected' ? 'rejected' : 'pending']) }}"
+           class="back">
+
             <i class="fa-solid fa-arrow-left"></i>
-            Kembali ke Daftar Pendaftaran
+            Kembali ke Manajemen Toko
+
         </a>
 
         {{-- WELCOME SECTION --}}
@@ -734,26 +731,35 @@
                 </div>
 
                 <div class="info">
+
                     <label>Status Pendaftaran</label>
 
                     <span class="status {{ $registration->status }}">
 
-                        @if ($registration->status === 'pending')
+                        @if($registration->status === 'pending')
+
                             <i class="fa-solid fa-clock"></i>
-                        @elseif ($registration->status === 'approved')
+                            Menunggu
+
+                        @elseif($registration->status === 'approved')
+
                             <i class="fa-solid fa-circle-check"></i>
-                        @elseif ($registration->status === 'rejected')
+                            Disetujui
+
+                        @elseif($registration->status === 'rejected')
+
                             <i class="fa-solid fa-circle-xmark"></i>
+                            Ditolak
+
                         @endif
 
-                        {{ ucfirst($registration->status) }}
-
                     </span>
+
                 </div>
 
                 {{-- CATATAN ADMIN --}}
 
-                @if ($registration->admin_notes)
+                @if($registration->admin_notes)
 
                     <div class="notes">
 
@@ -770,7 +776,7 @@
 
                 {{-- TOMBOL AKSI PENDAFTARAN --}}
 
-                @if ($registration->status === 'pending')
+                @if($registration->status === 'pending')
 
                     <div class="action-buttons">
 
