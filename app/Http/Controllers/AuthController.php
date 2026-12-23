@@ -15,58 +15,73 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'role' => 'required|in:admin,pemilik_toko',
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
         $credentials = $request->only('email', 'password');
 
+        // Memeriksa email dan password.
         if (!Auth::attempt($credentials)) {
             return back()
                 ->withErrors([
                     'email' => 'Email atau password yang kamu masukkan salah.',
                 ])
-                ->withInput($request->only('email', 'role'));
+                ->withInput($request->only('email'));
         }
 
         $user = Auth::user();
-
-        // Memastikan jenis akun sesuai pilihan login.
-        if ($user->role !== $request->role) {
-            Auth::logout();
-
-            return back()
-                ->withErrors([
-                    'email' => 'Jenis akun tidak sesuai dengan akun yang terdaftar.',
-                ])
-                ->withInput($request->only('email', 'role'));
-        }
 
         // Memastikan akun masih aktif.
         if (!$user->is_active) {
             Auth::logout();
 
-            $message = $user->role === 'pemilik_toko'
-                ? 'Akun pemilik toko Anda sedang dinonaktifkan oleh Admin. Toko Anda juga telah diarsipkan sehingga sementara waktu tidak dapat diakses. Silakan hubungi Admin untuk informasi lebih lanjut.'
-                : 'Akun Admin Anda sedang dinonaktifkan. Silakan hubungi administrator sistem.';
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            if ($user->role === 'pemilik_toko') {
+                $message = 'Akun pemilik toko Anda sedang dinonaktifkan oleh Admin. Silakan hubungi Admin untuk informasi lebih lanjut.';
+            } elseif ($user->role === 'pelanggan') {
+                $message = 'Akun pelanggan Anda sedang dinonaktifkan. Silakan hubungi Admin.';
+            } else {
+                $message = 'Akun Admin Anda sedang dinonaktifkan. Silakan hubungi administrator sistem.';
+            }
 
             return back()
                 ->withErrors([
                     'account_status' => $message,
                 ])
-                ->withInput($request->only('email', 'role'));
+                ->withInput($request->only('email'));
         }
 
-        // Perbarui session setelah login berhasil.
+        // Memperbarui session setelah login berhasil.
         $request->session()->regenerate();
 
-        // Arahkan sesuai jenis akun.
+        // LOGIN ADMIN
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('pemilik.dashboard');
+        // LOGIN PEMILIK TOKO
+        if ($user->role === 'pemilik_toko') {
+            return redirect()->route('pemilik.dashboard');
+        }
+
+        // LOGIN PELANGGAN
+        if ($user->role === 'pelanggan') {
+            return redirect()->intended('/beranda');
+        }
+
+        // Jika role tidak dikenali.
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')
+            ->withErrors([
+                'email' => 'Jenis akun tidak dikenali.',
+            ]);
     }
 
     public function logout(Request $request)

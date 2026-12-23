@@ -126,106 +126,10 @@
             margin-top: 2px;
         }
 
-        .error {
-            color: #d32f2f;
-            font-size: 11px;
-            margin-top: 7px;
-        }
-
-        /* ROLE */
-        .section-label {
-            display: block;
-            color: #59414b;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .role-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 13px;
-            margin-bottom: 10px;
-        }
-
-        .role-option input {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .role-card {
-            min-height: 112px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-align: center;
-            padding: 17px 10px;
-            border: 1.5px solid #f0dce5;
-            border-radius: 15px;
-            background: #fffdfd;
-            cursor: pointer;
-            transition: .25s ease;
-            color: #765b64;
-        }
-
-        .role-card .icon {
-            width: 43px;
-            height: 43px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 13px;
-            background: #fff0f5;
-            color: #d66b91;
-            font-size: 19px;
-            transition: .25s ease;
-        }
-
-        .role-card strong {
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .role-option:hover .role-card {
-            border-color: #df6793;
-            transform: translateY(-2px);
-        }
-
-        .role-option input:checked + .role-card {
-            border-color: #bd416f;
-            background: #fff4f7;
-            color: #bd416f;
-            box-shadow: 0 4px 14px rgba(189, 65, 111, .08);
-        }
-
-        .role-option input:checked + .role-card .icon {
-            background: #bd416f;
-            color: white;
-        }
-
-        .role-option input:focus-visible + .role-card {
-            outline: 2px solid #ec407a;
-            outline-offset: 3px;
-        }
-
-        .role-error {
-            display: none;
-            background: #fff0f0;
-            color: #c62828;
-            padding: 11px 13px;
-            border-radius: 10px;
-            font-size: 11px;
-            margin: 12px 0 17px;
-            border: 1px solid #ffcdd2;
-        }
-
-        .role-error.show {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .alert-success {
+            background: #effaf2;
+            color: #287d43;
+            border-color: #cdebd5;
         }
 
         /* FORM */
@@ -279,6 +183,7 @@
             padding-right: 48px;
         }
 
+        /* SHOW / HIDE PASSWORD */
         .toggle-password {
             position: absolute;
             right: 12px;
@@ -330,12 +235,70 @@
             transform: translateY(0);
         }
 
+        /* REGISTRASI PELANGGAN */
+        .register-section {
+            margin-top: 24px;
+            text-align: center;
+            padding: 18px;
+            border: 1px solid #f3dce6;
+            background: #fff7fa;
+            border-radius: 15px;
+        }
+
+        .register-section p {
+            font-size: 12px;
+            color: #806873;
+            margin-bottom: 12px;
+        }
+
+        .btn-register {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 15px;
+            border: 1px solid #df6793;
+            border-radius: 10px;
+            background: white;
+            color: #bd416f;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        .btn-register:hover {
+            background: #bd416f;
+            border-color: #bd416f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* KEMBALI KE BERANDA */
+        .back-home {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .back-home a {
+            color: #a18b94;
+            font-size: 12px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .back-home a:hover {
+            color: #bd416f;
+        }
+
         /* FOOTER */
         .footer {
             text-align: center;
             color: #ad929c;
             font-size: 10px;
-            margin-top: 27px;
+            margin-top: 22px;
             padding-top: 20px;
             border-top: 1px solid #f5e8ee;
         }
@@ -363,15 +326,6 @@
             .login-heading h2 {
                 font-size: 21px;
             }
-
-            .role-options {
-                gap: 9px;
-            }
-
-            .role-card {
-                min-height: 105px;
-                padding: 14px 7px;
-            }
         }
     </style>
 </head>
@@ -395,78 +349,39 @@
         <p>Silakan masuk menggunakan akun Anda untuk melanjutkan.</p>
     </div>
 
-    
-@if ($errors->any())
-    <div class="alert">
-        <i class="fa-solid fa-circle-exclamation"></i>
+    <!-- NOTIFIKASI REGISTRASI BERHASIL -->
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
 
-        <span>
-            @if ($errors->has('account_status'))
-                <strong>Informasi Status Akun</strong><br>
-                {{ $errors->first('account_status') }}
-            @else
-                {{ $errors->first() }}
-            @endif
-        </span>
-    </div>
-@endif
+    <!-- NOTIFIKASI ERROR -->
+    @if ($errors->any())
+        <div class="alert" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
 
+            <span>
+                @if ($errors->has('account_status'))
+                    <strong>Informasi Status Akun</strong><br>
+                    {{ $errors->first('account_status') }}
+                @else
+                    {{ $errors->first() }}
+                @endif
+            </span>
+        </div>
+    @endif
 
+    <!-- FORM LOGIN -->
     <form
         action="{{ route('login.process') }}"
         method="POST"
-        id="loginForm"
         autocomplete="off"
     >
         @csrf
 
-        <label class="section-label">Pilih Jenis Akun</label>
-
-        <div class="role-options">
-
-            <label class="role-option">
-                <input
-                    type="radio"
-                    name="role"
-                    value="admin"
-                    autocomplete="off"
-                >
-
-                <span class="role-card">
-                    <span class="icon">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </span>
-                    <strong>Admin Utama</strong>
-                </span>
-            </label>
-
-            <label class="role-option">
-                <input
-                    type="radio"
-                    name="role"
-                    value="pemilik_toko"
-                    autocomplete="off"
-                >
-
-                <span class="role-card">
-                    <span class="icon">
-                        <i class="fa-solid fa-store"></i>
-                    </span>
-                    <strong>Pemilik Toko</strong>
-                </span>
-            </label>
-
-        </div>
-
-        <div class="role-error" id="roleError" role="alert">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span>Silakan pilih jenis akun terlebih dahulu sebelum masuk.</span>
-        </div>
-
-        @error('role')
-            <p class="error">{{ $message }}</p>
-        @enderror
-
+        <!-- EMAIL -->
         <div class="form-group">
             <label for="email">
                 <i class="fa-solid fa-envelope"></i>
@@ -478,18 +393,15 @@
                     type="email"
                     id="email"
                     name="email"
+                    value="{{ old('email') }}"
                     placeholder="Masukkan email Anda"
-                    value=""
-                    autocomplete="off"
+                    autocomplete="email"
                     required
                 >
             </div>
-
-            @error('email')
-                <p class="error">{{ $message }}</p>
-            @enderror
         </div>
 
+        <!-- PASSWORD -->
         <div class="form-group">
             <label for="password">
                 <i class="fa-solid fa-lock"></i>
@@ -502,8 +414,7 @@
                     id="password"
                     name="password"
                     placeholder="Masukkan password Anda"
-                    value=""
-                    autocomplete="new-password"
+                    autocomplete="current-password"
                     required
                 >
 
@@ -517,18 +428,33 @@
                     <i class="fa-solid fa-eye"></i>
                 </button>
             </div>
-
-            @error('password')
-                <p class="error">{{ $message }}</p>
-            @enderror
         </div>
 
+        <!-- LOGIN BUTTON -->
         <button type="submit" class="btn-login">
             <i class="fa-solid fa-right-to-bracket"></i>
             Masuk Sekarang
         </button>
 
     </form>
+
+    <!-- REGISTRASI PELANGGAN -->
+    <div class="register-section">
+        <p>Belum punya akun pelanggan?</p>
+
+        <a href="{{ route('pelanggan.registrasi') }}" class="btn-register">
+            <i class="fa-solid fa-user-plus"></i>
+            Daftar Akun Pelanggan
+        </a>
+    </div>
+
+    <!-- KEMBALI KE BERANDA -->
+    <div class="back-home">
+        <a href="{{ route('pelanggan.beranda') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            Kembali ke Beranda
+        </a>
+    </div>
 
     <div class="footer">
         <i class="fa-regular fa-copyright"></i>
@@ -538,35 +464,6 @@
 </div>
 
 <script>
-    const loginForm = document.getElementById('loginForm');
-    const roleError = document.getElementById('roleError');
-    const roleInputs = document.querySelectorAll('input[name="role"]');
-
-    loginForm.addEventListener('submit', function(event) {
-        const selectedRole = document.querySelector('input[name="role"]:checked');
-
-        if (!selectedRole) {
-            event.preventDefault();
-
-            roleError.classList.add('show');
-
-            document.querySelector('.role-options').scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-
-            return;
-        }
-
-        roleError.classList.remove('show');
-    });
-
-    roleInputs.forEach(function(input) {
-        input.addEventListener('change', function() {
-            roleError.classList.remove('show');
-        });
-    });
-
     function togglePasswordVisibility() {
         const passwordInput = document.getElementById('password');
         const toggleButton = document.getElementById('togglePassword');

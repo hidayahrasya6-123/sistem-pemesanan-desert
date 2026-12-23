@@ -53,4 +53,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Store::class, 'user_id');
     }
+
+    // Riwayat pesanan pelanggan
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'user_id');
+    }
 }

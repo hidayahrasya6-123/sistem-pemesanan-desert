@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -13,6 +14,21 @@ class PemesananController extends Controller
 {
     public function store(Request $request)
     {
+        // Memastikan pengguna sudah login.
+        if (!Auth::check()) {
+            return redirect()
+                ->route('login')
+                ->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        $user = Auth::user();
+
+        // Hanya pelanggan yang boleh membuat pesanan.
+        if ($user->role !== 'pelanggan' || !$user->is_active) {
+            abort(403, 'Akun tidak memiliki akses untuk memesan.');
+        }
+
+        // Validasi data formulir pemesanan.
         $validated = $request->validate([
             'product_id' => ['required', 'integer'],
             'quantity' => ['required', 'integer', 'min:1'],
@@ -32,14 +48,15 @@ class PemesananController extends Controller
             'payment.in' => 'Metode pembayaran tidak valid.',
         ]);
 
-        $order = DB::transaction(function () use ($validated) {
-            // Kunci data produk selama proses checkout agar stok
-            // tidak dipesan bersamaan melebihi persediaan.
+        $order = DB::transaction(function () use ($validated, $user) {
+
+            // Mengunci data produk selama proses pemesanan.
             $product = DB::table('products')
                 ->where('id', $validated['product_id'])
                 ->lockForUpdate()
                 ->first();
 
+            // Memastikan produk tersedia.
             if (
                 !$product ||
                 !$product->is_available ||
@@ -50,15 +67,18 @@ class PemesananController extends Controller
                 ]);
             }
 
+            // Memastikan jumlah pesanan tidak melebihi stok.
             if ($validated['quantity'] > $product->stock) {
                 throw ValidationException::withMessages([
                     'quantity' => 'Jumlah pesanan melebihi stok yang tersedia.',
                 ]);
             }
 
+            // Memastikan toko sudah disetujui Admin.
             $store = DB::table('stores')
                 ->where('id', $product->store_id)
                 ->where('status', 'approved')
+                ->whereNull('deleted_at')
                 ->first();
 
             if (!$store) {
@@ -67,12 +87,18 @@ class PemesananController extends Controller
                 ]);
             }
 
+            // Menghitung harga produk.
             $price = (float) $product->price;
             $quantity = (int) $validated['quantity'];
+
             $subtotal = $price * $quantity;
+
+            // Mengambil ongkir dari database toko.
             $shippingCost = (float) ($store->shipping_fee ?? 0);
+
             $totalPrice = $subtotal + $shippingCost;
 
+            // Membuat kode pesanan unik.
             do {
                 $orderCode = 'DB-' . strtoupper(Str::random(10));
             } while (
@@ -81,10 +107,13 @@ class PemesananController extends Controller
                     ->exists()
             );
 
+            // Menyimpan pesanan pelanggan.
             $order = Order::create([
+                'user_id' => $user->id,
                 'store_id' => $store->id,
                 'order_code' => $orderCode,
                 'customer_name' => $validated['customer_name'],
+                'customer_email' => $user->email,
                 'customer_phone' => $validated['customer_phone'],
                 'customer_address' => $validated['customer_address'],
                 'notes' => $validated['notes'] ?? null,
@@ -94,6 +123,7 @@ class PemesananController extends Controller
                 'status' => 'menunggu',
             ]);
 
+            // Menyimpan detail produk yang dipesan.
             OrderDetail::create([
                 'order_id' => $order->id,
                 'product_id' => $product->id,
@@ -103,7 +133,7 @@ class PemesananController extends Controller
                 'subtotal' => $subtotal,
             ]);
 
-            // Kurangi stok setelah pesanan berhasil dibuat.
+            // Mengurangi stok produk.
             DB::table('products')
                 ->where('id', $product->id)
                 ->decrement('stock', $quantity);
@@ -111,8 +141,14 @@ class PemesananController extends Controller
             return $order;
         });
 
+        // Mengarahkan pelanggan ke halaman cek status.
         return redirect()
-            ->route('pelanggan.cek-status', ['kode' => $order->order_code])
-            ->with('success', 'Pesanan berhasil dibuat. Simpan kode pesanan kamu.');
+            ->route('pelanggan.cek-status', [
+                'kode' => $order->order_code,
+            ])
+            ->with(
+                'success',
+                'Pesanan berhasil dibuat. Simpan kode pesanan kamu.'
+            );
     }
 }

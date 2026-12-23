@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Order extends Model
 {
     protected $fillable = [
+        'user_id',
         'store_id',
         'order_code',
         'customer_name',
@@ -31,11 +32,19 @@ class Order extends Model
         ];
     }
 
+    // Relasi pesanan dengan akun pelanggan.
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Relasi pesanan dengan toko.
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);
     }
 
+    // Relasi pesanan dengan detail produk.
     public function orderDetails(): HasMany
     {
         return $this->hasMany(OrderDetail::class);

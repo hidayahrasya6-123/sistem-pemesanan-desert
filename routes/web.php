@@ -3,6 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PemesananController;
+use App\Http\Middleware\PelangganMiddleware;
+
+// ==========================================
+// CONTROLLER PELANGGAN
+// ==========================================
+use App\Http\Controllers\Pelanggan\RegistrationController as PelangganRegistrationController;
+use App\Http\Controllers\Pelanggan\RiwayatPesananController;
 
 // ==========================================
 // CONTROLLER PEMILIK TOKO
@@ -29,8 +36,19 @@ use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 
 // ==========================================
-// ROUTE BERANDA PELANGGAN
+// REGISTRASI PELANGGAN
 // ==========================================
+Route::get('/registrasi-pelanggan', [PelangganRegistrationController::class, 'create'])
+    ->name('pelanggan.registrasi');
+
+Route::post('/registrasi-pelanggan', [PelangganRegistrationController::class, 'store'])
+    ->name('pelanggan.registrasi.store');
+
+// ==========================================
+// HALAMAN PUBLIK DESSERTBLOOM
+// ==========================================
+
+// BERANDA
 Route::get('/', [PelangganController::class, 'beranda'])
     ->name('pelanggan.beranda');
 
@@ -57,14 +75,6 @@ Route::get('/daftar-produk/{store}', [PelangganController::class, 'daftarProduk'
 Route::get('/detail-produk/{product}', [PelangganController::class, 'detailProduk'])
     ->name('pelanggan.detail-produk');
 
-// FORMULIR PEMESANAN
-Route::get('/formulir-pemesanan/{product}', [PelangganController::class, 'formulirPemesanan'])
-    ->name('pelanggan.formulir-pemesanan');
-
-// PROSES MEMBUAT PESANAN
-Route::post('/buat-pesanan', [PemesananController::class, 'store'])
-    ->name('pelanggan.pesanan.store');
-
 // KONFIRMASI PESANAN
 Route::get('/konfirmasi-pesanan', [PelangganController::class, 'konfirmasiPesanan'])
     ->name('pelanggan.konfirmasi-pesanan');
@@ -80,6 +90,27 @@ Route::get('/galeri', [PelangganController::class, 'galeri'])
 // KONTAK
 Route::get('/kontak', [PelangganController::class, 'kontak'])
     ->name('pelanggan.kontak');
+
+// ==========================================
+// PEMESANAN PELANGGAN
+// WAJIB LOGIN DAN ROLE PELANGGAN
+// ==========================================
+Route::middleware([PelangganMiddleware::class])
+    ->group(function () {
+
+        // FORMULIR PEMESANAN
+        Route::get('/formulir-pemesanan/{product}', [PelangganController::class, 'formulirPemesanan'])
+            ->name('pelanggan.formulir-pemesanan');
+
+        // PROSES MEMBUAT PESANAN
+        Route::post('/buat-pesanan', [PemesananController::class, 'store'])
+            ->name('pelanggan.pesanan.store');
+
+        // RIWAYAT PESANAN PELANGGAN
+        Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'index'])
+            ->name('pelanggan.riwayat-pesanan');
+
+    });
 
 // ==========================================
 // REGISTRASI DAN LOGIN PEMILIK TOKO
@@ -101,7 +132,7 @@ Route::post('/logout-pemilik', [LoginController::class, 'destroy'])
     ->name('pemilik.logout');
 
 // ==========================================
-// ROUTE LOGIN DAN LOGOUT ADMIN
+// ROUTE LOGIN DAN LOGOUT
 // ==========================================
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
@@ -163,7 +194,7 @@ Route::middleware(['auth', 'admin'])
         Route::get('/data-toko/{id}', [AdminStoreController::class, 'show'])
             ->name('stores.show');
 
-                // EDIT TOKO
+        // EDIT TOKO
         Route::get('/data-toko/{id}/edit', [AdminStoreController::class, 'edit'])
             ->name('stores.edit');
 

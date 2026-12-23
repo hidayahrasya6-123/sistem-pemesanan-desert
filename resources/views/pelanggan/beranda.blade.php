@@ -105,7 +105,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 27px;
+            gap: 22px;
         }
 
         .nav-links a {
@@ -114,9 +114,10 @@
             font-weight: 700;
             color: #67515a;
             transition: .3s;
+            white-space: nowrap;
         }
 
-        .nav-links a:not(.nav-button)::after {
+        .nav-links a:not(.nav-button):not(.nav-outline)::after {
             content: "";
             position: absolute;
             width: 0;
@@ -138,7 +139,7 @@
         .nav-links .nav-button {
             background: var(--pink);
             color: white;
-            padding: 13px 21px;
+            padding: 12px 18px;
             border-radius: 30px;
             box-shadow: 0 7px 18px rgba(223, 103, 147, .25);
             transition: .3s;
@@ -147,6 +148,37 @@
         .nav-button:hover {
             background: var(--pink-dark);
             transform: translateY(-3px);
+        }
+
+        .nav-links .nav-outline {
+            padding: 11px 17px;
+            border: 1px solid #e9bfd0;
+            border-radius: 30px;
+            color: var(--pink-dark);
+            transition: .3s;
+        }
+
+        .nav-links .nav-outline:hover {
+            background: var(--pink-light);
+        }
+
+        .nav-logout-form {
+            display: inline-flex;
+            margin: 0;
+        }
+
+        .nav-logout {
+            border: none;
+            background: transparent;
+            color: #67515a;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .nav-logout:hover {
+            color: var(--pink-dark);
         }
 
         /* HERO */
@@ -937,7 +969,7 @@
             }
 
             .nav-links {
-                gap: 17px;
+                gap: 15px;
             }
 
             .hero {
@@ -965,7 +997,8 @@
                 gap: 13px 19px;
             }
 
-            .nav-links a {
+            .nav-links a,
+            .nav-logout {
                 font-size: 11px;
             }
 
@@ -1045,12 +1078,17 @@
                 gap: 12px 14px;
             }
 
-            .nav-links a {
+            .nav-links a,
+            .nav-logout {
                 font-size: 10px;
             }
 
             .nav-links .nav-button {
                 padding: 10px 15px;
+            }
+
+            .nav-links .nav-outline {
+                padding: 9px 13px;
             }
 
             .hero {
@@ -1213,20 +1251,62 @@
         <span>♡</span> A LITTLE SWEETNESS MAKES EVERY MOMENT SPECIAL <span>♡</span>
     </div>
 
+    <!-- NAVIGATION -->
     <nav class="navbar">
+
         <a href="{{ route('pelanggan.beranda') }}" class="logo">
             Dessert<span>Bloom.</span>
         </a>
 
         <div class="nav-links">
+
             <a href="{{ route('pelanggan.beranda') }}">Beranda</a>
             <a href="{{ route('pelanggan.tentang') }}">Tentang Kami</a>
             <a href="{{ route('pelanggan.daftar-toko') }}">Daftar Toko</a>
             <a href="{{ route('pelanggan.galeri') }}">Galeri</a>
             <a href="{{ route('pelanggan.kontak') }}">Kontak</a>
-            <a href="{{ route('pelanggan.cek-status') }}" class="nav-button">
-                Cek Pesanan ↗
-            </a>
+
+            @auth
+                @if(auth()->user()->role === 'pelanggan')
+
+                    <a href="{{ route('pelanggan.riwayat-pesanan') }}">
+                        Riwayat Pesanan
+                    </a>
+
+                    <a href="{{ route('pelanggan.cek-status') }}" class="nav-button">
+                        Cek Pesanan ↗
+                    </a>
+
+                    <form action="{{ route('logout') }}" method="POST" class="nav-logout-form">
+                        @csrf
+                        <button type="submit" class="nav-logout">
+                            Logout
+                        </button>
+                    </form>
+
+                @else
+
+                    <a href="{{ route('pelanggan.cek-status') }}" class="nav-button">
+                        Cek Pesanan ↗
+                    </a>
+
+                @endif
+            @else
+
+                <a href="{{ route('pelanggan.cek-status') }}">
+                    Cek Pesanan
+                </a>
+
+                <a href="{{ route('login') }}" class="nav-outline">
+                    Login
+                </a>
+
+                <a href="{{ route('pelanggan.registrasi') }}" class="nav-button">
+                    Daftar Akun
+                </a>
+
+            @endauth
+
         </div>
     </nav>
 
@@ -1579,6 +1659,14 @@
                     <a href="{{ route('pelanggan.tentang') }}">Tentang Kami</a>
                     <a href="{{ route('pelanggan.daftar-toko') }}">Daftar Toko</a>
                     <a href="{{ route('pelanggan.galeri') }}">Galeri Dessert</a>
+
+                    @auth
+                        @if(auth()->user()->role === 'pelanggan')
+                            <a href="{{ route('pelanggan.riwayat-pesanan') }}">
+                                Riwayat Pesanan
+                            </a>
+                        @endif
+                    @endauth
                 </div>
             </div>
 
