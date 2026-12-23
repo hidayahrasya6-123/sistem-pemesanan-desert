@@ -262,21 +262,96 @@
             font-size: 12px;
         }
 
+        /* PAGINATION */
         .pagination {
             margin-top: 25px;
+            width: 100%;
         }
 
         .pagination nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
             gap: 15px;
+            width: 100%;
         }
 
-        .pagination a,
-        .pagination span {
-            font-size: 12px;
+        .pagination nav > div {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .pagination nav p {
+            font-size: 11px;
+            color: #AA8995;
+        }
+
+        .pagination nav > div:last-child {
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .pagination nav a,
+        .pagination nav span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            min-height: 34px;
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 11px;
+            text-decoration: none;
+            color: #8D6876;
+            background: #FFF7FA;
+            border: 1px solid #FCE4EC;
+            transition: .2s;
+        }
+
+        .pagination nav a:hover {
+            background: #FCE4EC;
+            color: #EC407A;
+        }
+
+        .pagination nav span[aria-current="page"] {
+            background: #EC407A;
+            color: white;
+            border-color: #EC407A;
+            font-weight: 700;
+        }
+
+        .pagination nav span[aria-disabled="true"] {
+            color: #CDBBC2;
+            background: #FFF7FA;
+            cursor: not-allowed;
+        }
+
+        /* Memastikan ikon panah tidak membesar */
+        .pagination svg {
+            width: 16px !important;
+            height: 16px !important;
+            max-width: 16px !important;
+            max-height: 16px !important;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .pagination nav a svg,
+        .pagination nav span svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+
+        .pagination nav a span,
+        .pagination nav span span {
+            min-width: 0;
+            min-height: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: inherit;
         }
 
         @media(max-width: 700px) {
@@ -313,6 +388,19 @@
             .card-heading {
                 align-items: flex-start;
                 flex-direction: column;
+            }
+
+            .pagination nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pagination nav > div {
+                width: 100%;
+            }
+
+            .pagination nav > div:last-child {
+                justify-content: flex-start;
             }
         }
     </style>

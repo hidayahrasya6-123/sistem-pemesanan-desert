@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PemesananController;
 
 // ==========================================
 // CONTROLLER PEMILIK TOKO
@@ -14,6 +15,8 @@ use App\Http\Controllers\PemilikToko\DashboardController as PemilikDashboardCont
 use App\Http\Controllers\PemilikToko\StoreController as PemilikStoreController;
 use App\Http\Controllers\PemilikToko\OrderController;
 use App\Http\Controllers\PemilikToko\ProfileController as PemilikProfileController;
+use App\Http\Controllers\PemilikToko\SalesReportController;
+use App\Http\Controllers\PemilikToko\SalesReportPdfController;
 
 // ==========================================
 // CONTROLLER ADMIN
@@ -57,6 +60,10 @@ Route::get('/detail-produk/{product}', [PelangganController::class, 'detailProdu
 // FORMULIR PEMESANAN
 Route::get('/formulir-pemesanan/{product}', [PelangganController::class, 'formulirPemesanan'])
     ->name('pelanggan.formulir-pemesanan');
+
+// PROSES MEMBUAT PESANAN
+Route::post('/buat-pesanan', [PemesananController::class, 'store'])
+    ->name('pelanggan.pesanan.store');
 
 // KONFIRMASI PESANAN
 Route::get('/konfirmasi-pesanan', [PelangganController::class, 'konfirmasiPesanan'])
@@ -220,6 +227,14 @@ Route::middleware(['auth'])
 
         Route::put('/pesanan/{id}/status', [OrderController::class, 'updateStatus'])
             ->name('pesanan.updateStatus');
+
+        // LAPORAN PENJUALAN
+        Route::get('/laporan-penjualan', [SalesReportController::class, 'index'])
+            ->name('laporan.index');
+
+        // DOWNLOAD LAPORAN PENJUALAN PDF
+        Route::get('/laporan-penjualan/download', [SalesReportPdfController::class, 'download'])
+            ->name('laporan.download');
 
         // PROFIL PEMILIK
         Route::get('/profil', [PemilikProfileController::class, 'index'])

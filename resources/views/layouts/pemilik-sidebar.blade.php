@@ -159,6 +159,11 @@
             📦 Pesanan Masuk
         </a>
 
+        <a href="{{ route('pemilik.laporan.index') }}"
+           class="{{ request()->routeIs('pemilik.laporan.*') ? 'active' : '' }}">
+            📊 Laporan Penjualan
+        </a>
+
         <a href="{{ route('pemilik.profil.index') }}"
            class="{{ request()->routeIs('pemilik.profil.*') ? 'active' : '' }}">
             👤 Profil Saya

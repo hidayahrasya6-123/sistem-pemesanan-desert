@@ -12,16 +12,24 @@ class Order extends Model
         'store_id',
         'order_code',
         'customer_name',
+        'customer_email',
         'customer_phone',
         'customer_address',
         'notes',
+        'payment_method',
+        'payment_status',
         'total_price',
+        'shipping_cost',
         'status',
     ];
 
-    protected $casts = [
-        'total_price' => 'decimal:2',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'total_price' => 'decimal:2',
+            'shipping_cost' => 'decimal:2',
+        ];
+    }
 
     public function store(): BelongsTo
     {

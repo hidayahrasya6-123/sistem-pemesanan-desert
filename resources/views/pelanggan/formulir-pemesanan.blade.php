@@ -30,9 +30,7 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -40,10 +38,7 @@
             color: var(--brown);
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
 
         .topbar {
             background: var(--brown);
@@ -55,10 +50,7 @@
             font-weight: 600;
         }
 
-        .topbar span {
-            color: #ffc2d7;
-            margin: 0 5px;
-        }
+        .topbar span { color: #ffc2d7; margin: 0 5px; }
 
         .navbar {
             position: sticky;
@@ -83,9 +75,7 @@
             white-space: nowrap;
         }
 
-        .logo span {
-            color: var(--brown);
-        }
+        .logo span { color: var(--brown); }
 
         .nav-links {
             display: flex;
@@ -112,13 +102,8 @@
             transition: .25s;
         }
 
-        .nav-links a:hover {
-            color: var(--pink);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
+        .nav-links a:hover { color: var(--pink); }
+        .nav-links a:hover::after { width: 100%; }
 
         .nav-button {
             background: var(--pink);
@@ -137,11 +122,8 @@
             transform: translateY(-2px);
         }
 
-        .nav-button::after {
-            display: none;
-        }
+        .nav-button::after { display: none; }
 
-        /* MAIN */
         .container {
             max-width: 1100px;
             margin: auto;
@@ -159,9 +141,7 @@
             transition: .25s;
         }
 
-        .back-link:hover {
-            transform: translateX(-4px);
-        }
+        .back-link:hover { transform: translateX(-4px); }
 
         .page-heading {
             text-align: center;
@@ -189,7 +169,6 @@
             line-height: 1.8;
         }
 
-        /* ORDER LAYOUT */
         .order-layout {
             display: grid;
             grid-template-columns: 1.5fr .8fr;
@@ -197,8 +176,7 @@
             align-items: start;
         }
 
-        .form-card,
-        .summary-card {
+        .form-card, .summary-card {
             background: var(--white);
             border: 1px solid #f4e2e9;
             border-radius: 22px;
@@ -213,9 +191,7 @@
             color: var(--brown);
         }
 
-        .form-group {
-            margin-bottom: 21px;
-        }
+        .form-group { margin-bottom: 21px; }
 
         .form-group label {
             display: block;
@@ -247,10 +223,7 @@
             box-shadow: 0 0 0 3px rgba(223, 103, 147, .10);
         }
 
-        .form-group textarea {
-            min-height: 105px;
-            resize: vertical;
-        }
+        .form-group textarea { min-height: 105px; resize: vertical; }
 
         .form-row {
             display: grid;
@@ -258,11 +231,7 @@
             gap: 16px;
         }
 
-        /* PAYMENT */
-        .payment-options {
-            display: grid;
-            gap: 12px;
-        }
+        .payment-options { display: grid; gap: 12px; }
 
         .payment-option {
             display: flex;
@@ -278,6 +247,12 @@
         .payment-option:hover {
             background: var(--pink-pale);
             border-color: var(--pink);
+        }
+
+        .payment-option:has(input:checked) {
+            background: var(--pink-pale);
+            border-color: var(--pink);
+            box-shadow: 0 0 0 2px rgba(223, 103, 147, .08);
         }
 
         .payment-option input {
@@ -300,7 +275,135 @@
             margin-top: 4px;
         }
 
-        /* SUMMARY */
+        /* INFORMASI PEMBAYARAN */
+        .payment-detail {
+            display: none;
+            margin-top: 18px;
+            padding: 22px;
+            background: var(--pink-pale);
+            border: 1px solid #f2d4e0;
+            border-radius: 16px;
+            animation: fadeIn .25s ease;
+        }
+
+        .payment-detail.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-detail h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--brown);
+            margin-bottom: 8px;
+        }
+
+        .payment-description {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .bank-information {
+            background: white;
+            border: 1px solid #f2dce5;
+            border-radius: 12px;
+            padding: 17px;
+        }
+
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f6e8ed;
+        }
+
+        .bank-row:last-child {
+            border-bottom: none;
+        }
+
+        .bank-row span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .bank-row strong {
+            font-size: 12px;
+            color: var(--brown);
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .qris-wrapper {
+            background: white;
+            border: 1px solid #f2dce5;
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .qris-image {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .qris-caption {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* TOMBOL DOWNLOAD QRIS */
+        .qris-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: var(--pink);
+            color: white;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .qris-download:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(223, 103, 147, .20);
+        }
+
+        .payment-warning {
+            background: #fff8e9;
+            border: 1px solid #f0dfb9;
+            color: #89672c;
+            padding: 13px 15px;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
         .summary-card {
             background: linear-gradient(145deg, var(--pink-light), var(--white));
             position: sticky;
@@ -344,9 +447,7 @@
             color: var(--muted);
         }
 
-        .summary-detail strong {
-            color: var(--brown);
-        }
+        .summary-detail strong { color: var(--brown); }
 
         .summary-total {
             border-top: 1px solid #f0d8e2;
@@ -366,7 +467,6 @@
             white-space: nowrap;
         }
 
-        /* BUTTONS */
         .submit-button {
             display: block;
             width: 100%;
@@ -396,7 +496,22 @@
             line-height: 1.8;
         }
 
-        /* FOOTER */
+        .error-message {
+            color: #bd416f;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .alert-error {
+            background: #fff0f2;
+            border: 1px solid #f4c8d4;
+            color: #a83259;
+            padding: 14px 17px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
         footer {
             padding: 65px 8% 22px;
             background: var(--brown);
@@ -458,24 +573,12 @@
             gap: 15px;
         }
 
-        .footer-bottom span {
-            color: #ffb6cf;
-        }
+        .footer-bottom span { color: #ffb6cf; }
 
-        /* RESPONSIVE */
         @media(max-width: 1100px) {
-            .navbar {
-                padding-left: 5%;
-                padding-right: 5%;
-            }
-
-            .nav-links {
-                gap: 17px;
-            }
-
-            .order-layout {
-                grid-template-columns: 1.3fr .8fr;
-            }
+            .navbar { padding-left: 5%; padding-right: 5%; }
+            .nav-links { gap: 17px; }
+            .order-layout { grid-template-columns: 1.3fr .8fr; }
         }
 
         @media(max-width: 780px) {
@@ -492,13 +595,8 @@
                 font-size: 11px;
             }
 
-            .order-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .summary-card {
-                position: static;
-            }
+            .order-layout { grid-template-columns: 1fr; }
+            .summary-card { position: static; }
 
             .footer-content {
                 grid-template-columns: 1fr 1fr;
@@ -507,59 +605,27 @@
         }
 
         @media(max-width: 520px) {
-            .topbar {
-                font-size: 8px;
-                letter-spacing: 1px;
-            }
-
-            .logo {
-                font-size: 26px;
-            }
-
-            .nav-links {
-                gap: 12px 14px;
-                font-size: 10px;
-            }
-
-            .nav-button {
-                padding: 10px 15px;
-            }
-
-            .container {
-                padding: 40px 18px 65px;
-            }
-
-            .page-heading h1 {
-                font-size: 32px;
-            }
-
-            .page-heading p {
-                font-size: 13px;
-            }
+            .topbar { font-size: 8px; letter-spacing: 1px; }
+            .logo { font-size: 26px; }
+            .nav-links { gap: 12px 14px; font-size: 10px; }
+            .nav-button { padding: 10px 15px; }
+            .container { padding: 40px 18px 65px; }
+            .page-heading h1 { font-size: 32px; }
+            .page-heading p { font-size: 13px; }
 
             .form-row {
                 grid-template-columns: 1fr;
                 gap: 0;
             }
 
-            .form-card,
-            .summary-card {
+            .form-card, .summary-card {
                 padding: 22px;
                 border-radius: 18px;
             }
 
-            .section-title {
-                font-size: 21px;
-            }
-
-            footer {
-                padding: 50px 7% 20px;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
+            .section-title { font-size: 21px; }
+            footer { padding: 50px 7% 20px; }
+            .footer-content { grid-template-columns: 1fr; gap: 28px; }
 
             .footer-bottom {
                 flex-direction: column;
@@ -568,9 +634,7 @@
         }
 
         @media(prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *, *::before, *::after {
                 scroll-behavior: auto !important;
                 transition: none !important;
             }
@@ -619,8 +683,18 @@
 
             <h2 class="section-title">Informasi Pemesan</h2>
 
-            <form action="#" method="POST">
+            @if ($errors->any())
+                <div class="alert-error">
+                    <strong>Pesanan belum dapat diproses.</strong>
+                    <ul style="padding-left:18px; margin-top:8px;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
+            <form action="{{ route('pelanggan.pesanan.store') }}" method="POST">
                 @csrf
 
                 <input type="hidden" name="product_id" value="{{ $product->id }}">
@@ -630,9 +704,14 @@
                     <input
                         type="text"
                         name="customer_name"
+                        value="{{ old('customer_name') }}"
                         placeholder="Masukkan nama lengkap"
+                        maxlength="255"
                         required
                     >
+                    @error('customer_name')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-row">
@@ -642,9 +721,14 @@
                         <input
                             type="tel"
                             name="customer_phone"
+                            value="{{ old('customer_phone') }}"
                             placeholder="08xxxxxxxxxx"
+                            maxlength="30"
                             required
                         >
+                        @error('customer_phone')
+                            <div class="error-message">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -652,8 +736,12 @@
                         <input
                             type="email"
                             name="customer_email"
+                            value="{{ old('customer_email') }}"
                             placeholder="nama@email.com"
                         >
+                        <small style="display:block; color:var(--muted); margin-top:7px; font-size:11px;">
+                            Email belum disimpan ke database.
+                        </small>
                     </div>
 
                 </div>
@@ -664,7 +752,10 @@
                         name="customer_address"
                         placeholder="Masukkan alamat lengkap pengiriman"
                         required
-                    ></textarea>
+                    >{{ old('customer_address') }}</textarea>
+                    @error('customer_address')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
@@ -673,7 +764,7 @@
                         type="number"
                         id="quantity"
                         name="quantity"
-                        value="1"
+                        value="{{ old('quantity', 1) }}"
                         min="1"
                         max="{{ $product->stock }}"
                         required
@@ -681,6 +772,9 @@
                     <small style="display:block; color:var(--muted); margin-top:7px; font-size:11px;">
                         Stok tersedia: {{ $product->stock }} produk
                     </small>
+                    @error('quantity')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
@@ -688,7 +782,7 @@
                     <textarea
                         name="notes"
                         placeholder="Contoh: Tolong tambahkan ucapan pada kemasan..."
-                    ></textarea>
+                    >{{ old('notes') }}</textarea>
                 </div>
 
                 <h2 class="section-title" style="margin-top:35px;">
@@ -698,7 +792,13 @@
                 <div class="payment-options">
 
                     <label class="payment-option">
-                        <input type="radio" name="payment" value="transfer" required>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="transfer"
+                            {{ old('payment') == 'transfer' ? 'checked' : '' }}
+                            required
+                        >
                         <div>
                             <strong>🏦 Transfer Bank</strong>
                             <small>Pembayaran melalui rekening toko.</small>
@@ -706,7 +806,12 @@
                     </label>
 
                     <label class="payment-option">
-                        <input type="radio" name="payment" value="qris">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="qris"
+                            {{ old('payment') == 'qris' ? 'checked' : '' }}
+                        >
                         <div>
                             <strong>📱 QRIS</strong>
                             <small>Pembayaran menggunakan scan QRIS.</small>
@@ -714,7 +819,12 @@
                     </label>
 
                     <label class="payment-option">
-                        <input type="radio" name="payment" value="cod">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod"
+                            {{ old('payment') == 'cod' ? 'checked' : '' }}
+                        >
                         <div>
                             <strong>💵 Cash On Delivery (COD)</strong>
                             <small>Bayar ketika pesanan diterima.</small>
@@ -723,11 +833,94 @@
 
                 </div>
 
-                <button
-                    type="button"
-                    class="submit-button"
-                    onclick="alert('Data produk dan perhitungan pesanan sudah ditampilkan. Penyimpanan pesanan ke database belum diaktifkan.')"
-                >
+                @error('payment')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+
+                <!-- DETAIL TRANSFER BANK -->
+                <div class="payment-detail" id="transfer-detail">
+
+                    <h3>Informasi Transfer Bank</h3>
+
+                    <p class="payment-description">
+                        Silakan transfer pembayaran ke rekening resmi toko berikut.
+                    </p>
+
+                    @if(
+                        $product->bank_name &&
+                        $product->bank_account_name &&
+                        $product->bank_account_number
+                    )
+                        <div class="bank-information">
+
+                            <div class="bank-row">
+                                <span>Nama Bank</span>
+                                <strong>{{ $product->bank_name }}</strong>
+                            </div>
+
+                            <div class="bank-row">
+                                <span>Nama Pemilik</span>
+                                <strong>{{ $product->bank_account_name }}</strong>
+                            </div>
+
+                            <div class="bank-row">
+                                <span>Nomor Rekening</span>
+                                <strong>{{ $product->bank_account_number }}</strong>
+                            </div>
+
+                        </div>
+                    @else
+                        <div class="payment-warning">
+                            Toko belum melengkapi informasi rekening bank.
+                            Silakan hubungi pihak toko sebelum melakukan pembayaran.
+                        </div>
+                    @endif
+
+                </div>
+
+                <!-- DETAIL QRIS -->
+                <div class="payment-detail" id="qris-detail">
+
+                    <h3>Pembayaran QRIS</h3>
+
+                    <p class="payment-description">
+                        Scan kode QRIS berikut menggunakan aplikasi pembayaran
+                        yang mendukung QRIS.
+                    </p>
+
+                    @if($product->qris_image)
+                        <div class="qris-wrapper">
+
+                            <img
+                                src="{{ asset('storage/' . $product->qris_image) }}"
+                                alt="QRIS {{ $product->store_name }}"
+                                class="qris-image"
+                            >
+
+                            <p class="qris-caption">
+                                QRIS resmi {{ $product->store_name }}.
+                                Pastikan nominal pembayaran sesuai total pesanan.
+                            </p>
+
+                            <a
+                                href="{{ asset('storage/' . $product->qris_image) }}"
+                                download="QRIS-{{ \Illuminate\Support\Str::slug($product->store_name) }}.{{ pathinfo($product->qris_image, PATHINFO_EXTENSION) }}"
+                                class="qris-download"
+                            >
+                                ↓ Download QRIS
+                            </a>
+
+                        </div>
+                    @else
+                        <div class="payment-warning">
+                            Toko belum mengunggah gambar QRIS.
+                            Silakan hubungi pihak toko untuk informasi pembayaran.
+                        </div>
+                    @endif
+
+                </div>
+
+                <button type="submit" class="submit-button">
                     Buat Pesanan →
                 </button>
 
@@ -840,6 +1033,7 @@
 </footer>
 
 <script>
+    // RINGKASAN PESANAN
     const quantityInput = document.getElementById('quantity');
 
     const productPrice = Number(
@@ -852,6 +1046,7 @@
 
     const summaryQuantity = document.getElementById('summary-quantity');
     const summarySubtotal = document.getElementById('summary-subtotal');
+    const summaryShipping = document.getElementById('summary-shipping');
     const summaryTotal = document.getElementById('summary-total');
 
     const maximumStock = Number(quantityInput.max);
@@ -878,6 +1073,7 @@
 
         summaryQuantity.textContent = quantity + ' item';
         summarySubtotal.textContent = formatRupiah(subtotal);
+        summaryShipping.textContent = formatRupiah(shippingFee);
         summaryTotal.textContent = formatRupiah(total);
     }
 
@@ -885,6 +1081,42 @@
     quantityInput.addEventListener('change', updateOrderSummary);
 
     updateOrderSummary();
+
+    // TAMPILKAN INFORMASI SESUAI METODE PEMBAYARAN
+    const paymentRadios = document.querySelectorAll(
+        'input[name="payment"]'
+    );
+
+    const transferDetail = document.getElementById('transfer-detail');
+    const qrisDetail = document.getElementById('qris-detail');
+
+    function updatePaymentDetail() {
+        const selectedPayment = document.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+        transferDetail.classList.remove('active');
+        qrisDetail.classList.remove('active');
+
+        if (!selectedPayment) {
+            return;
+        }
+
+        if (selectedPayment.value === 'transfer') {
+            transferDetail.classList.add('active');
+        }
+
+        if (selectedPayment.value === 'qris') {
+            qrisDetail.classList.add('active');
+        }
+    }
+
+    paymentRadios.forEach(function(radio) {
+        radio.addEventListener('change', updatePaymentDetail);
+    });
+
+    // Mempertahankan tampilan pilihan setelah validasi gagal
+    updatePaymentDetail();
 </script>
 
 </body>
